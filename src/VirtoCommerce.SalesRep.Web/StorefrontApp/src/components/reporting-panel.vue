@@ -30,6 +30,7 @@
           :value="formatters.compactMoney(summary.revenue, currencyCode)"
           :change="summary.revenueChange"
           test-id="sales-rep-reporting-sales-tile"
+          metric="reporting_sales"
         />
 
         <ReportingKpiTile
@@ -37,6 +38,7 @@
           :value="n(summary.orders)"
           :change="summary.ordersChange"
           test-id="sales-rep-reporting-orders-tile"
+          metric="reporting_orders"
         />
 
         <ReportingKpiTile
@@ -44,6 +46,7 @@
           :value="formatters.money(summary.periodAov, currencyCode)"
           :change="summary.aovChange"
           test-id="sales-rep-reporting-aov-tile"
+          metric="reporting_aov"
         />
 
         <ReportingKpiTile
@@ -53,6 +56,7 @@
           :caption="currentMonthTile.caption"
           :progress="currentMonthTile.progress"
           test-id="sales-rep-reporting-month-tile"
+          metric="reporting_month_to_date"
         />
       </div>
 

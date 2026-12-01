@@ -56,6 +56,7 @@ function mountPage() {
         VcTypography: true,
         VcLink: true,
         VcIcon: true,
+        MetricGlossary: true,
       },
     },
   });

@@ -54,6 +54,7 @@
                   <VcIcon class="customer-activity__icon" name="log-in" :size="15" />
                   {{ t("sales_rep.activity.customer.last_web_login") }}
                   <TrackedMetricHint />
+                  <MetricHint entry="customer_visits" />
                 </dt>
 
                 <dd class="customer-activity__value">
@@ -66,6 +67,7 @@
                   <VcIcon class="customer-activity__icon" name="activity" :size="15" />
                   {{ t("sales_rep.activity.customer.visits") }}
                   <TrackedMetricHint />
+                  <MetricHint entry="customer_visits" />
                 </dt>
 
                 <dd class="customer-activity__value">{{ formatStatCount(summary.visitsCount) }}</dd>
@@ -76,6 +78,7 @@
                   <VcIcon class="customer-activity__icon" name="search" :size="15" />
                   {{ t("sales_rep.activity.customer.last_search_term") }}
                   <TrackedMetricHint />
+                  <MetricHint entry="customer_searches" />
                 </dt>
 
                 <dd class="customer-activity__value">
@@ -112,6 +115,7 @@
                   <VcIcon class="customer-activity__icon" name="eye" :size="15" />
                   {{ t("sales_rep.activity.customer.last_viewed_product") }}
                   <TrackedMetricHint />
+                  <MetricHint entry="customer_product_views" />
                 </dt>
 
                 <dd class="customer-activity__value">
@@ -183,6 +187,7 @@ import { CUSTOMER_ACTIVITIES_ROUTE_NAME } from "../constants";
 import { searchResultsRoute } from "../utils";
 import CustomerBrowseHistory from "./customer-browse-history.vue";
 import CustomerSearchHistory from "./customer-search-history.vue";
+import MetricHint from "./metric-hint.vue";
 import SalesRepRuleChips from "./sales-rep-rule-chips.vue";
 import TrackedMetricHint from "./tracked-metric-hint.vue";
 import type { SalesRepRuleType } from "../types";

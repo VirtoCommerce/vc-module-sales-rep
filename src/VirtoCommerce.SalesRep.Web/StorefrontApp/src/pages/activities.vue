@@ -21,6 +21,8 @@
         {{ heading }}
       </VcTypography>
 
+      <MetricGlossary class="activities__glossary" page="activities" />
+
       <div class="activities__results">
         <div class="activities__controls">
           <SalesRepRuleChips
@@ -132,6 +134,7 @@ import { useI18n } from "vue-i18n";
 import { BREAKPOINTS, formatStatCount, getProductRoute, ROUTES, useBreadcrumbs, usePageHead } from "@vc-frontend/core";
 import ActivityRow from "../components/activity-row.vue";
 import ActivityTopList from "../components/activity-top-list.vue";
+import MetricGlossary from "../components/metric-glossary.vue";
 import SalesRepRuleChip from "../components/sales-rep-rule-chip.vue";
 import SalesRepRuleChips from "../components/sales-rep-rule-chips.vue";
 import TrackedMetricHint from "../components/tracked-metric-hint.vue";
@@ -555,6 +558,10 @@ function scrollToTop(): void {
 .activities {
   &__title {
     @apply [word-break:break-word];
+  }
+
+  &__glossary {
+    @apply -mt-4;
   }
 
   &__results {

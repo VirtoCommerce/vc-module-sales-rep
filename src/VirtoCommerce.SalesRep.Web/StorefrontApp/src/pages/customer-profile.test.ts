@@ -56,6 +56,7 @@ const createWrapper = createWrapperFactory(mount, CustomerProfile, {
       VcImage: true,
       VcIcon: true,
       LayoutSurface: true,
+      MetricGlossary: { name: "MetricGlossary", props: ["page", "layout"], template: "<div />" },
     },
   },
 });
@@ -80,6 +81,15 @@ describe("CustomerProfile states", () => {
     const hub = items.find((item) => item.title === "sales_rep.hub.title");
 
     expect(hub?.route).toEqual({ name: DASHBOARD_ROUTE_NAME });
+  });
+
+  it("hands the glossary the page's layout", () => {
+    state.customer.value = { organizationId: "org-1", organizationName: "Acme" };
+
+    const glossary = createWrapper().getComponent({ name: "MetricGlossary" });
+
+    expect(glossary.props("page")).toBe("customer_profile");
+    expect(glossary.props("layout").visibleIn).toBeTypeOf("function");
   });
 
   it("shows the profile once the customer resolved", () => {

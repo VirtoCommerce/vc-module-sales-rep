@@ -4,6 +4,8 @@
       {{ t("sales_rep.hub.dashboard.page.title") }}
     </VcTypography>
 
+    <MetricGlossary class="sales-rep-dashboard__glossary" page="dashboard" :layout="layout" />
+
     <LayoutSurface :layout="layout" :cards="cards" />
   </div>
 </template>
@@ -11,6 +13,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { LayoutSurface, useLayout } from "@vc-frontend/core";
+import MetricGlossary from "../components/metric-glossary.vue";
 import { useSalesRepDashboardWidgets } from "../composables/useSalesRepDashboardWidgets";
 import { DASHBOARD_LAYOUT_SCOPE } from "../constants";
 
@@ -29,6 +32,10 @@ const { cards } = useSalesRepDashboardWidgets(layout);
 
   &__title {
     @apply [word-break:break-word];
+  }
+
+  &__glossary {
+    @apply -mt-4;
   }
 }
 </style>

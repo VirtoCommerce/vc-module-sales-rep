@@ -1,6 +1,10 @@
 <template>
   <div class="reporting-kpi-tile" :data-test-id="testId">
-    <span class="reporting-kpi-tile__label">{{ label }}</span>
+    <div class="reporting-kpi-tile__heading">
+      <span class="reporting-kpi-tile__label">{{ label }}</span>
+
+      <MetricHint v-if="metric" :entry="metric" />
+    </div>
 
     <strong class="reporting-kpi-tile__value">{{ value }}</strong>
 
@@ -27,7 +31,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
+import MetricHint from "./metric-hint.vue";
 import ReportingChangeBadge from "./reporting-change-badge.vue";
+import type { MetricEntryIdType } from "../metric-dictionary";
 
 interface IProps {
   label: string;
@@ -38,6 +44,7 @@ interface IProps {
   /** 0–1; draws the bar under the caption. */
   progress?: number;
   testId?: string;
+  metric?: MetricEntryIdType;
 }
 
 const props = defineProps<IProps>();
@@ -51,6 +58,10 @@ const clampedProgress = computed(() => Math.min(1, Math.max(0, props.progress ??
 // @apply: module is self-contained as an MF remote (no global utility layer).
 .reporting-kpi-tile {
   @apply flex min-w-0 flex-col items-start gap-1 rounded-[--vc-radius] border border-neutral-200 p-3;
+
+  &__heading {
+    @apply flex items-center gap-1;
+  }
 
   &__label {
     @apply text-xs font-bold text-neutral-600;
