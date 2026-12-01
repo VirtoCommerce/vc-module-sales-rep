@@ -220,3 +220,13 @@ export const INSIGHTS_DEFAULT_ROWS = 5;
 export const INSIGHTS_MAX_ROWS = 20;
 export const INSIGHTS_SORT_BY_COUNT = "count";
 export const INSIGHTS_SORT_BY_DATE = "date";
+
+// AI assistant (VCST-7003): the widget needs this public store setting on AND the rep's permission.
+export const ASSISTANT_ENABLED_KEY = "SalesRep.Assistant.Enabled";
+export const SALES_REP_ASSISTANT_PERMISSION = "sales-rep:assistant";
+// Layout block id — persisted as block.type in saved layouts, so it is load-bearing.
+export const ASSISTANT_BLOCK_ID = "assistant";
+// A `pending` answer is still being generated on the server; asking again joins that generation and costs nothing.
+export const ASSISTANT_POLL_INTERVAL_MS = 5000;
+// The server keeps generating past the wait, so a rep who gives up here can ask again later and read the result.
+export const ASSISTANT_MAX_WAIT_MS = 180_000;

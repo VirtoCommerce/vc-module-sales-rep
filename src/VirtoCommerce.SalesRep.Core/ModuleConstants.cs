@@ -18,6 +18,7 @@ public static class ModuleConstants
             public const string Diagnostics = "sales-rep:diagnostics";
             public const string DocumentsRead = "sales-rep-documents:read";
             public const string DocumentsWrite = "sales-rep-documents:write";
+            public const string Assistant = "sales-rep:assistant";
 
             public static string[] AllPermissions { get; } =
             [
@@ -25,6 +26,7 @@ public static class ModuleConstants
                 Diagnostics,
                 DocumentsRead,
                 DocumentsWrite,
+                Assistant,
             ];
         }
 
@@ -142,6 +144,149 @@ public static class ModuleConstants
         {
             public const string Count = "count";
             public const string Date = "date";
+        }
+    }
+
+    public static class Assistant
+    {
+        // The configuration section the provider options bind from; the API key lives there, never in a setting.
+        public const string ConfigurationSection = "SalesRep:Assistant";
+
+        public const int MaxRecommendations = 3;
+
+        public const int MaxBookCustomers = 20;
+
+        // Ten at five to six store reads each: a snapshot is built once per cache window, next to a call that takes seconds.
+        public const int MaxDetailedBookCustomers = 10;
+
+        // The window the search terms and viewed products cover.
+        public const int ActivityWindowDays = 90;
+
+        public const int BookSearchTermsTake = 10;
+
+        public const int MaxSearchTermLength = 64;
+
+        public const int SnapshotCacheMinutes = 15;
+
+        // How long a failed generation answers "unavailable" without a new call.
+        public const int FailureMemorySeconds = 60;
+
+        // A refresh of an answer younger than this returns it: a double click or a client polling with refresh.
+        public const int RefreshMinimumAgeSeconds = 60;
+
+        // What the model's answer is cut to; longer text is cut, never failed.
+        public static class AnswerLimits
+        {
+            public const int Summary = 1500;
+            public const int Title = 200;
+            public const int ActionOrReason = 800;
+            public const int EvidencePerStep = 5;
+            public const int EvidenceValue = 200;
+            public const int EvidencePeriod = 100;
+            public const int MissingDataItems = 10;
+            public const int MissingDataItem = 300;
+        }
+
+        public static class Goals
+        {
+            public const string RepeatOrders = "repeat-orders";
+            public const string AverageOrderValue = "average-order-value";
+            public const string WinBack = "win-back";
+            public const string SearchGaps = "search-gaps";
+
+            public static string[] All { get; } = [RepeatOrders, AverageOrderValue, WinBack, SearchGaps];
+        }
+
+        public static class Statuses
+        {
+            public const string Ok = "ok";
+            public const string Pending = "pending";
+            public const string NoData = "no_data";
+            public const string LimitReached = "limit_reached";
+            public const string Unavailable = "unavailable";
+        }
+
+        // Why an answer is "unavailable": for the log and the diagnostics only, never for the client.
+        public static class UnavailableReasons
+        {
+            public const string Disabled = "disabled";
+            public const string NotConfigured = "not_configured";
+            public const string SnapshotFailed = "snapshot_failed";
+            public const string PromptMissing = "prompt_missing";
+            public const string ProviderError = "provider_error";
+            public const string Timeout = "timeout";
+            public const string Refused = "refused";
+            public const string MaxTokens = "max_tokens";
+            public const string InvalidAnswer = "invalid_answer";
+            public const string RecentFailure = "recent_failure";
+            public const string AnalyticsFailed = "analytics_failed";
+            public const string Unexpected = "unexpected";
+        }
+
+        public static class Metrics
+        {
+            public const string Customers = "customers";
+            public const string Assigned = "assigned";
+            public const string OrderCount = "order_count";
+            public const string OrderTotal = "order_total";
+            public const string AverageOrderValue = "average_order_value";
+            public const string LargestOrder = "largest_order";
+            public const string LastOrder = "last_order";
+            public const string OrderGap = "order_gap";
+            public const string YtdVsLastYear = "ytd_vs_last_year";
+            public const string Visits = "visits";
+            public const string Searches = "searches";
+            public const string SearchNoResults = "search_no_results";
+            public const string ProductViews = "product_views";
+            public const string OpenCart = "open_cart";
+            public const string OverdueTasks = "overdue_tasks";
+
+            public static string[] All { get; } =
+            [
+                Customers, Assigned, OrderCount, OrderTotal, AverageOrderValue, LargestOrder, LastOrder, OrderGap, YtdVsLastYear,
+                Visits, Searches, SearchNoResults, ProductViews, OpenCart, OverdueTasks,
+            ];
+        }
+
+        public static class Confidence
+        {
+            public const string Low = "low";
+            public const string Medium = "medium";
+            public const string High = "high";
+
+            public static string[] All { get; } = [Low, Medium, High];
+        }
+
+        public static class SiteStatuses
+        {
+            public const string Read = "read";
+            public const string NotRead = "not_read";
+            public const string Failed = "failed";
+            public const string NotCollected = "not_collected";
+        }
+
+        public static class ActivitySources
+        {
+            public const string Platform = "platform";
+            public const string None = "none";
+        }
+
+        public static class Scopes
+        {
+            public const string Book = "book";
+            public const string Customer = "customer";
+        }
+
+        public static class OrderScopes
+        {
+            public const string RepPlaced = "rep_placed";
+        }
+
+        public static class Prompts
+        {
+            public const string System = "system";
+
+            public static string Goal(string goal) => $"goal.{goal}";
         }
     }
 
@@ -337,11 +482,77 @@ public static class ModuleConstants
             }
         }
 
+        public static class Assistant
+        {
+            // Public: the storefront plugin shows or hides the assistant widget by it.
+            public static SettingDescriptor Enabled { get; } = new()
+            {
+                Name = "SalesRep.Assistant.Enabled",
+                GroupName = "Sales Rep|Assistant",
+                ValueType = SettingValueType.Boolean,
+                DefaultValue = false,
+                IsPublic = true,
+            };
+
+            public static SettingDescriptor Model { get; } = new()
+            {
+                Name = "SalesRep.Assistant.Model",
+                GroupName = "Sales Rep|Assistant",
+                ValueType = SettingValueType.ShortText,
+                DefaultValue = "claude-opus-5-5",
+            };
+
+            public static SettingDescriptor CacheExpirationMinutes { get; } = new()
+            {
+                Name = "SalesRep.Assistant.CacheExpirationMinutes",
+                GroupName = "Sales Rep|Assistant",
+                ValueType = SettingValueType.Integer,
+                DefaultValue = 1440,
+            };
+
+            public static SettingDescriptor DailyRequestLimit { get; } = new()
+            {
+                Name = "SalesRep.Assistant.DailyRequestLimit",
+                GroupName = "Sales Rep|Assistant",
+                ValueType = SettingValueType.Integer,
+                DefaultValue = 20,
+            };
+
+            // Cloud proxies cut a request at about 60 seconds; past this the query answers "pending".
+            public static SettingDescriptor RequestTimeoutSeconds { get; } = new()
+            {
+                Name = "SalesRep.Assistant.RequestTimeoutSeconds",
+                GroupName = "Sales Rep|Assistant",
+                ValueType = SettingValueType.Integer,
+                DefaultValue = 45,
+            };
+
+            public static IEnumerable<SettingDescriptor> StoreSettings
+            {
+                get
+                {
+                    yield return Enabled;
+                }
+            }
+
+            public static IEnumerable<SettingDescriptor> AllAssistantSettings
+            {
+                get
+                {
+                    yield return Enabled;
+                    yield return Model;
+                    yield return CacheExpirationMinutes;
+                    yield return DailyRequestLimit;
+                    yield return RequestTimeoutSeconds;
+                }
+            }
+        }
+
         public static IEnumerable<SettingDescriptor> AllSettings
         {
             get
             {
-                return General.AllGeneralSettings.Concat(Caching.AllCachingSettings);
+                return General.AllGeneralSettings.Concat(Caching.AllCachingSettings).Concat(Assistant.AllAssistantSettings);
             }
         }
     }

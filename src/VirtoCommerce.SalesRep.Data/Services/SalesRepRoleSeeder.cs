@@ -22,8 +22,9 @@ public class SalesRepRoleSeeder : ISalesRepRoleSeeder
 
     // IMPORTANT (keep): a permission added to a seeded role reaches FRESH installs only. EnsureRoleAsync skips a
     // role that already exists by name, so an install upgraded from a version that seeded a smaller set keeps that
-    // set — there, sales-rep:diagnostics has to be granted by hand. Pinned by
-    // Seed_ManagerRoleFromAnEarlierVersionExists_DoesNotGainTheNewPermission.
+    // set — there, sales-rep:diagnostics and sales-rep:assistant have to be granted by hand. Pinned by
+    // Seed_ManagerRoleFromAnEarlierVersionExists_DoesNotGainTheNewPermission and
+    // Seed_AdvancedRoleFromAnEarlierVersionExists_DoesNotGainTheAssistant.
     public virtual async Task EnsureDocumentRolesAsync()
     {
         using var roleManager = _roleManagerFactory();
@@ -34,8 +35,13 @@ public class SalesRepRoleSeeder : ISalesRepRoleSeeder
             roleManager,
             roles,
             ModuleConstants.Security.Roles.AdvancedSalesRepRoleName,
-            "Grants Sales Rep access and documents library read (sales-rep:access, sales-rep-documents:read).",
-            [ModuleConstants.Security.Permissions.Access, ModuleConstants.Security.Permissions.DocumentsRead]);
+            "Grants Sales Rep access, documents library read and the Sales Rep Hub assistant " +
+            "(sales-rep:access, sales-rep-documents:read, sales-rep:assistant).",
+            [
+                ModuleConstants.Security.Permissions.Access,
+                ModuleConstants.Security.Permissions.DocumentsRead,
+                ModuleConstants.Security.Permissions.Assistant,
+            ]);
 
         // IMPORTANT (keep): the back-office role must never carry sales-rep:access. SalesRepRoleResolver treats
         // ANY role carrying it as granting rep access through an OrganizationMembership, so putting it here would

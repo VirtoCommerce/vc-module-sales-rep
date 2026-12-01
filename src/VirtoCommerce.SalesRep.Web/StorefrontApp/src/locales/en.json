@@ -368,6 +368,57 @@
         "load_failed": "Couldn't load customer activity"
       }
     },
+    "assistant": {
+      "title": "Assistant",
+      "intro": "Pick a goal and ask. The assistant reads the figures you see in the hub and suggests up to three next steps.",
+      "goal_label": "Goal",
+      "goals": {
+        "repeat_orders": "Repeat orders",
+        "average_order_value": "Average order value",
+        "win_back": "Win back customers",
+        "search_gaps": "Search gaps"
+      },
+      "ask": "Ask the assistant",
+      "try_again": "Try again",
+      "loading": "The assistant is analysing the figures. This usually takes under a minute.",
+      "ready": "The assistant's answer is ready.",
+      "steps_title": "Suggested next steps",
+      "no_steps": "No next steps suggested for this goal.",
+      "reason_label": "Why:",
+      "evidence_label": "Figures behind this step",
+      "confidence": {
+        "low": "Low confidence",
+        "medium": "Medium confidence",
+        "high": "High confidence"
+      },
+      "figures": {
+        "customers": "Customers",
+        "assigned": "Assigned to you",
+        "order_count": "Orders",
+        "order_total": "Order total",
+        "average_order_value": "Average order value",
+        "largest_order": "Largest order",
+        "last_order": "Last order",
+        "order_gap": "Time between orders",
+        "ytd_vs_last_year": "This year vs last year",
+        "visits": "Visits",
+        "searches": "Searches",
+        "search_no_results": "Searches without results",
+        "product_views": "Product views",
+        "open_cart": "Open cart",
+        "overdue_tasks": "Overdue tasks"
+      },
+      "missing_title": "What the assistant lacked",
+      "generated": "Generated {date}",
+      "generated_cached": "Saved answer, generated {date}",
+      "refresh": "Refresh",
+      "ai_notice": "This text is AI-generated from the figures in the hub. Check it before you act.",
+      "no_data": "There's nothing to analyse for this goal yet.",
+      "no_activity": "There's nothing to analyse for this goal yet: site activity isn't collected for this store.",
+      "limit_reached": "You've used all of today's requests to the assistant. The limit resets at midnight UTC.",
+      "unavailable": "The assistant isn't available right now.",
+      "timed_out": "The answer is taking longer than usual and may still be in progress. Try again to see whether it's ready."
+    },
     "documents": {
       "title": "Document library",
       "browse_all": "Browse all",

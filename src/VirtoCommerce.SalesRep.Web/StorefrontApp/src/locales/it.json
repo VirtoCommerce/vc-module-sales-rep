@@ -368,6 +368,57 @@
         "load_failed": "Impossibile caricare l'attività del cliente"
       }
     },
+    "assistant": {
+      "title": "Assistente",
+      "intro": "Scegli un obiettivo e chiedi. L'assistente legge i dati che vedi nell'hub e suggerisce fino a tre prossimi passi.",
+      "goal_label": "Obiettivo",
+      "goals": {
+        "repeat_orders": "Riordini",
+        "average_order_value": "Valore medio ordine",
+        "win_back": "Recupero clienti",
+        "search_gaps": "Ricerche senza risultati"
+      },
+      "ask": "Chiedi all'assistente",
+      "try_again": "Riprova",
+      "loading": "L'assistente sta analizzando i dati. Può richiedere fino a un minuto.",
+      "ready": "La risposta dell'assistente è pronta.",
+      "steps_title": "Prossimi passi suggeriti",
+      "no_steps": "Nessun prossimo passo suggerito per questo obiettivo.",
+      "reason_label": "Perché:",
+      "evidence_label": "Dati alla base di questo passo",
+      "confidence": {
+        "low": "Affidabilità bassa",
+        "medium": "Affidabilità media",
+        "high": "Affidabilità alta"
+      },
+      "figures": {
+        "customers": "Clienti",
+        "assigned": "Assegnazione a te",
+        "order_count": "Ordini",
+        "order_total": "Totale ordini",
+        "average_order_value": "Valore medio ordine",
+        "largest_order": "Ordine più grande",
+        "last_order": "Ultimo ordine",
+        "order_gap": "Intervallo tra ordini",
+        "ytd_vs_last_year": "Quest'anno rispetto all'anno scorso",
+        "visits": "Visite",
+        "searches": "Ricerche",
+        "search_no_results": "Ricerche senza risultati",
+        "product_views": "Visualizzazioni prodotto",
+        "open_cart": "Carrello aperto",
+        "overdue_tasks": "Attività scadute"
+      },
+      "missing_title": "Cosa mancava all'assistente",
+      "generated": "Generato il {date}",
+      "generated_cached": "Risposta salvata, generata il {date}",
+      "refresh": "Aggiorna",
+      "ai_notice": "Questo testo è generato dall'IA a partire dai dati dell'hub. Verificalo prima di agire.",
+      "no_data": "Non c'è ancora nulla da analizzare per questo obiettivo.",
+      "no_activity": "Non c'è ancora nulla da analizzare per questo obiettivo: per questo negozio l'attività sul sito non viene raccolta.",
+      "limit_reached": "Hai usato tutte le richieste di oggi all'assistente. Torna domani.",
+      "unavailable": "L'assistente non è disponibile al momento.",
+      "timed_out": "La risposta richiede più tempo del solito. Riprova più tardi."
+    },
     "documents": {
       "title": "Libreria documenti",
       "browse_all": "Sfoglia tutti",

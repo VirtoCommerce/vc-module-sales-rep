@@ -23,7 +23,10 @@ using VirtoCommerce.SalesRep.Core;
 using VirtoCommerce.SalesRep.Core.Models;
 using VirtoCommerce.SalesRep.Core.Notifications;
 using VirtoCommerce.SalesRep.Core.Services;
+using VirtoCommerce.SalesRep.Core.Services.Assistant;
 using VirtoCommerce.SalesRep.Core.Services.Statistics;
+using VirtoCommerce.SalesRep.Data.Assistant;
+using VirtoCommerce.SalesRep.Data.Assistant.Anthropic;
 using VirtoCommerce.SalesRep.Data.Handlers;
 using VirtoCommerce.SalesRep.Data.MySql;
 using VirtoCommerce.SalesRep.Data.PostgreSql;
@@ -131,6 +134,19 @@ public class Module : IModule, IHasConfiguration
 
         serviceCollection.AddTransient<ISalesRepRecipientResolver, AllMembersRecipientResolver>();
 
+        // Provider and generator are singletons: a model call outlives the request that started it.
+        serviceCollection.AddOptions<SalesRepAssistantOptions>()
+            .Configure<IConfiguration>((options, configuration) => configuration.GetSection(ModuleConstants.Assistant.ConfigurationSection).Bind(options));
+        serviceCollection.AddSingleton<ISalesRepAdviceProvider, AnthropicAdviceProvider>();
+        serviceCollection.AddSingleton<ISalesRepAssistantPromptSource, SalesRepAssistantPromptSource>();
+        serviceCollection.AddSingleton<SalesRepAssistantAnswerValidator>();
+        serviceCollection.AddSingleton<SalesRepAssistantGenerator>();
+        serviceCollection.AddTransient<ISalesRepOrderHistoryService, SalesRepOrderHistoryService>();
+        serviceCollection.AddTransient<ISalesRepSiteSignalsReader, SalesRepSiteSignalsReader>();
+        serviceCollection.AddTransient<ISalesRepSnapshotService, SalesRepSnapshotService>();
+        serviceCollection.AddTransient<ISalesRepAssistantService, SalesRepAssistantService>();
+        serviceCollection.AddSingleton<IAuthorizationHandler, SalesRepAssistantAuthorizationHandler>();
+
         // VCST-5332: add the "Customer" wishlist scope. Additive - the /graphql WishlistScopeType enum picks it up.
         serviceCollection.AddTransient<ICartSharingScopePolicy, SalesRepCustomerCartSharingScopePolicy>();
 
@@ -150,8 +166,9 @@ public class Module : IModule, IHasConfiguration
         var settingsRegistrar = serviceProvider.GetRequiredService<ISettingsRegistrar>();
         settingsRegistrar.RegisterSettings(ModuleConstants.Settings.AllSettings, ModuleInfo.Id);
         // "Store" is nameof(StoreModule's Store entity), inlined as a literal to avoid a StoreModule dependency just
-        // for the type name. Only the public General settings are per-store; the cache TTLs stay module-global.
+        // for the type name. Only the public settings are per-store; the cache TTLs stay module-global.
         settingsRegistrar.RegisterSettingsForType(ModuleConstants.Settings.General.AllGeneralSettings, "Store");
+        settingsRegistrar.RegisterSettingsForType(ModuleConstants.Settings.Assistant.StoreSettings, "Store");
 
         var permissionsRegistrar = serviceProvider.GetRequiredService<IPermissionsRegistrar>();
         permissionsRegistrar.RegisterPermissions(ModuleInfo.Id, "Sales Rep", ModuleConstants.Security.Permissions.AllPermissions);

@@ -368,6 +368,57 @@
         "load_failed": "Asiakkaan aktiviteettia ei voitu ladata"
       }
     },
+    "assistant": {
+      "title": "Avustaja",
+      "intro": "Valitse tavoite ja kysy. Avustaja lukee keskuksessa näkemäsi luvut ja ehdottaa enintään kolmea seuraavaa askelta.",
+      "goal_label": "Tavoite",
+      "goals": {
+        "repeat_orders": "Toistuvat tilaukset",
+        "average_order_value": "Keskimääräinen tilausarvo",
+        "win_back": "Asiakkaiden takaisin voittaminen",
+        "search_gaps": "Tuloksettomat haut"
+      },
+      "ask": "Kysy avustajalta",
+      "try_again": "Yritä uudelleen",
+      "loading": "Avustaja analysoi lukuja. Tämä voi kestää jopa minuutin.",
+      "ready": "Avustajan vastaus on valmis.",
+      "steps_title": "Ehdotetut seuraavat askeleet",
+      "no_steps": "Tälle tavoitteelle ei ehdoteta seuraavia askelia.",
+      "reason_label": "Miksi:",
+      "evidence_label": "Tämän askeleen taustalla olevat luvut",
+      "confidence": {
+        "low": "Matala varmuus",
+        "medium": "Kohtalainen varmuus",
+        "high": "Korkea varmuus"
+      },
+      "figures": {
+        "customers": "Asiakkaat",
+        "assigned": "Sinulle osoitettu",
+        "order_count": "Tilaukset",
+        "order_total": "Tilausten summa",
+        "average_order_value": "Keskimääräinen tilausarvo",
+        "largest_order": "Suurin tilaus",
+        "last_order": "Viimeisin tilaus",
+        "order_gap": "Tilausten väli",
+        "ytd_vs_last_year": "Tämä vuosi vs. viime vuosi",
+        "visits": "Käynnit",
+        "searches": "Haut",
+        "search_no_results": "Haut ilman tuloksia",
+        "product_views": "Tuotenäytöt",
+        "open_cart": "Avoin ostoskori",
+        "overdue_tasks": "Myöhässä olevat tehtävät"
+      },
+      "missing_title": "Mitä avustajalta puuttui",
+      "generated": "Luotu {date}",
+      "generated_cached": "Tallennettu vastaus, luotu {date}",
+      "refresh": "Päivitä",
+      "ai_notice": "Tekoäly on tuottanut tämän tekstin keskuksen luvuista. Tarkista se ennen kuin toimit.",
+      "no_data": "Tälle tavoitteelle ei ole vielä mitään analysoitavaa.",
+      "no_activity": "Tälle tavoitteelle ei ole vielä mitään analysoitavaa: tämän kaupan sivustotoimintaa ei kerätä.",
+      "limit_reached": "Olet käyttänyt kaikki tämän päivän kyselyt avustajalle. Palaa huomenna.",
+      "unavailable": "Avustaja ei ole juuri nyt käytettävissä.",
+      "timed_out": "Vastaus kestää tavallista kauemmin. Yritä myöhemmin uudelleen."
+    },
     "documents": {
       "title": "Dokumenttikirjasto",
       "browse_all": "Selaa kaikkia",

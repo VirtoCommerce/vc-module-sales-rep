@@ -905,6 +905,48 @@ What changes for a reader:
 
 The module's `.Core` assembly ships in this module's package (`module.keep`), so a platform without the Analytics module still starts this one. The diagnostics endpoint describes Google Analytics only.
 
+## Sales Rep Hub assistant
+
+The assistant reads the figures a rep may already see, sends a compact snapshot of them to a language model, and returns an analysis of the situation plus at most three next steps, each with the figures behind it. The rep picks one of four goals: `repeat-orders` (customers due against their own order rhythm), `average-order-value`, `win-back` (customers who stopped ordering through the rep) and `search-gaps` (what customers search for and do not find). The query is `salesRepAssistantAdvice(storeId, goal, organizationId, cultureName, currencyCode, refresh)` on the `sales-rep` schema; without `organizationId` it covers the rep's whole book.
+
+**What leaves the platform.** One request per answer to the configured provider (Anthropic's Messages API by default), holding a fixed instruction text and a JSON snapshot:
+
+* no names, emails or phone numbers of people or organizations: customers appear as opaque refs (`C1`, `C2`, ...) that only the server maps back to organization ids;
+* order figures in the snapshot currency, as days-ago integers instead of dates: counts, totals, averages, the order rhythm (gaps between order days over 24 months), the largest order, 13 months of monthly totals, open cart units and the rep's overdue task count;
+* for a store whose `SalesRep.TrackedActivity.Source` is `Platform` and whose analytics store is available: visits, searches and product views per customer, the products viewed (code and catalogue name: product names are catalogue data, resolved in one batched lookup in the store's catalogue), and **search terms, which are text customers typed**. They are capped (5 per customer, 10 for one customer or the book), cut to 64 characters, stripped of control and format characters, and only ever sent as JSON string values. A term containing an email address, or one that is a phone number in international form (`+` and seven or more digits), is dropped; other digit-heavy terms stay, because part numbers look the same and are what `search-gaps` is about. A name a customer typed into the search box cannot be told apart from a product name and is sent as typed: this is why the feature is off by default, and an operator turning it on accepts it. Google Analytics is never read for the assistant.
+
+The same figures obey the module's data-isolation rule: only the organizations the rep serves, and orders and carts the rep created. In book scope the 20 most relevant customers for the goal are sent, and the first 10 of them with tracked activity and open carts.
+
+**Answers.** `status` is `ok`, `pending` (still being produced: ask again), `no_data` (nothing to analyse, and for `search-gaps` no search term at all; no call is made), `limit_reached` or `unavailable`. `unavailable` covers everything a rep can do nothing about (the store setting off, no provider or key, a provider error, a refusal, a cut-off or invalid answer), as `isAnalyticsAvailable: false` does for tracked figures: never a GraphQL error, with the cause in the server log under a reason code. The answer is validated before it is returned: at most three steps, only known figure ids, and refs the snapshot does not hold are dropped. A caller who serves no organization in scope, or names a store they may not, gets `null`.
+
+**Waiting.** The query waits for the answer at most `SalesRep.Assistant.RequestTimeoutSeconds`, then answers `pending`; the call is not cancelled, finishes in the background and fills the cache. Asking again with the same arguments joins the call in flight or reads the cache, never starts a second one, and is not counted again. After `pending`, poll without `refresh`: a poll joins the call in flight before it looks at the cache, so it never returns the answer a refresh is replacing. A `refresh` of an answer younger than 60 seconds returns that answer (a double click, or a client polling with `refresh`). A failed call is remembered under its own key: for a minute a refresh answers `unavailable` without a new call, while an ordinary ask still gets the last good answer. A failed call answers `unavailable` for one minute without a new call. The in-flight registry, the answer cache and the daily counters live in each platform instance's memory: with several instances, each keeps its own, so a rep's limit is per instance and a restart clears them.
+
+**Enabling it.**
+
+1. Put the provider's API key in the platform configuration, never in a setting (the settings API and the admin UI can read settings):
+
+   ```json
+   "SalesRep": {
+     "Assistant": {
+       "ApiKey": "sk-ant-...",
+       "ProviderTimeoutSeconds": 120,
+       "UseFallbackModel": true
+     }
+   }
+   ```
+
+   or the environment variable `SalesRep__Assistant__ApiKey`. Without a key the assistant answers `unavailable` and never calls out.
+2. Turn on `SalesRep.Assistant.Enabled` for the store.
+3. Grant `sales-rep:assistant` (see [Permissions](#permissions)). The permission is checked for the caller, as `sales-rep-documents:read` is; once granted, the book covers every organization the rep serves.
+
+**What a snapshot costs.** A snapshot is built at most once per 15 minutes per rep, store, goal, scope and currency, next to a model call that takes seconds. Measured in the component harness for a book of two customers on cold caches: 35 database reads (orders 9, carts 3, tasks 1, memberships 1, currencies 1; the rest are the sign-in and store checks and settings reads, which are cached once warm). A full book (20 customers, 10 read in detail) adds one cart read per detailed customer, about 43 database reads, plus the analytics store when the source is `Platform`: one lookup of the reps to leave out, one grouped read of the book's search terms, and four reads per detailed customer (five for a customer without a visit in 60 days), and one batched catalogue lookup for the viewed products' names. In all about 85 to 95 reads on cold caches. One customer costs about 12 reads once caches are warm.
+
+**Refusals and the fallback model.** The model can decline a request for policy reasons. With `UseFallbackModel` on (the default) the default provider asks Anthropic to retry a declined request server-side on the model it recommends for that kind of refusal, inside the same call, so the rep usually still gets an answer; that answer then comes from another model than `SalesRep.Assistant.Model`. With it off, the request is processed on the configured model only, and a refusal answers `unavailable` (reason `refused` in the log).
+
+**Cost guard.** A model call is made only when the store setting is on, a key is configured and the snapshot holds something to analyse. Answers are kept for `SalesRep.Assistant.CacheExpirationMinutes` per rep, store, goal, scope, language and currency; a kept answer is free. Each rep may cause at most `SalesRep.Assistant.DailyRequestLimit` calls per UTC day, `refresh` included; the counters are kept by the assistant itself, so cache settings (or caching turned off) cannot lift the limit, and the limit is checked before a snapshot is built. The fixed instruction text is sent as a cached prompt block.
+
+**Another provider.** The model sits behind `ISalesRepAdviceProvider`; register another implementation after the module's to replace Claude. It runs past the request that started it, so it must not depend on request-scoped services.
+
 ## How it works
 
 A sales rep is not a new entity — the module composes three pieces of existing platform data, so it owns **no database tables** and adds **no EF migrations**:
@@ -1058,10 +1100,13 @@ Full REST documentation is browsable through Swagger on any running platform ins
 | `sales-rep:diagnostics` | Run the analytics diagnostics endpoint and open its back-office blade. Back-office only; it gates no storefront data. |
 | `sales-rep-documents:read` | Browse, search and download documents library files (storefront queries + admin read endpoints). |
 | `sales-rep-documents:write` | Manage the documents library (upload/register, edit metadata, pin, delete). |
+| `sales-rep:assistant` | Ask the Sales Rep Hub assistant (`salesRepAssistantAdvice`). Checked as a permission claim, as `sales-rep-documents:read` is; the organizations it covers are still the ones the rep serves. |
 
 Permissions are granular and composed by **roles** — neither documents permission implies the other (a write-only holder cannot list or download; grant both to managers). Administrators pass every permission check.
 
-The first time a rep is saved and no role yet grants `sales-rep:access`, the module seeds a default role named **"Sales Representative"**. On startup the module also seeds two more roles. **Advanced Sales Representative** (`sales-rep:access` + `sales-rep-documents:read`) is a *membership* role, assigned on an `OrganizationMembership` like **Sales Representative**. **Sales Rep Documents Manager** (`sales-rep-documents:read` + `sales-rep-documents:write` + `sales-rep:diagnostics`) is the single *back-office* role for whoever administers the feature: it deliberately does **not** carry `sales-rep:access`, because that permission is what turns a membership into a rep. Managing rep accounts themselves is not part of it — `SalesRepController` requires the Customer module's member permissions and the platform's security permissions, which are far broader than this feature and are not seeded here. Seeding never edits existing roles: it is suppressed when some role already carries the full permission set *or* a role with the seeded name exists, whatever its permissions — seeded roles belong to the administrator, who may edit or delete them, and may rename them as long as the permission list stays the same (reps are identified by the permission, never by a role's id). When a release **adds** a permission to a seeded role, a role renamed under an earlier release matches neither rule and a fresh role is seeded beside it; this release adds `sales-rep:diagnostics` to **Sales Rep Documents Manager**.
+The first time a rep is saved and no role yet grants `sales-rep:access`, the module seeds a default role named **"Sales Representative"**. On startup the module also seeds two more roles. **Advanced Sales Representative** (`sales-rep:access` + `sales-rep-documents:read` + `sales-rep:assistant`) is a *membership* role, assigned on an `OrganizationMembership` like **Sales Representative**. **Sales Rep Documents Manager** (`sales-rep-documents:read` + `sales-rep-documents:write` + `sales-rep:diagnostics`) is the single *back-office* role for whoever administers the feature: it deliberately does **not** carry `sales-rep:access`, because that permission is what turns a membership into a rep. Managing rep accounts themselves is not part of it — `SalesRepController` requires the Customer module's member permissions and the platform's security permissions, which are far broader than this feature and are not seeded here. Seeding never edits existing roles: it is suppressed when some role already carries the full permission set *or* a role with the seeded name exists, whatever its permissions — seeded roles belong to the administrator, who may edit or delete them, and may rename them as long as the permission list stays the same (reps are identified by the permission, never by a role's id). When a release **adds** a permission to a seeded role, a role renamed under an earlier release matches neither rule and a fresh role is seeded beside it; this release adds `sales-rep:diagnostics` to **Sales Rep Documents Manager**. The assistant release adds `sales-rep:assistant` to **Advanced Sales Representative**, for fresh installs only: on an install that already has that role, grant `sales-rep:assistant` to it (or to whichever role should ask the assistant) by hand.
+
+A permission carried by a *membership* role reaches the rep's sign-in token only for the organization the token is issued for (the platform adds the permissions of the membership roles of the current organization when it issues a token). A rep whose role with `sales-rep:assistant` sits on another organization's membership is refused until they switch to an organization where their membership role carries it, or the permission is granted on a platform role.
 
 ## Settings
 
@@ -1069,6 +1114,11 @@ The first time a rep is saved and no role yet grants `sales-rep:access`, the mod
 |---------|-------|------|---------|---------|
 | `SalesRep.Enabled` | Per store (public) | Boolean | `true` | Toggles visibility of the Sales Rep UI on a store's storefront. |
 | `SalesRep.TrackedActivity.Source` | Per store (public) | Short text | `GoogleAnalytics` | Where searches, product views and visits are read from: `GoogleAnalytics` or `Platform` (the platform's own analytics store). See [Tracked metrics from the platform's own analytics store](#tracked-metrics-from-the-platforms-own-analytics-store). |
+| `SalesRep.Assistant.Enabled` | Per store (public) | Boolean | `false` | Turns the Sales Rep Hub assistant on for the store; the storefront shows or hides the widget by it. See [Sales Rep Hub assistant](#sales-rep-hub-assistant). |
+| `SalesRep.Assistant.Model` | Module | Short text | `claude-opus-5-5` | The model the default provider asks. |
+| `SalesRep.Assistant.CacheExpirationMinutes` | Module | Integer | `1440` | How long an answer is kept per rep, store, goal, scope, language and currency. |
+| `SalesRep.Assistant.DailyRequestLimit` | Module | Integer | `20` | Model calls per rep per UTC day; kept answers are free. |
+| `SalesRep.Assistant.RequestTimeoutSeconds` | Module | Integer | `45` | How long the query waits before answering `pending` (cloud proxies cut requests at about 60 seconds). |
 | `SalesRep.Statistics.CartCacheExpirationMinutes` | Module | Integer | `5` | Lifetime of the cached cart aggregates. `0` stops the family caching anything new. |
 | `SalesRep.Statistics.OrderCacheExpirationMinutes` | Module | Integer | `5` | Same, for the order figures and the used-status vocabulary. |
 | `SalesRep.Statistics.CustomerCountsCacheExpirationMinutes` | Module | Integer | `5` | Same, for the customer counts. |
