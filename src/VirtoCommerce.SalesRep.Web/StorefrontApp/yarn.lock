@@ -2696,16 +2696,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vc-frontend/core@https://github.com/VirtoCommerce/vc-frontend/releases/download/core-v0.2.15/vc-frontend-core-0.2.15.tgz":
-  version: 0.2.15
-  resolution: "@vc-frontend/core@https://github.com/VirtoCommerce/vc-frontend/releases/download/core-v0.2.15/vc-frontend-core-0.2.15.tgz"
+"@vc-frontend/core@https://github.com/VirtoCommerce/vc-frontend/releases/download/core-v0.2.11/vc-frontend-core-0.2.11.tgz":
+  version: 0.2.11
+  resolution: "@vc-frontend/core@https://github.com/VirtoCommerce/vc-frontend/releases/download/core-v0.2.11/vc-frontend-core-0.2.11.tgz"
   peerDependencies:
     "@apollo/client": ^3.14.0
     "@floating-ui/vue": ^2.0.1
     "@internationalized/date": ^3.12.2
     "@intlify/core-base": ^11.4.6
     "@tailwindcss/container-queries": ^0.1.1
-    "@vue/apollo-composable": ^4.2.0
     "@vue/shared": ^3.5.40
     "@vue/test-utils": ^2.5.1
     "@vueuse/core": ^14.3.0
@@ -2716,7 +2715,6 @@ __metadata:
     vue: ^3.5.0
     vue-i18n: ^11.4.0
     vue-router: ^4.6.0
-    yup: ^1.7.1
   peerDependenciesMeta:
     "@tailwindcss/container-queries":
       optional: true
@@ -2726,7 +2724,7 @@ __metadata:
       optional: true
     tw-elements:
       optional: true
-  checksum: 10c0/dde98ef584777b7e17a91a382762fb665aa2928cb6a776463275efec52d788a5a26e5dfa5df5af68f8909f4e44589deaef0c2659d0a23b52653ce97acaf5a003
+  checksum: 10c0/b3c4140e7928d806c18716e865adb6a7bbd322311ba08a5f57ee6fa05c07804a3df67c43b5eb278ef3d89cd4489af346eed0d5b210205af7f1fd27e2eae00147
   languageName: node
   linkType: hard
 
@@ -7207,7 +7205,7 @@ __metadata:
     "@testing-library/vue": "npm:^8.1.0"
     "@types/lodash-es": "npm:^4.17.12"
     "@unhead/vue": "npm:^3.2.1"
-    "@vc-frontend/core": "https://github.com/VirtoCommerce/vc-frontend/releases/download/core-v0.2.15/vc-frontend-core-0.2.15.tgz"
+    "@vc-frontend/core": "https://github.com/VirtoCommerce/vc-frontend/releases/download/core-v0.2.11/vc-frontend-core-0.2.11.tgz"
     "@vee-validate/yup": "npm:^4.15.1"
     "@vitejs/plugin-vue": "npm:^6.0.8"
     "@vue/apollo-composable": "npm:^4.2.2"
