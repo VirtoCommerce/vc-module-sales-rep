@@ -4,6 +4,10 @@
     <SonarQubeTestProject>false</SonarQubeTestProject>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Assistant\Prompts\*.md" LogicalName="VirtoCommerce.SalesRep.Assistant.Prompts.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Anthropic" Version="13.15.0" />
     <PackageReference Include="VirtoCommerce.AssetsModule.Core" Version="3.1010.0" />
     <PackageReference Include="VirtoCommerce.CartModule.Data" Version="3.1014.0" />
     <PackageReference Include="VirtoCommerce.CoreModule.Core" Version="3.1012.0" />

@@ -25,6 +25,9 @@ internal sealed class SqlCommandLog : DbCommandInterceptor
     public IList<string> Of<TContext>() where TContext : DbContext
         => _commands.Where(x => x.Context == typeof(TContext)).Select(x => x.Text).ToList();
 
+    /// <summary>Every command since the last <see cref="Clear"/>, with the context that sent it.</summary>
+    public IList<(Type Context, string Text)> All() => _commands.ToList();
+
     public override InterceptionResult<DbDataReader> ReaderExecuting(DbCommand command, CommandEventData eventData, InterceptionResult<DbDataReader> result)
     {
         Record(command, eventData);

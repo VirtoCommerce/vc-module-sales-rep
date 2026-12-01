@@ -9,4 +9,7 @@ public class SalesRepSearchTerm
     public int Count { get; set; }
 
     public DateTime? LastSearchedDate { get; set; }
+
+    // The smallest result count recorded for the term; 0 means a search that found nothing. Null when the source has none.
+    public int? MinResults { get; set; }
 }

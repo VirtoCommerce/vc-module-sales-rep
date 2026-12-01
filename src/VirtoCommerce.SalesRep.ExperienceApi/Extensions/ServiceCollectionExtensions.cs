@@ -1,5 +1,6 @@
 using GraphQL.MicrosoftDI;
 using Microsoft.Extensions.DependencyInjection;
+using VirtoCommerce.SalesRep.Core.Services.Assistant;
 using VirtoCommerce.SalesRep.ExperienceApi.Services;
 using VirtoCommerce.Xapi.Core.Extensions;
 using VirtoCommerce.Xapi.Core.Infrastructure;
@@ -45,6 +46,7 @@ public static class ServiceCollectionExtensions
         serviceCollection.AddTransient<ISalesRepTopSellerFilterRuleResolver, SalesRepTopSellerFilterRuleResolver>();
 
         serviceCollection.AddTransient<ISalesRepProductResolver, SalesRepProductResolver>();
+        serviceCollection.AddTransient<ISalesRepProductNameResolver, SalesRepProductNameResolver>();
 
         return serviceCollection;
     }

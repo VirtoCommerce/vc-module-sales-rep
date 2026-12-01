@@ -26,6 +26,7 @@ public class SalesRepRoleSeedingComponentTests
     private const string DocumentsRead = ModuleConstants.Security.Permissions.DocumentsRead;
     private const string DocumentsWrite = ModuleConstants.Security.Permissions.DocumentsWrite;
     private const string Diagnostics = ModuleConstants.Security.Permissions.Diagnostics;
+    private const string Assistant = ModuleConstants.Security.Permissions.Assistant;
     private const string AdvancedRoleName = ModuleConstants.Security.Roles.AdvancedSalesRepRoleName;
     private const string ManagerRoleName = ModuleConstants.Security.Roles.DocumentsManagerRoleName;
 
@@ -37,7 +38,7 @@ public class SalesRepRoleSeedingComponentTests
         var roles = await LoadRolesAsync(ctx);
 
         var advanced = roles.Single(x => x.Name == AdvancedRoleName);
-        advanced.Permissions.Select(x => x.Name).Should().BeEquivalentTo([Access, DocumentsRead]);
+        advanced.Permissions.Select(x => x.Name).Should().BeEquivalentTo([Access, DocumentsRead, Assistant]);
 
         // Read is granted alongside write by role composition — write does not imply read in code. Diagnostics
         // rides on the same back-office role rather than a role of its own; Access deliberately does NOT, since
@@ -51,7 +52,7 @@ public class SalesRepRoleSeedingComponentTests
     public async Task Seed_RoleWithAccessAndDocumentsReadExists_SkipsAdvancedRole()
     {
         // Any name — the rep+documents capability combo is what suppresses seeding, extra permissions included.
-        using var ctx = SalesRepTestContext.Create(beforeModuleStart: c => c.CreateRoleAsync("Custom Field Sales", Access, DocumentsRead, "customer:read"));
+        using var ctx = SalesRepTestContext.Create(beforeModuleStart: c => c.CreateRoleAsync("Custom Field Sales", Access, DocumentsRead, Assistant, "customer:read"));
 
         var roles = await LoadRolesAsync(ctx);
         roles.Should().NotContain(x => x.Name == AdvancedRoleName);
@@ -94,6 +95,17 @@ public class SalesRepRoleSeedingComponentTests
         // One role, not two: the rename was skipped precisely so an upgrade cannot end up with both.
         var manager = roles.Should().ContainSingle(x => x.Name == ManagerRoleName).Subject;
         manager.Permissions.Select(x => x.Name).Should().BeEquivalentTo([DocumentsRead, DocumentsWrite]);
+    }
+
+    // The same upgrade path for the membership role: sales-rep:assistant reaches fresh installs only.
+    [Fact]
+    public async Task Seed_AdvancedRoleFromAnEarlierVersionExists_DoesNotGainTheAssistant()
+    {
+        using var ctx = SalesRepTestContext.Create(beforeModuleStart: c => c.CreateRoleAsync(AdvancedRoleName, Access, DocumentsRead));
+
+        var roles = await LoadRolesAsync(ctx);
+        var advanced = roles.Should().ContainSingle(x => x.Name == AdvancedRoleName).Subject;
+        advanced.Permissions.Select(x => x.Name).Should().BeEquivalentTo([Access, DocumentsRead]);
     }
 
     // The permission-set guard is capability-based, so a role covering only part of the set does not suppress it.

@@ -9,6 +9,7 @@ using VirtoCommerce.GoogleEcommerceAnalyticsModule.Core.Services;
 using VirtoCommerce.Platform.Core.Common;
 using VirtoCommerce.Platform.Core.Modularity;
 using VirtoCommerce.SalesRep.Core;
+using VirtoCommerce.SalesRep.Core.Extensions;
 using VirtoCommerce.SalesRep.Core.Models;
 using VirtoCommerce.SalesRep.Core.Services;
 
@@ -49,6 +50,7 @@ public class TrackedSalesRepCustomerInsightsService : SalesRepCustomerInsightsSe
                 term.Term = x.Subject;
                 term.Count = x.Count;
                 term.LastSearchedDate = x.LastOccurredAt;
+                term.MinResults = x.GetMinResults();
                 return term;
             })
             .ToList();
