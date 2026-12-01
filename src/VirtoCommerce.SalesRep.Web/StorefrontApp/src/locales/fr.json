@@ -543,6 +543,230 @@
       "footnote": "{from} – {to}, mois en cours jusqu'au {today}. Les ventes sont nettes, par date de commande ; les commandes annulées sont exclues.",
       "footnote_closed": "{from} – {to}. Les ventes sont nettes, par date de commande ; les commandes annulées sont exclues.",
       "footnote_upcoming": "Cette période n'a pas encore commencé."
+    },
+    "metrics": {
+      "ui": {
+        "glossary_button": "Que signifient ces chiffres ?",
+        "glossary_title": "Ce que signifient les chiffres",
+        "hint_label": "Ce que signifie « {title} »",
+        "sections": {
+          "what": "Ce qui est compté",
+          "period": "Période",
+          "freshness": "Fraîcheur des données",
+          "caveats": "À garder en tête",
+          "reading": "Comment l'interpréter",
+          "actions": "Ce qui aide généralement"
+        }
+      },
+      "entries": {
+        "general": {
+          "title": "Comment sont comptés les chiffres de l'espace",
+          "what": "Les chiffres sur les commandes, les ventes et les meilleures ventes ne comptent que les commandes que vous avez passées vous-même, dans la boutique actuelle, pour les clients qui vous sont attribués, et les chiffres sur les paniers ne comptent que vos propres paniers. Les commandes passées par les membres du client eux-mêmes ou par toute autre personne ne sont pas incluses : les chiffres montrent donc votre activité avec le client, et non tout ce que le client a acheté. Les commandes annulées et les modèles de commandes récurrentes sont exclus de tous les comptages et de tous les totaux.",
+          "period": "Les jours, semaines, mois et années suivent le fuseau horaire réglé sur votre appareil, et les semaines commencent le lundi. Une période qui inclut aujourd'hui court jusqu'à la fin de la journée. Une comparaison utilise les mêmes jours de la période précédente, par exemple du 1er au 15 de ce mois par rapport au 1er au 15 du mois dernier.",
+          "freshness": "Les chiffres sont actualisés chaque fois que vous ouvrez ou rechargez une page. La plupart des chiffres sur les commandes et les paniers sont recalculés lorsqu'une de vos commandes ou un de vos paniers change, et par défaut ils n'ont jamais plus de 5 minutes au chargement de la page. L'activité suivie des clients a son propre délai, décrit pour chaque chiffre.",
+          "caveats": "Les montants sont convertis dans la devise sélectionnée dans la boutique, sauf mention contraire pour un chiffre, et les commandes dans une devise qui n'est pas configurée sur la plateforme sont exclues. Les chiffres sur les paniers ne comprennent que les paniers dans la devise sélectionnée. Si une page reste ouverte après minuit, rechargez-la pour que les périodes passent au nouveau jour ; la page « Rapports » le fait d'elle-même.",
+          "reading": "La plupart des chiffres reposent sur peu de commandes, donc une seule commande peut faire beaucoup varier un pourcentage : regardez le nombre de commandes derrière un pourcentage, pas seulement le pourcentage, et ne considérez une variation comme inhabituelle que si elle sort de la fourchette que vous observez d'ordinaire. Une période qui vient de commencer compte peu de jours, et une variation par rapport à la période précédente peut être saisonnière : la même période de l'année dernière est donc souvent un meilleur repère. Après une période exceptionnellement bonne ou mauvaise, la suivante est généralement plus proche de la normale, et des chiffres qui évoluent ensemble ne montrent pas que l'un a causé l'autre.",
+          "actions": "Attendez de voir si une variation se confirme sur la période suivante avant d'agir, et ne présentez pas à un client une seule bonne ou mauvaise période comme une tendance."
+        },
+        "new_orders": {
+          "title": "Commandes au statut « New »",
+          "what": "Le nombre de commandes que vous avez passées au cours des 7 derniers jours et qui sont actuellement au statut « New », avec leur montant total. La ligne en dessous indique combien de commandes vous avez passées au cours des mêmes 7 jours, quel que soit leur statut, sauf annulé.",
+          "period": "Les 7 derniers jours, aujourd'hui compris, du début de la journée d'il y a 6 jours à la fin de la journée. Il n'y a pas de comparaison avec une période précédente.",
+          "caveats": "Les commandes encore au statut « New » mais passées il y a plus de 7 jours ne sont pas comptées, bien que le titre laisse penser qu'il s'agit de toutes les commandes à ce statut. Le statut pris en compte est celui qu'une commande a maintenant : une commande passée au cours des 7 derniers jours et déjà traitée n'est donc pas comptée. La carte recherche un statut nommé « New » ; si votre boutique utilise un autre nom pour les nouvelles commandes, le chiffre est toujours 0."
+        },
+        "orders_week": {
+          "title": "Commandes cette semaine",
+          "what": "Le nombre de commandes que vous avez passées pour vos clients cette semaine, avec leur montant total en dessous.",
+          "period": "Du lundi de cette semaine à la fin de la journée. La variation compare avec les mêmes jours de la semaine dernière, du lundi au même jour de la semaine.",
+          "caveats": "Le pourcentage compare le nombre de commandes, et non leur montant total. Il est masqué si vous n'avez passé aucune commande pendant les mêmes jours de la semaine dernière. Le lundi, les deux semaines ne comptent qu'un jour, donc la variation repose sur très peu de commandes.",
+          "reading": "Le pourcentage compare le nombre de commandes que vous avez passées avec les mêmes jours de la semaine dernière, et sur si peu de jours une seule commande peut transformer une hausse en baisse. Une baisse montre que vous avez passé moins de commandes, et non que vos clients ont moins acheté : les commandes passées par les membres de vos clients eux-mêmes ne sont pas comptées."
+        },
+        "orders_mtd": {
+          "title": "Commandes depuis le début du mois",
+          "what": "Le nombre de commandes que vous avez passées pour vos clients depuis le 1er du mois, avec leur montant total en dessous.",
+          "period": "Du 1er du mois à la fin de la journée. La variation compare avec les mêmes jours du mois dernier ; si le mois dernier est plus court, sa partie s'arrête à son dernier jour.",
+          "caveats": "Le pourcentage compare le nombre de commandes, et non leur montant total. Il est masqué si vous n'avez passé aucune commande pendant les mêmes jours du mois dernier.",
+          "reading": "Le pourcentage compare avec les mêmes jours du mois dernier, mais en début de mois les deux côtés reposent sur très peu de commandes. Une baisse montre que vous avez passé moins de commandes, et non que vos clients ont moins acheté : les commandes passées par les membres de vos clients eux-mêmes ne sont pas comptées. Une baisse par rapport au mois dernier peut être saisonnière : vérifiez donc le même mois de l'année dernière sur la page « Rapports »."
+        },
+        "orders_ytd": {
+          "title": "Commandes depuis le début de l'année",
+          "what": "Le nombre de commandes que vous avez passées depuis le 1er janvier de cette année, avec leur montant total en dessous. Sur la page d'un client, seules les commandes que vous avez passées pour ce client sont comptées.",
+          "period": "Du 1er janvier à la fin de la journée. La variation compare avec la période du 1er janvier au même jour de l'année dernière.",
+          "caveats": "Le pourcentage compare le nombre de commandes, et non leur montant total. Il est masqué si vous n'avez passé aucune commande pendant les mêmes jours de l'année dernière.",
+          "reading": "Le pourcentage compare avec les mêmes jours de l'année dernière, ce qui tient compte des saisons, mais pendant les premières semaines de l'année les deux côtés reposent sur très peu de commandes. Une baisse montre que vous avez passé moins de commandes, et non que vos clients ont moins acheté : les commandes passées par les membres de vos clients eux-mêmes ne sont pas comptées. Une année dernière exceptionnellement forte fait paraître cette année plus faible, même si rien n'a changé.",
+          "actions": "Sur la page d'un client, si cette année reste nettement en retrait par rapport à l'année dernière après ces vérifications, ouvrez l'activité du client pour voir si ses membres visitent encore le site et y font des recherches, puis appelez pour demander comment le client commande maintenant et si quelque chose a changé. Créez une tâche de relance pour ce qui a été convenu."
+        },
+        "purchased_mtd": {
+          "title": "Achats depuis le début du mois",
+          "what": "Le montant total des commandes que vous avez passées pour ce client depuis le 1er du mois. La ligne en dessous indique ce montant en part du même total depuis le 1er janvier.",
+          "period": "Du 1er du mois à la fin de la journée ; la part le compare à la période du 1er janvier à la fin de la journée.",
+          "caveats": "Malgré le titre, le montant ne comprend que les commandes que vous avez passées, et non tout ce que le client a acheté. Sur cette carte, le grand chiffre est un montant, alors que sur la carte « Commandes depuis le début du mois » du tableau de bord, c'est un nombre de commandes. La part est arrondie au pourcent entier et affiche 0 % s'il n'y a eu aucune commande cette année.",
+          "reading": "En début de mois, le montant est faible, et en début d'année, la part de l'année est élevée, parce que les deux périodes viennent tout juste de commencer. Une seule grosse commande peut faire paraître un mois très bon, et le mois suivant est alors généralement plus proche de la normale. Le montant ne couvre que les commandes que vous avez passées : un chiffre bas ne montre donc pas ce que le client a acheté de lui-même."
+        },
+        "avg_order_value": {
+          "title": "Valeur moyenne des commandes",
+          "what": "Le montant total des commandes que vous avez passées pour ce client depuis le 1er janvier, divisé par le nombre de ces commandes.",
+          "period": "Du 1er janvier à la fin de la journée.",
+          "caveats": "Elle affiche 0 si vous n'avez passé aucune commande pour le client cette année. Ce n'est pas le même chiffre que la valeur moyenne des commandes de la page « Rapports », qui couvre la période choisie sur cette page.",
+          "reading": "Avec seulement quelques commandes cette année, une seule grosse ou petite commande détermine la moyenne, et une valeur extrême revient généralement vers la normale par la suite. Le même total réparti sur plus de commandes donne une moyenne plus basse : il vaut donc la peine de vérifier si le nombre de commandes a augmenté en même temps.",
+          "actions": "En général, aucune action n'est nécessaire pour une variation de la seule moyenne, et mieux vaut ne pas évoquer une moyenne plus basse avec le client lorsqu'elle repose sur peu de commandes."
+        },
+        "recent_orders": {
+          "title": "Mes commandes récentes",
+          "what": "Les dernières commandes que vous avez passées pour vos clients, ou pour ce client sur la page d'un client, les plus récentes d'abord par défaut. « Total » est le montant total tel qu'il figure sur la commande, dans la devise de la commande. Sur la page d'un client, « Articles » est le nombre de lignes de la commande.",
+          "period": "Toutes vos commandes, sans limite de date.",
+          "caveats": "Le widget n'affiche que quelques lignes, 5 par défaut, et peut être filtré par statut. Les commandes annulées peuvent apparaître ici, bien que les nombres de commandes des cartes les excluent. Les totaux ne sont pas convertis : on ne peut donc pas additionner à partir de cette liste des commandes dans des devises différentes.",
+          "reading": "Une commande annulée peut apparaître dans cette liste, et une commande annulée n'est pas un achat. Des problèmes comme les annulations ont tendance à s'accumuler avec le temps dans une relation commerciale : plusieurs annulations récentes pour un même client méritent donc un examen plus attentif.",
+          "actions": "Pour un client qui a eu des annulations récentes, appelez et posez une question ouverte sur ce qui n'a pas fonctionné, transmettez tout problème de produit ou de livraison à l'équipe concernée et créez une tâche de relance."
+        },
+        "active_carts": {
+          "title": "Paniers actifs",
+          "what": "La quantité totale de produits sélectionnés pour le paiement dans votre propre panier principal pour chaque client, en ne comptant que les paniers dans la devise sélectionnée. La ligne en dessous indique la quantité dans ces mêmes paniers qui n'est pas sélectionnée pour le paiement. La dernière ligne indique la quantité sur les lignes de panier ajoutées ou modifiées cette semaine.",
+          "period": "Les paniers dans leur état actuel, sans limite de date. La dernière ligne couvre les lignes de panier ajoutées ou modifiées du lundi de cette semaine à la fin de la journée.",
+          "caveats": "Le chiffre compte des quantités de produits, et non des paniers : un panier contenant 3 unités d'un produit affiche 3. Les paniers des membres du client ne sont pas inclus. La dernière ligne ne compte que les lignes encore présentes dans le panier, n'est pas une comparaison avec la semaine dernière et s'affiche en vert même lorsqu'elle vaut 0.",
+          "reading": "Il s'agit d'articles dans des paniers que vous avez préparés vous-même, et non dans les paniers de vos clients : le chiffre montre donc des commandes que vous avez commencées plutôt que l'intérêt des clients. Les articles qui restent dans un panier pendant des semaines, ou que le client achète régulièrement, servent souvent de liste de réapprovisionnement plutôt que de commande oubliée, et les articles non sélectionnés pour le paiement sont souvent mis de côté volontairement.",
+          "actions": "Avant de relancer, vérifiez si une commande contenant ces articles a été passée depuis. Si le panier sert de liste de réapprovisionnement, une liste enregistrée de ces articles partagée avec le client convient généralement mieux que de traiter le panier comme une commande perdue ; s'il attend la décision du client, il vaut la peine de demander si quelqu'un de son côté doit l'approuver."
+        },
+        "my_customers": {
+          "title": "Mes clients",
+          "what": "Le nombre de clients (organisations) qui vous sont attribués. La ligne en dessous indique pour combien d'entre eux vous avez passé au moins une commande ce mois-ci, et la dernière ligne combien vous ont été attribués ce mois-ci.",
+          "period": "Le nombre de clients correspond à la situation actuelle. Les deux lignes en dessous couvrent la période du 1er du mois à la fin de la journée.",
+          "freshness": "Une attribution nouvelle ou retirée apparaît à la prochaine ouverture de la page.",
+          "caveats": "Le libellé « nouveaux clients » désigne les clients qui vous ont été nouvellement attribués, et non les clients nouvellement inscrits, et un client dont l'attribution est retirée puis rétablie compte de nouveau comme nouveau. Le libellé « ont commandé ce mois-ci » ne compte que les commandes que vous avez passées. La dernière ligne s'affiche en vert même lorsqu'elle vaut 0.",
+          "reading": "Le libellé « ont commandé ce mois-ci » compte les clients pour lesquels vous avez passé une commande : cela ne montre donc pas qui a acheté de son côté, et ce chiffre est naturellement bas en début de mois. Les clients commandent selon des cycles très différents : comparez donc chacun avec son propre intervalle habituel entre deux commandes avant de considérer la prochaine commande d'un client comme en retard. Un client nouvellement attribué n'a pas encore d'historique de commandes avec vous, il n'y a donc rien à comparer.",
+          "actions": "Pour un client nouvellement attribué, un appel ou un message de présentation convient généralement mieux que de le traiter comme un client dont la prochaine commande est en retard."
+        },
+        "top_sellers": {
+          "title": "Meilleures ventes",
+          "what": "Les produits les plus vendus dans les commandes que vous avez passées, classés par unités par défaut, ou par revenus. « Unités » est la quantité totale commandée, et « Revenus » est le prix de la ligne multiplié par la quantité, converti dans la devise sélectionnée.",
+          "period": "Du 1er janvier à la fin de la journée, bien que le widget n'affiche pas la période.",
+          "freshness": "La liste n'est pas recalculée lorsqu'une commande change : par défaut, elle peut donc avoir jusqu'à 5 minutes de retard.",
+          "caveats": "Les revenus proviennent des lignes de commande : ils n'incluent donc pas la livraison et peuvent différer des totaux des commandes. Les lignes annulées et les commandes annulées sont exclues. Le widget affiche 5 produits par défaut et 10 au maximum.",
+          "reading": "Avec peu de commandes, une seule grosse commande peut placer un produit en tête de liste : un bon classement ne montre donc pas que beaucoup de clients le veulent."
+        },
+        "overdue_tasks": {
+          "title": "Tâches en retard",
+          "what": "Le nombre de tâches qui vous sont assignées, encore ouvertes et dont l'échéance était antérieure à aujourd'hui.",
+          "period": "Échéance antérieure au début de la journée sur votre appareil ; une tâche dont l'échéance est aujourd'hui n'est pas en retard.",
+          "caveats": "Les tâches sont comptées pour vous personnellement, pour tous les clients et toutes les boutiques. L'avis est masqué lorsqu'aucune tâche n'est en retard. Il n'est disponible que si le module de gestion des tâches est installé.",
+          "actions": "Lorsque plusieurs tâches sont en retard, il vaut la peine de commencer par celles des clients qui ont récemment eu un problème, comme une commande annulée, ou qui font partie de vos plus gros clients."
+        },
+        "customer_visits": {
+          "title": "Total des visites",
+          "what_ga": "Le nombre de fois où les membres du client se sont connectés à la boutique, tel qu'enregistré par Google Analytics. « Dernière connexion web » est l'heure de la connexion la plus récente, et l'onglet « Connexions » et les lignes de connexion listent les mêmes connexions.",
+          "what_platform": "Le nombre de visites des membres du client : une visite est comptée chaque fois qu'une personne connectée ouvre le site dans un nouvel onglet du navigateur, puis de nouveau après une connexion ou un passage au compte de ce client. « Dernière connexion web » est le début de la visite la plus récente, et l'onglet « Connexions » et les lignes de connexion listent les mêmes visites.",
+          "period": "« Total des visites » et « Dernière connexion web » couvrent tout l'historique enregistré. L'onglet « Connexions » de la page « Activité » suit la période choisie sur cette page, cette année par défaut.",
+          "freshness_ga": "Les nouvelles connexions peuvent mettre jusqu'à 48 heures à apparaître.",
+          "freshness_platform": "Les nouvelles visites apparaissent généralement en quelques secondes ; ouvrez ou rechargez la page pour les voir.",
+          "caveats_ga": "Une nouvelle visite d'une personne dont la session est toujours ouverte n'est pas comptée, car seules les connexions sont enregistrées. Les heures des lignes d'activité sont arrondies à l'heure. L'activité marquée comme provenant de l'équipe commerciale, ou réalisée par une personne de l'équipe commerciale connectée en tant que client, est exclue.",
+          "caveats_platform": "Malgré les libellés « Dernière connexion web » et « connexion », chaque élément est une visite, et non une connexion ; recharger un onglet n'ajoute pas de visite, mais ouvrir un nouvel onglet en ajoute une. Les visites des personnes de l'équipe commerciale actuellement attribuées au client et les sessions dans lesquelles une personne de l'équipe commerciale est connectée en tant que client sont exclues, mais une personne de l'équipe commerciale qui n'est plus attribuée au client peut apparaître comme le client. L'historique est conservé 395 jours par défaut, donc « Total des visites » couvre au plus cette durée.",
+          "reading_ga": "Plus de connexions que d'habitude pour ce client peuvent indiquer un intérêt d'achat, et un changement dans la fréquence de ses venues en dit plus que le total. Les connexions récentes peuvent mettre deux jours à apparaître, et une personne qui reste connectée n'est pas comptée de nouveau. Si les connexions s'arrêtent pour un client qui venait souvent, vérifiez vos commandes récentes pour ce client et si son contact achats a changé avant d'y voir un signal d'alerte.",
+          "reading_platform": "Chaque nouvel onglet du navigateur compte comme une visite : comparez donc la fréquence des venues de ce client avec ses habitudes plutôt que de lire le total. Plus de visites que d'habitude peuvent indiquer un intérêt d'achat ; si les visites s'arrêtent pour un client qui venait souvent, vérifiez vos commandes récentes pour ce client et si son contact achats a changé. Une personne de l'équipe commerciale qui n'est plus attribuée au client peut apparaître comme le client : vérifiez donc les lignes d'activité avant d'interpréter une hausse soudaine comme de l'intérêt.",
+          "actions": "Avant de contacter le client, ouvrez ses vues de produit et ses recherches pour voir ce qui a été consulté. Lorsque les visites augmentent, un message sur ces produits ou une liste partagée de ces produits aide généralement, et mieux vaut demander ce dont le client a besoin que de supposer qu'il est prêt à acheter. Lorsque les visites s'arrêtent pour un client qui venait régulièrement, un court appel pour prendre des nouvelles et une tâche de relance sont à envisager."
+        },
+        "customer_searches": {
+          "title": "Recherches",
+          "what": "Les recherches que les membres du client ont lancées depuis la barre de recherche de la boutique ou en scannant un code-barres, regroupées par terme de recherche, avec le nombre de fois où chaque terme a été recherché. « Dernier terme recherché » indique le plus récent.",
+          "period": "Sur la page d'un client, les listes couvrent la période du 1er janvier à la fin de la journée et affichent 5 termes. Sur la page « Activité », elles suivent la période choisie sur cette page, cette année par défaut. « Dernier terme recherché » couvre tout l'historique enregistré.",
+          "freshness_ga": "Les nouvelles recherches peuvent mettre jusqu'à 48 heures à apparaître.",
+          "freshness_platform": "Les nouvelles recherches apparaissent généralement en quelques secondes ; ouvrez ou rechargez la page pour les voir.",
+          "caveats_ga": "Les listes sont établies à partir d'un nombre limité d'enregistrements parmi les plus récents ou les plus fréquents : les nombres pour les termes recherchés il y a longtemps ou rarement peuvent donc être inférieurs à la réalité. Les termes qui ne diffèrent que par les majuscules sont comptés séparément. Les recherches marquées comme provenant de l'équipe commerciale, ou effectuées par une personne de l'équipe commerciale connectée en tant que client, sont exclues.",
+          "caveats_platform": "Les termes sont enregistrés en minuscules : le même mot saisi avec ou sans majuscules compte donc comme un seul terme, et un terme recherché deux fois compte deux fois. Les recherches des personnes de l'équipe commerciale actuellement attribuées au client sont exclues, mais une personne de l'équipe commerciale qui n'est plus attribuée au client peut apparaître comme le client. L'historique est conservé 395 jours par défaut.",
+          "reading_ga": "Les termes fréquents montrent ce que cherchent les membres du client, avec leurs propres mots ; le même mot avec des majuscules différentes apparaît sur des lignes séparées, additionnez donc ces lignes. Un terme recherché encore et encore, ou plusieurs termes proches à peu d'intervalle, signifie souvent que les premières recherches n'ont pas trouvé ce qui était voulu. Les recherches récentes peuvent mettre deux jours à apparaître, et cette page ne peut pas montrer quelles recherches n'ont donné aucun résultat.",
+          "reading_platform": "Les termes fréquents montrent ce que cherchent les membres du client, avec leurs propres mots, et chaque recherche lancée compte : une personne qui répète un terme fait donc monter son nombre. Un terme recherché encore et encore, ou plusieurs termes proches à la suite dans les lignes d'activité, signifie souvent que les premières recherches n'ont pas trouvé ce qui était voulu. Cette page ne peut pas montrer quelles recherches n'ont donné aucun résultat, et les recherches d'une personne de l'équipe commerciale qui n'est plus attribuée au client peuvent apparaître comme celles du client.",
+          "actions": "Vérifiez d'abord si vous avez déjà passé une commande pour ces produits, puis recherchez vous-même dans le catalogue le terme, la forme développée de toute abréviation qu'il contient, et une éventuelle référence avec et sans séparateurs. Si le produit existe, envoyez au client un lien ou une liste partagée ; sinon, prévenez l'équipe qui gère le catalogue et proposez une alternative."
+        },
+        "customer_product_views": {
+          "title": "Vues de produit",
+          "what": "Le nombre de fois où les membres du client ont ouvert la page de détail de chaque produit, avec la date de la dernière vue. « Dernier produit consulté » est le produit consulté le plus récemment.",
+          "period": "Sur la page d'un client, les listes couvrent la période du 1er janvier à la fin de la journée et affichent 5 produits. Sur la page « Activité », elles suivent la période choisie sur cette page, cette année par défaut. « Dernier produit consulté » couvre tout l'historique enregistré.",
+          "freshness_ga": "Les nouvelles vues de produit peuvent mettre jusqu'à 48 heures à apparaître.",
+          "freshness_platform": "Les nouvelles vues de produit apparaissent généralement en quelques secondes ; ouvrez ou rechargez la page pour les voir.",
+          "caveats_ga": "Les listes sont établies à partir d'un nombre limité d'enregistrements parmi les plus récents ou les plus fréquents : les nombres pour les produits consultés il y a longtemps ou rarement peuvent donc être inférieurs à la réalité. Les vues marquées comme provenant de l'équipe commerciale, ou effectuées par une personne de l'équipe commerciale connectée en tant que client, sont exclues.",
+          "caveats_platform": "Les vues des personnes de l'équipe commerciale actuellement attribuées au client sont exclues, mais une personne de l'équipe commerciale qui n'est plus attribuée au client peut apparaître comme le client. L'historique est conservé 395 jours par défaut.",
+          "reading_ga": "Un produit consulté encore et encore, ou plus souvent que ce client ne consulte habituellement des produits, peut indiquer un intérêt d'achat, même si, dans les achats entre entreprises, une vue peut aussi servir à recueillir des informations pour une autre personne de l'entreprise ou pour un appel d'offres. Les vues récentes peuvent mettre deux jours à apparaître, et les nombres pour les produits consultés il y a longtemps ou rarement peuvent être inférieurs à la réalité.",
+          "reading_platform": "Un produit consulté encore et encore, ou plus souvent que d'habitude, peut indiquer un intérêt d'achat, même si, dans les achats entre entreprises, une vue peut aussi servir à recueillir des informations pour une autre personne de l'entreprise ou pour un appel d'offres. Les vues d'une personne de l'équipe commerciale qui n'est plus attribuée au client peuvent apparaître comme celles du client : vérifiez donc les lignes d'activité avant d'interpréter une hausse soudaine comme de l'intérêt.",
+          "actions": "Vérifiez d'abord si vous avez déjà passé une commande pour les produits consultés. Sinon, un message avec des informations sur ces produits ou une liste partagée de ces produits aide généralement, et mieux vaut demander ce dont le client a besoin que de supposer qu'il est prêt à acheter."
+        },
+        "activity_counts": {
+          "title": "Compteurs des onglets d'activité",
+          "what": "Le nombre affiché à côté de chaque onglet de la page « Activité » : les commandes que vous avez passées, les clients qui vous ont été nouvellement attribués, ainsi que les recherches, vues de produit et connexions des clients sur la période choisie. « Toutes » est la somme des nombres des autres onglets.",
+          "period": "La période choisie sur la page : ce mois-ci, cette année (par défaut) ou toute la période, chaque fois jusqu'à la fin de la journée. Sur la page d'un client, seul ce client est compté.",
+          "freshness_ga": "Les recherches, vues de produit et connexions peuvent mettre jusqu'à 48 heures à apparaître.",
+          "freshness_platform": "Les recherches, vues de produit et visites apparaissent généralement en quelques secondes ; ouvrez ou rechargez la page pour les voir.",
+          "caveats_ga": "Les recherches, vues de produit et connexions sont comptées une par une, alors que la liste les regroupe en lignes par heure : le nombre d'un onglet peut donc être supérieur au nombre de lignes. L'onglet « Commandes » peut inclure des commandes annulées, que les chiffres de commandes du tableau de bord excluent. Un tiret à la place d'un nombre signifie que l'activité suivie n'a pas pu être lue.",
+          "caveats_platform": "L'onglet « Connexions » compte des visites, qui commencent à chaque nouvel onglet du navigateur ou à chaque connexion, et pas seulement des connexions. L'onglet « Commandes » peut inclure des commandes annulées, que les chiffres de commandes du tableau de bord excluent. Un tiret à la place d'un nombre signifie que l'activité suivie n'a pas pu être lue."
+        },
+        "customers_ytd_purchases": {
+          "title": "Achats de l'année",
+          "what": "Le montant total des commandes que vous avez passées pour ce client depuis le 1er janvier, avec le nombre de ces commandes en dessous.",
+          "period": "Du 1er janvier à la fin de la journée.",
+          "caveats": "Malgré le titre, seules les commandes que vous avez passées sont incluses, et non tout ce que le client a acheté. Les montants sont convertis dans la devise par défaut de la boutique, qui peut différer de la devise sélectionnée dans la boutique.",
+          "reading": "C'est ce que vous avez commandé pour le client cette année, et non tout ce qu'il a acheté, et avec peu de commandes une seule commande change beaucoup ce chiffre. Comparez-le avec « Année dernière », qui couvre les mêmes jours de l'année dernière. Triée selon cette colonne, la liste montre quels clients représentent la plus grande part de votre activité, et un sujet d'inquiétude chez l'un d'eux compte davantage que chez un petit client.",
+          "actions": "Quand le temps manque, appelez d'abord les clients qui ont les montants les plus élevés ici et qui donnent aussi un motif d'inquiétude, comme un délai inhabituellement long depuis votre dernière commande ou une annulation récente, et créez une tâche de relance pour chacun."
+        },
+        "customers_last_year": {
+          "title": "Année dernière",
+          "what": "Le montant total des commandes que vous avez passées pour ce client l'année dernière, jusqu'au même jour qu'aujourd'hui.",
+          "period": "Du 1er janvier de l'année dernière à la fin du même jour l'année dernière, et non toute l'année dernière.",
+          "caveats": "Le titre laisse penser qu'il s'agit de toute l'année, mais le montant s'arrête à la date d'aujourd'hui l'année dernière, pour pouvoir être comparé avec « Achats de l'année ». Seules les commandes que vous avez passées sont incluses, converties dans la devise par défaut de la boutique.",
+          "reading": "Comparé avec « Achats de l'année », il montre si votre activité avec ce client est en avance ou en retard par rapport au même moment de l'année dernière, ce qui tient compte des saisons. Avec peu de commandes, une seule commande peut faire paraître l'écart important, et une année dernière exceptionnellement forte fait paraître cette année plus faible. Être en retard montre que vous avez commandé moins pour le client, et non que le client a moins acheté : les commandes passées par les membres du client eux-mêmes ne sont pas comptées.",
+          "actions": "Si cette année reste nettement en retrait par rapport à l'année dernière après ces vérifications, ouvrez l'activité du client pour voir si ses membres visitent encore le site et y font des recherches, puis appelez pour demander comment le client commande maintenant et si quelque chose a changé, et créez une tâche de relance."
+        },
+        "customers_last_order": {
+          "title": "Ma dernière commande",
+          "what": "La date et le numéro de la commande la plus récente que vous avez passée pour ce client.",
+          "period": "Toutes vos commandes, sans limite de date.",
+          "caveats": "Les commandes passées par les membres du client eux-mêmes ou par toute autre personne ne sont pas affichées ici. La commande affichée peut être une commande annulée, que les colonnes d'achats excluent.",
+          "reading": "C'est la dernière commande que vous avez passée, et non le dernier achat du client : le client a peut-être commandé de son côté depuis. Évaluez l'écart par rapport à la fréquence à laquelle vous commandez habituellement pour ce client : le même écart compte davantage pour un client pour lequel vous commandez souvent que pour un client pour lequel vous commandez rarement, et avec seulement une ou deux commandes passées, il n'y a pas encore de rythme établi. Une commande annulée peut apparaître ici : vérifiez donc son statut.",
+          "actions": "Ouvrez d'abord l'activité du client pour voir si ses membres visitent encore le site et y font des recherches. Si l'écart est long pour ce client, appelez ou envoyez un message et proposez de préparer une commande avec ses articles habituels. Vous pouvez aussi lui envoyer une liste enregistrée, un catalogue ou une grille tarifaire. Créez une tâche de relance. Un coupon, si des coupons sont disponibles, n'a sa place qu'à un stade ultérieur, après d'autres prises de contact."
+        },
+        "reporting_sales": {
+          "title": "Ventes",
+          "what": "Le montant total des commandes que vous avez passées pour tous vos clients, ou pour le client choisi en haut de la page, sur la période choisie. Le graphique montre ce même montant pour chaque mois.",
+          "period": "La période choisie : cette année (par défaut), les 6 ou 12 derniers mois, mois en cours compris, ou un trimestre de cette année. Le mois en cours court jusqu'à la fin de la journée, et les mois qui n'ont pas encore commencé ne sont pas comptés.",
+          "caveats": "Seules les commandes que vous avez passées sont incluses, et les commandes annulées sont exclues. Les montants élevés sont abrégés et arrondis, par exemple 1,2K. Le sous-titre du graphique ne fait la moyenne que des mois terminés.",
+          "reading": "Les ventes ici sont ce que vous avez commandé : une baisse montre donc moins d'activité passant par vous, pas forcément moins d'achats de la part du client. Comparez un mois avec le même mois de l'année dernière plutôt qu'avec le mois précédent, car une variation par rapport au mois précédent peut être saisonnière, et attendez-vous à ce qu'un mois exceptionnellement fort soit suivi d'un mois plus normal. Une seule grosse commande peut faire ressortir un mois isolé.",
+          "actions": "Choisissez un seul client en haut de la page pour voir si une variation vient d'un client ou de plusieurs. Si l'un de vos plus gros clients est nettement en retard par rapport à l'année dernière, vérifiez son activité sur le site et la date de votre dernière commande, puis appelez pour demander si quelque chose a changé."
+        },
+        "reporting_orders": {
+          "title": "Commandes",
+          "what": "Le nombre de commandes que vous avez passées pour tous vos clients, ou pour le client choisi en haut de la page, sur la période choisie.",
+          "period": "La période choisie sur la page, le mois en cours allant jusqu'à la fin de la journée.",
+          "caveats": "Seules les commandes que vous avez passées sont comptées, et les commandes annulées sont exclues.",
+          "reading": "Avec peu de commandes par mois, une commande de plus ou de moins fait beaucoup varier l'écart par rapport à l'année dernière : regardez donc le nombre de commandes, pas seulement le pourcentage. Il vaut la peine de le lire avec « Ventes » et « Valeur moyenne des commandes », car des commandes moins nombreuses mais plus importantes peuvent laisser les ventes inchangées. Une baisse sur plusieurs mois en dit plus qu'un seul mois, mais elle montre moins de commandes passant par vous, pas forcément moins d'achats de la part du client."
+        },
+        "reporting_aov": {
+          "title": "Valeur moyenne des commandes",
+          "what": "Les ventes de la période choisie divisées par le nombre de commandes de cette période. Le graphique montre le même calcul pour chaque mois.",
+          "period": "La période choisie sur la page, le mois en cours allant jusqu'à la fin de la journée.",
+          "caveats": "Le chiffre de la période divise le total des ventes par le total des commandes, et n'est pas la moyenne des valeurs mensuelles : un mois avec beaucoup de commandes pèse donc davantage. Ce n'est pas le même chiffre que « Valeur moyenne des commandes » sur la page d'un client, qui couvre toujours cette année. Un tiret signifie qu'il n'y a eu aucune commande.",
+          "reading": "Avec peu de commandes dans un mois, une seule grosse ou petite commande détermine la moyenne, et un mois extrême est généralement suivi d'un mois plus normal. Il vaut la peine de vérifier si le nombre de commandes a augmenté en même temps, car les mêmes ventes réparties sur plus de commandes donnent une moyenne plus basse.",
+          "actions": "En général, aucune action n'est nécessaire pour une variation de la seule moyenne, et mieux vaut ne pas l'évoquer avec un client lorsqu'elle repose sur peu de commandes."
+        },
+        "reporting_month_to_date": {
+          "title": "Mois en cours à ce jour",
+          "what": "Les ventes des commandes que vous avez passées du 1er du mois en cours à la fin de la journée, avec une prévision pour le mois entier. La barre montre la part du mois déjà écoulée.",
+          "period": "Du 1er du mois en cours à la fin de la journée. La carte n'apparaît que si la période choisie inclut le mois en cours.",
+          "caveats": "La prévision suppose que les ventes continuent au même rythme quotidien : les ventes à ce jour, divisées par les jours écoulés, multipliées par le nombre de jours du mois. En début de mois, elle repose sur très peu de jours et peut être très éloignée de la réalité. Aujourd'hui compte comme un jour entier écoulé, donc la prévision a tendance à être basse en début de journée.",
+          "reading": "La prévision suppose que le reste du mois se déroule comme les jours écoulés : en début de mois, elle repose donc sur très peu de commandes, et une seule grosse commande peut la pousser loin vers le haut ou vers le bas. Les week-ends et jours fériés encore à venir ne sont pas pris en compte : considérez-la donc comme une indication approximative jusqu'à ce que la majeure partie du mois soit écoulée."
+        },
+        "reporting_vs_last_year": {
+          "title": "Variation vs année dernière",
+          "what": "La variation en pourcentage d'un chiffre de la page « Rapports » par rapport aux mêmes mois de l'année dernière. Les infobulles du graphique montrent aussi la variation par rapport au mois précédent.",
+          "period": "Sur les cartes, le mois en cours de l'année dernière est ramené à autant de jours qu'il s'en est écoulé ce mois-ci, aujourd'hui compris. La variation affichée au-dessus de chaque mois dans les graphiques et la variation du tableau comparent la prévision du mois en cours à la totalité du même mois de l'année dernière. La variation par rapport au mois précédent utilise aussi la prévision du mois en cours.",
+          "caveats": "La partie de l'année dernière pour le mois en cours est estimée comme une part de ce mois entier au prorata des jours, et non calculée à partir des commandes passées jusqu'à ce jour. Les cartes et le graphique peuvent donc montrer des variations différentes pour le mois en cours. Aucune variation n'est affichée s'il n'y a pas de ventes l'année dernière pour comparer.",
+          "reading": "La comparaison avec les mêmes mois de l'année dernière tient compte des saisons ; une comparaison avec le mois précédent, non. Pour le mois en cours, la variation repose sur une prévision ou une estimation : c'est donc une indication approximative jusqu'à la fin du mois. Avec peu de commandes, un pourcentage élevé peut venir d'une seule commande, et un mois exceptionnellement fort l'année dernière fait paraître cette année plus faible.",
+          "actions": "Là où cette année suit le profil de l'année dernière, aucune action n'est nécessaire. Là où un client est nettement en retard par rapport à l'année dernière et qu'une seule grosse commande l'année dernière ne l'explique pas, vérifiez son activité sur le site et la date de votre dernière commande, puis appelez pour demander si quelque chose a changé."
+        },
+        "coupon_uses": {
+          "title": "Utilisations de coupons restantes",
+          "what": "Pour chaque coupon disponible dans la boutique, le nombre d'utilisations encore possibles sur sa limite, en comptant les utilisations de tous les clients. « Illimité » signifie que le coupon n'a pas de limite d'utilisation.",
+          "period": "Situation actuelle ; les coupons expirés et épuisés ne sont pas listés.",
+          "caveats": "Les coupons et leurs nombres d'utilisations sont les mêmes pour tous les clients et n'appartiennent pas au client dont vous consultez la page. Les coupons réservés à un client particulier ne sont pas listés. La liste ne s'affiche que si le module marketing est installé.",
+          "actions": "Commencez par une aide qui ne baisse pas le prix, comme préparer une commande, partager une liste ou envoyer un catalogue, et gardez un coupon pour une étape ultérieure, car des remises fréquentes peuvent rendre les clients plus sensibles au prix avec le temps. Avant d'en proposer un, vérifiez si le client a des prix négociés sous lesquels un coupon pourrait faire descendre le prix."
+        }
+      }
     }
   }
 }

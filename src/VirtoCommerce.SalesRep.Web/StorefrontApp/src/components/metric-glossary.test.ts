@@ -2,14 +2,28 @@ import { mount } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 import { createI18n } from "vue-i18n";
+import MetricGlossaryModal from "./metric-glossary-modal.vue";
 import MetricGlossary from "./metric-glossary.vue";
-import type { MetricPageType } from "../metric-dictionary";
+import type { MetricEntryIdType, MetricEntryType, MetricPageType } from "../metric-dictionary";
+import type { Component } from "vue";
 
 const config = vi.hoisted(() => ({ analytics: true }));
 vi.mock("../composables/useSalesRepsConfig", () => ({
   isSalesRepAnalyticsEnabled: () => config.analytics,
   isTrackedActivityFromPlatform: () => false,
 }));
+
+const modal = vi.hoisted(() => ({ openModal: vi.fn() }));
+vi.mock("@vc-frontend/core", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  useModal: () => ({ openModal: modal.openModal }),
+}));
+
+type OpenedModalType = {
+  component: Component;
+  props: { entries: MetricEntryType[] };
+  triggerElement?: HTMLElement;
+};
 
 const UI = {
   glossary_button: "What do these figures mean?",
@@ -22,37 +36,39 @@ const ENTRIES = {
   new_orders: { title: "New orders", what: "New orders what.", period: "Seven days." },
   my_customers: { title: "My customers", what: "My customers what." },
   recent_orders: { title: "Recent orders", what: "Recent orders what." },
+  overdue_tasks: { title: "Overdue tasks", what: "Overdue what." },
   activity_counts: { title: "Activity counts", what: "Counts what." },
   customer_searches: { title: "Searches", what: "Searches what." },
 };
 
-function mountGlossary(
-  props: { page: MetricPageType; layout?: { visibleIn: (region: string) => readonly string[] } },
-  entries: Record<string, Record<string, string>> = ENTRIES,
-) {
-  const i18n = createI18n({
+function createI18nWith(entries: Record<string, Record<string, string>>) {
+  return createI18n({
     legacy: false,
     locale: "en",
     messages: { en: { sales_rep: { metrics: { ui: UI, entries } } } },
     missingWarn: false,
     fallbackWarn: false,
   });
+}
 
+function mountGlossary(
+  props: {
+    page: MetricPageType;
+    layout?: { visibleIn: (region: string) => readonly string[] };
+    hidden?: MetricEntryIdType[];
+  },
+  entries: Record<string, Record<string, string>> = ENTRIES,
+) {
   return mount(MetricGlossary, {
     props,
     global: {
-      plugins: [i18n],
+      plugins: [createI18nWith(entries)],
       stubs: {
         VcButton: {
+          name: "VcButton",
+          props: ["color", "variant"],
           emits: ["click"],
           template: '<button type="button" @click="$emit(\'click\', $event)"><slot /></button>',
-        },
-        // The real modal names itself with its title and lays its default slot out as the dialog's content.
-        VcModal: {
-          name: "VcModal",
-          props: ["title"],
-          emits: ["close"],
-          template: '<div role="dialog" :aria-label="title"><h2>{{ title }}</h2><slot /></div>',
         },
       },
     },
@@ -61,38 +77,61 @@ function mountGlossary(
 
 type WrapperType = ReturnType<typeof mountGlossary>;
 
-const titles = (wrapper: WrapperType) => wrapper.findAll("h3").map((title) => title.text());
-
-async function open(wrapper: WrapperType): Promise<void> {
+async function open(wrapper: WrapperType): Promise<OpenedModalType> {
   await wrapper.get("button").trigger("click");
+  return modal.openModal.mock.calls.at(-1)?.[0] as OpenedModalType;
+}
+
+const titlesOf = (opened: OpenedModalType) => opened.props.entries.map((item) => item.title);
+
+// What the host's modal stack renders: the component it was handed, with the props it was handed.
+function mountOpened(opened: OpenedModalType) {
+  return mount(opened.component, {
+    props: opened.props,
+    global: {
+      plugins: [createI18nWith(ENTRIES)],
+      stubs: {
+        // The real modal names itself with its title and lays its default slot out as the dialog's content.
+        VcModal: {
+          props: ["title"],
+          template: '<div role="dialog" :aria-label="title"><h2>{{ title }}</h2><slot /></div>',
+        },
+      },
+    },
+  });
 }
 
 beforeEach(() => {
   config.analytics = true;
+  modal.openModal.mockClear();
 });
 
 describe("MetricGlossary", () => {
-  it("opens a dialog with the page's entries in order, general rules first", async () => {
+  it("opens the glossary through the host's modal stack, which hands focus back to the button", async () => {
     const wrapper = mountGlossary({ page: "dashboard" });
 
-    expect(wrapper.find('[role="dialog"]').exists()).toBe(false);
     expect(wrapper.get("button").text()).toBe("What do these figures mean?");
+    expect(modal.openModal).not.toHaveBeenCalled();
 
-    await open(wrapper);
+    const opened = await open(wrapper);
 
-    expect(wrapper.get('[role="dialog"]').attributes("aria-label")).toBe("What the figures mean");
-    // Entries without texts in the messages (orders_week, top_sellers, ...) are skipped, not shown as raw keys.
-    expect(titles(wrapper)).toEqual(["General", "New orders", "My customers", "Recent orders"]);
+    expect(modal.openModal).toHaveBeenCalledTimes(1);
+    expect(opened.component).toBe(MetricGlossaryModal);
+    expect(opened.triggerElement).toBe(wrapper.get("button").element);
   });
 
-  it("shows each entry's sections under their headings", async () => {
-    const wrapper = mountGlossary({ page: "dashboard" });
-    await open(wrapper);
+  // The ghost button in the primary colour measured 2.02:1 in light mode.
+  it("draws the button in a colour that keeps the text readable", () => {
+    const button = mountGlossary({ page: "dashboard" }).getComponent({ name: "VcButton" });
 
-    const newOrders = wrapper.findAll("section")[1];
+    expect(button.props()).toEqual({ color: "secondary", variant: "ghost" });
+  });
 
-    expect(newOrders.findAll("dt").map((heading) => heading.text())).toEqual(["What is counted", "Period"]);
-    expect(newOrders.findAll("dd").map((text) => text.text())).toEqual(["New orders what.", "Seven days."]);
+  it("lists the page's entries in order, general rules first", async () => {
+    const opened = await open(mountGlossary({ page: "dashboard" }));
+
+    // Entries without texts in the messages (orders_week, top_sellers, ...) are skipped, not shown as raw keys.
+    expect(titlesOf(opened)).toEqual(["General", "New orders", "My customers", "Recent orders", "Overdue tasks"]);
   });
 
   it("leaves out the figures of blocks the rep has hidden, and follows the layout as it changes", async () => {
@@ -101,41 +140,60 @@ describe("MetricGlossary", () => {
       page: "dashboard",
       layout: { visibleIn: (region) => visible.value[region] ?? [] },
     });
-    await open(wrapper);
 
-    expect(titles(wrapper)).toEqual(["General", "New orders", "Recent orders"]);
+    expect(titlesOf(await open(wrapper))).toEqual(["General", "New orders", "Recent orders"]);
 
     visible.value = { statistics: ["my_customers"] };
     await wrapper.vm.$nextTick();
 
-    expect(titles(wrapper)).toEqual(["General", "My customers"]);
+    expect(titlesOf(await open(wrapper))).toEqual(["General", "My customers"]);
+  });
+
+  it("leaves out the figures the page has hidden for now, and lists them again once shown", async () => {
+    const wrapper = mountGlossary({ page: "dashboard", hidden: ["overdue_tasks"] });
+
+    expect(titlesOf(await open(wrapper))).toEqual(["General", "New orders", "My customers", "Recent orders"]);
+
+    await wrapper.setProps({ hidden: [] });
+
+    expect(titlesOf(await open(wrapper))).toContain("Overdue tasks");
   });
 
   it("leaves out the tracked figures when the store has no tracked-activity source", async () => {
-    const tracked = mountGlossary({ page: "activities" });
-    await open(tracked);
-
-    expect(titles(tracked)).toEqual(["General", "Activity counts", "Searches"]);
+    expect(titlesOf(await open(mountGlossary({ page: "activities" })))).toEqual([
+      "General",
+      "Activity counts",
+      "Searches",
+    ]);
 
     config.analytics = false;
-    const untracked = mountGlossary({ page: "activities" });
-    await open(untracked);
 
-    expect(titles(untracked)).toEqual(["General", "Activity counts"]);
-  });
-
-  it("closes when the dialog does", async () => {
-    const wrapper = mountGlossary({ page: "dashboard" });
-    await open(wrapper);
-
-    await wrapper.getComponent({ name: "VcModal" }).vm.$emit("close");
-
-    expect(wrapper.find('[role="dialog"]').exists()).toBe(false);
+    expect(titlesOf(await open(mountGlossary({ page: "activities" })))).toEqual(["General", "Activity counts"]);
   });
 
   it("renders nothing on a page none of whose entries has texts", () => {
     const wrapper = mountGlossary({ page: "reporting" }, { new_orders: ENTRIES.new_orders });
 
     expect(wrapper.html()).toBe("<!--v-if-->");
+  });
+});
+
+describe("MetricGlossaryModal", () => {
+  it("is named by the glossary title and shows each entry's sections under its own heading", async () => {
+    const dialog = mountOpened(await open(mountGlossary({ page: "dashboard" })));
+
+    expect(dialog.get('[role="dialog"]').attributes("aria-label")).toBe("What the figures mean");
+    expect(dialog.findAll("h3").map((title) => title.text())).toEqual([
+      "General",
+      "New orders",
+      "My customers",
+      "Recent orders",
+      "Overdue tasks",
+    ]);
+
+    const newOrders = dialog.findAll("section")[1];
+
+    expect(newOrders.findAll("dt").map((heading) => heading.text())).toEqual(["What is counted", "Period"]);
+    expect(newOrders.findAll("dd").map((text) => text.text())).toEqual(["New orders what.", "Seven days."]);
   });
 });

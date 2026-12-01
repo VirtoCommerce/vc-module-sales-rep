@@ -565,7 +565,7 @@ function scrollToTop(): void {
   }
 
   &__results {
-    @apply mt-4 flex flex-col gap-4;
+    @apply flex flex-col gap-4;
   }
 
   &__controls {

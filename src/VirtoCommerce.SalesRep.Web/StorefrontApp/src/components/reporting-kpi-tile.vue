@@ -3,7 +3,7 @@
     <div class="reporting-kpi-tile__heading">
       <span class="reporting-kpi-tile__label">{{ label }}</span>
 
-      <MetricHint v-if="metric" :entry="metric" />
+      <MetricHint v-if="metric" :entry="metric" :label="label" />
     </div>
 
     <strong class="reporting-kpi-tile__value">{{ value }}</strong>

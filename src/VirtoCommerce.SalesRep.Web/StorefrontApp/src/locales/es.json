@@ -543,6 +543,230 @@
       "footnote": "{from} – {to}, mes en curso hasta el {today}. Las ventas son netas, por fecha de pedido; se excluyen los pedidos cancelados.",
       "footnote_closed": "{from} – {to}. Las ventas son netas, por fecha de pedido; se excluyen los pedidos cancelados.",
       "footnote_upcoming": "Este período aún no ha comenzado."
+    },
+    "metrics": {
+      "ui": {
+        "glossary_button": "¿Qué significan estas cifras?",
+        "glossary_title": "Qué significan las cifras",
+        "hint_label": "Qué significa «{title}»",
+        "sections": {
+          "what": "Qué se cuenta",
+          "period": "Período",
+          "freshness": "Actualización de los datos",
+          "caveats": "Tenga en cuenta",
+          "reading": "Cómo interpretarlo",
+          "actions": "Qué suele ayudar"
+        }
+      },
+      "entries": {
+        "general": {
+          "title": "Cómo se cuentan las cifras del Centro del representante de ventas",
+          "what": "Las cifras de pedidos, ventas y productos más vendidos incluyen solo los pedidos que realizó usted personalmente, en la tienda actual, para los clientes que tiene asignados, y las cifras de carritos incluyen solo los carritos de usted. No se incluyen los pedidos realizados por los propios usuarios del cliente ni por cualquier otra persona, de modo que las cifras reflejan los negocios que usted hace con el cliente, no todo lo que compró el cliente. Los pedidos cancelados y las plantillas de pedidos recurrentes quedan fuera de todos los recuentos y totales.",
+          "period": "Los días, semanas, meses y años siguen la zona horaria configurada en su dispositivo, y las semanas empiezan el lunes. Un período que incluye el día de hoy llega hasta el final de hoy. Una comparación usa los mismos días del período anterior; por ejemplo, del 1 al 15 de este mes frente a los días del 1 al 15 del mes pasado.",
+          "freshness": "Las cifras se actualizan cada vez que abre o vuelve a cargar una página. La mayoría de las cifras de pedidos y carritos se recalculan cuando cambia alguno de los pedidos o carritos de usted y, de forma predeterminada, nunca tienen más de 5 minutos de antigüedad cuando se carga la página. La actividad registrada de los clientes tiene sus propios plazos, que se indican en cada cifra.",
+          "caveats": "Los importes se convierten a la moneda seleccionada en la tienda, salvo que una cifra indique otra cosa, y los pedidos en una moneda que no está configurada en la plataforma quedan fuera. Las cifras de carritos incluyen solo los carritos en la moneda seleccionada. Si una página permanece abierta después de la medianoche, vuelva a cargarla para que los períodos pasen al nuevo día; la página «Informes» lo hace automáticamente.",
+          "reading": "La mayoría de las cifras se basan en pocos pedidos, así que un solo pedido puede mover mucho un porcentaje: fíjese en cuántos pedidos hay detrás de un porcentaje, no solo en el porcentaje, y considere un cambio inusual solo cuando quede fuera del rango que suele ver. Un período que acaba de empezar tiene pocos días, y un cambio respecto al período anterior puede ser estacional, por lo que la misma época del año pasado suele ser una mejor referencia. Después de un período inusualmente bueno o malo, el siguiente suele estar más cerca de lo normal, y que varias cifras cambien a la vez no demuestra que una sea la causa de otra.",
+          "actions": "Antes de actuar ante un cambio, espere a ver si se mantiene en el siguiente período, y no presente a un cliente un solo período bueno o malo como una tendencia."
+        },
+        "new_orders": {
+          "title": "Pedidos en estado «New»",
+          "what": "El número de pedidos que usted realizó en los últimos 7 días y que ahora están en estado «New», con el importe total de esos pedidos. La línea de debajo muestra cuántos pedidos realizó usted en esos mismos 7 días en cualquier estado excepto cancelado.",
+          "period": "Los últimos 7 días, incluido hoy: desde el inicio del día de hace 6 días hasta el final de hoy. No hay comparación con un período anterior.",
+          "caveats": "No se cuentan los pedidos que siguen en estado «New» pero se realizaron hace más de 7 días, aunque el título sugiere todos los pedidos con ese estado. El estado es el que el pedido tiene ahora, así que no se cuenta un pedido realizado en los últimos 7 días que ya se ha procesado. La tarjeta busca un estado llamado «New»; si su tienda usa otro nombre para los pedidos nuevos, la cifra siempre es 0."
+        },
+        "orders_week": {
+          "title": "Pedidos de esta semana",
+          "what": "El número de pedidos que usted realizó para sus clientes esta semana, con el importe total de esos pedidos debajo.",
+          "period": "Desde el lunes de esta semana hasta el final de hoy. El cambio se compara con los mismos días de la semana pasada, del lunes al mismo día de la semana.",
+          "caveats": "El porcentaje compara el número de pedidos, no el importe total de esos pedidos. Se oculta cuando usted no realizó ningún pedido en los mismos días de la semana pasada. Los lunes, ambas semanas tienen un solo día, así que el cambio se basa en muy pocos pedidos.",
+          "reading": "El porcentaje compara cuántos pedidos realizó usted con los mismos días de la semana pasada y, con tan pocos días, un solo pedido puede convertir una subida en una bajada. Una bajada muestra que usted realizó menos pedidos, no que sus clientes compraran menos: no se cuentan los pedidos que realizan los propios usuarios de esos clientes."
+        },
+        "orders_mtd": {
+          "title": "Pedidos del mes en curso",
+          "what": "El número de pedidos que usted realizó para sus clientes desde el día 1 de este mes, con el importe total de esos pedidos debajo.",
+          "period": "Desde el día 1 de este mes hasta el final de hoy. El cambio se compara con los mismos días del mes pasado; si el mes pasado fue más corto, el tramo comparado termina en su último día.",
+          "caveats": "El porcentaje compara el número de pedidos, no el importe total de esos pedidos. Se oculta cuando usted no realizó ningún pedido en los mismos días del mes pasado.",
+          "reading": "El porcentaje compara con los mismos días del mes pasado, pero a principios de mes ambos lados se basan en muy pocos pedidos. Una bajada muestra que usted realizó menos pedidos, no que sus clientes compraran menos: no se cuentan los pedidos que realizan los propios usuarios de esos clientes. Una bajada respecto al mes pasado puede ser estacional, así que consulte el mismo mes del año pasado en la página «Informes»."
+        },
+        "orders_ytd": {
+          "title": "Pedidos del año en curso",
+          "what": "El número de pedidos que usted realizó desde el 1 de enero de este año, con el importe total de esos pedidos debajo. En la página de un cliente, solo se cuentan los pedidos que usted realizó para ese cliente.",
+          "period": "Desde el 1 de enero hasta el final de hoy. El cambio se compara con el período del 1 de enero al mismo día del año pasado.",
+          "caveats": "El porcentaje compara el número de pedidos, no el importe total de esos pedidos. Se oculta cuando usted no realizó ningún pedido en los mismos días del año pasado.",
+          "reading": "El porcentaje compara con los mismos días del año pasado, lo que tiene en cuenta las temporadas, pero en las primeras semanas del año ambos lados se basan en muy pocos pedidos. Una bajada muestra que usted realizó menos pedidos, no que sus clientes compraran menos: no se cuentan los pedidos que realizan los propios usuarios de esos clientes. Un año pasado inusualmente fuerte hace que este año parezca más débil aunque nada haya cambiado.",
+          "actions": "En la página de un cliente, si este año sigue claramente por detrás del año pasado después de estas comprobaciones, abra la actividad del cliente para ver si los usuarios del cliente siguen visitando el sitio y buscando en él, y luego llame para preguntar cómo hace ahora los pedidos el cliente y si algo ha cambiado. Cree una tarea de seguimiento para lo que acuerden."
+        },
+        "purchased_mtd": {
+          "title": "Compras del mes en curso",
+          "what": "El importe total de los pedidos que usted realizó para este cliente desde el día 1 de este mes. La línea de debajo muestra este importe como porcentaje del mismo total desde el 1 de enero.",
+          "period": "Desde el día 1 de este mes hasta el final de hoy; el porcentaje lo compara con el período del 1 de enero hasta el final de hoy.",
+          "caveats": "A pesar del título, el importe incluye solo los pedidos que usted realizó, no todo lo que compró el cliente. En esta tarjeta, el número grande es un importe, mientras que en la tarjeta «Pedidos del mes en curso» del panel de control es un número de pedidos. El porcentaje se redondea a un número entero y muestra 0 % cuando no hubo pedidos este año.",
+          "reading": "A principios de mes el importe es pequeño, y a principios de año el porcentaje del año es alto, porque ambos períodos acaban de empezar. Un solo pedido grande puede hacer que un mes parezca fuerte, y el mes siguiente suele estar entonces más cerca de lo normal. El importe cubre solo los pedidos que usted realizó, así que una cifra baja no indica lo que el cliente compró por su cuenta."
+        },
+        "avg_order_value": {
+          "title": "Valor medio del pedido",
+          "what": "El importe total de los pedidos que usted realizó para este cliente desde el 1 de enero, dividido entre el número de esos pedidos.",
+          "period": "Desde el 1 de enero hasta el final de hoy.",
+          "caveats": "Muestra 0 cuando usted no realizó ningún pedido para el cliente este año. No es la misma cifra que el valor medio del pedido de la página «Informes», que cubre el período elegido allí.",
+          "reading": "Con solo unos pocos pedidos este año, un solo pedido grande o pequeño determina la media, y un valor extremo suele volver más tarde hacia lo normal. El mismo total repartido entre más pedidos da una media más baja, así que conviene comprobar si el número de pedidos subió al mismo tiempo.",
+          "actions": "Normalmente no hace falta actuar ante un cambio solo en la media, y es mejor no comentar con el cliente una media más baja cuando se basa en pocos pedidos."
+        },
+        "recent_orders": {
+          "title": "Mis pedidos recientes",
+          "what": "Los últimos pedidos que usted realizó para sus clientes, o para este cliente si está en la página de un cliente, ordenados de forma predeterminada del más reciente al más antiguo. «Total» es el total del pedido tal como aparece en el pedido, en la moneda en que se realizó el pedido. En la página de un cliente, «Artículos» es el número de líneas del pedido.",
+          "period": "Todos los pedidos que usted realizó, sin límite de fechas.",
+          "caveats": "El widget muestra solo unas pocas filas, 5 de forma predeterminada, y se puede filtrar por estado. Aquí pueden aparecer pedidos cancelados, aunque los recuentos de pedidos de las tarjetas los excluyen. Los totales no se convierten, así que los pedidos en distintas monedas no se pueden sumar a partir de esta lista.",
+          "reading": "En esta lista puede aparecer un pedido cancelado, y un pedido cancelado no es una compra. Problemas como las cancelaciones tienden a acumularse con el tiempo en una relación comercial, así que varias cancelaciones recientes de un mismo cliente merecen una revisión más detenida.",
+          "actions": "Ante un cliente con cancelaciones recientes, llame y haga una pregunta abierta sobre qué salió mal, transmita cualquier problema de producto o de entrega al equipo correspondiente y cree una tarea de seguimiento."
+        },
+        "active_carts": {
+          "title": "Carritos activos",
+          "what": "La cantidad total de productos seleccionados para el pago en el carrito principal que usted tiene para cada cliente, contando solo los carritos en la moneda seleccionada. La línea de debajo muestra la cantidad de esos mismos carritos que no está seleccionada para el pago. La última línea muestra la cantidad de las líneas del carrito añadidas o modificadas esta semana.",
+          "period": "Los carritos tal como están ahora, sin límite de fechas. La última línea cubre las líneas del carrito añadidas o modificadas desde el lunes de esta semana hasta el final de hoy.",
+          "caveats": "La cifra cuenta cantidades de productos, no carritos: un carrito con 3 unidades de un producto muestra 3. No se incluyen los carritos de los propios usuarios del cliente. La última línea cuenta solo las líneas que siguen en el carrito, no es una comparación con la semana pasada y se muestra en verde incluso cuando es 0.",
+          "reading": "Son artículos de carritos que preparó usted personalmente, no de los carritos de sus clientes, así que la cifra muestra pedidos que usted ha empezado y no el interés del cliente. Los artículos que permanecen semanas en un carrito, o que el cliente compra con regularidad, a menudo sirven como lista para volver a pedir y no como un pedido olvidado, y los artículos no seleccionados para el pago a menudo se apartan a propósito.",
+          "actions": "Antes de hacer un seguimiento, compruebe si desde entonces se ha realizado un pedido con estos artículos. Si el carrito sirve como lista para volver a pedir, una lista guardada con estos artículos y compartida con el cliente suele encajar mejor que tratar el carrito como un pedido perdido; si espera una decisión del cliente, conviene preguntar si alguien por parte del cliente tiene que aprobarlo."
+        },
+        "my_customers": {
+          "title": "Mis clientes",
+          "what": "El número de clientes (organizaciones) que tiene asignados. La línea de debajo muestra para cuántos de esos clientes realizó usted al menos un pedido este mes, y la última línea muestra cuántos se le asignaron este mes.",
+          "period": "El número de clientes corresponde al momento actual. Las dos líneas de debajo cubren desde el día 1 de este mes hasta el final de hoy.",
+          "freshness": "Una asignación nueva o eliminada se refleja la próxima vez que se abre la página.",
+          "caveats": "La etiqueta «clientes nuevos» se refiere a una asignación reciente a usted, no a un registro reciente, y un cliente cuya asignación se quita y luego se vuelve a hacer cuenta de nuevo como nuevo. La etiqueta «compraron este mes» cuenta solo los pedidos que usted realizó. La última línea se muestra en verde incluso cuando es 0.",
+          "reading": "La etiqueta «compraron este mes» cuenta los clientes para los que usted realizó un pedido, así que no muestra quién compró por su cuenta, y es normal que la cifra sea baja a principios de mes. Los clientes hacen pedidos con ciclos muy distintos, así que compare cada cliente con su propio intervalo habitual entre pedidos antes de considerar que su próximo pedido se está retrasando. Un cliente con una asignación reciente aún no tiene historial de pedidos con usted, así que no hay nada con qué comparar.",
+          "actions": "Para un cliente con una asignación reciente, una llamada o un mensaje de presentación suele encajar mejor que considerar que su próximo pedido se está retrasando."
+        },
+        "top_sellers": {
+          "title": "Top vendedores",
+          "what": "Los productos más vendidos en los pedidos que usted realizó, ordenados por unidades de forma predeterminada o por ingresos. «Unidades» es la cantidad total pedida, e «Ingresos» es el precio de la línea multiplicado por la cantidad, convertido a la moneda seleccionada.",
+          "period": "Desde el 1 de enero hasta el final de hoy, aunque el widget no muestra el período.",
+          "freshness": "La lista no se recalcula cuando cambia un pedido, así que, de forma predeterminada, puede llevar hasta 5 minutos de retraso.",
+          "caveats": "Los ingresos proceden de las líneas de pedido, así que no incluyen el envío y pueden diferir de los totales de los pedidos. Las líneas canceladas y los pedidos cancelados quedan fuera. El widget muestra 5 productos de forma predeterminada y 10 como máximo.",
+          "reading": "Con pocos pedidos, un solo pedido grande puede poner un producto en lo más alto de la lista, así que una posición alta no demuestra que muchos clientes lo quieran."
+        },
+        "overdue_tasks": {
+          "title": "Tareas vencidas",
+          "what": "El número de tareas asignadas a usted que siguen abiertas y cuyo vencimiento era anterior a hoy.",
+          "period": "Con vencimiento antes del inicio del día de hoy en su dispositivo; una tarea que vence hoy no está vencida.",
+          "caveats": "Las tareas se cuentan para usted como persona, en todos los clientes y tiendas. El aviso se oculta cuando no hay tareas vencidas. Solo está disponible cuando el módulo de gestión de tareas está instalado.",
+          "actions": "Cuando hay varias tareas vencidas, conviene empezar por las de clientes que hayan tenido un problema reciente, como un pedido cancelado, o que estén entre sus clientes más grandes."
+        },
+        "customer_visits": {
+          "title": "Visitas totales",
+          "what_ga": "El número de veces que los usuarios del cliente iniciaron sesión en la tienda, según Google Analytics. «Último inicio de sesión web» es la hora del inicio de sesión más reciente, y la pestaña «Inicios de sesión» y las filas de inicio de sesión muestran esos mismos inicios de sesión.",
+          "what_platform": "El número de visitas de los usuarios del cliente: se cuenta una visita cada vez que un usuario con la sesión iniciada abre el sitio en una nueva pestaña del navegador, y otra vez después de iniciar sesión o de cambiar a la cuenta de este cliente. «Último inicio de sesión web» es el comienzo de la visita más reciente, y la pestaña «Inicios de sesión» y las filas de inicio de sesión muestran esas mismas visitas.",
+          "period": "«Visitas totales» y «Último inicio de sesión web» cubren todo el historial registrado. La pestaña «Inicios de sesión» de la página «Actividad» sigue el período elegido allí, este año de forma predeterminada.",
+          "freshness_ga": "Los nuevos inicios de sesión pueden tardar hasta 48 horas en aparecer.",
+          "freshness_platform": "Las nuevas visitas suelen aparecer en segundos; abra o vuelva a cargar la página para verlas.",
+          "caveats_ga": "No se cuenta el regreso de un usuario que mantiene la sesión iniciada, porque solo se registran los inicios de sesión. Las horas de las filas de actividad se redondean a la hora. Se excluye la actividad marcada como de representantes de ventas o realizada por representantes con la sesión iniciada como el cliente.",
+          "caveats_platform": "A pesar de las etiquetas «Último inicio de sesión web» e «inicio de sesión», cada registro es una visita, no un inicio de sesión; volver a cargar una pestaña no añade ninguna visita, pero abrir una nueva sí. Se excluyen las visitas de representantes que tienen asignado actualmente al cliente y las sesiones en las que representantes han iniciado sesión como el cliente, pero pueden aparecer como el cliente representantes que ya no lo tienen asignado. El historial se conserva 395 días de forma predeterminada, así que «Visitas totales» abarca como máximo ese período.",
+          "reading_ga": "Más inicios de sesión de lo habitual en este cliente pueden indicar interés en comprar, y un cambio en la frecuencia con la que entra dice más que el total. Los inicios de sesión recientes pueden tardar dos días en aparecer, y un usuario que mantiene la sesión iniciada no se cuenta de nuevo. Si dejan de aparecer inicios de sesión de un cliente que solía entrar a menudo, revise los pedidos recientes que usted realizó para ese cliente y si ha cambiado la persona de contacto de compras del cliente antes de tomarlo como una señal de alarma.",
+          "reading_platform": "Cada nueva pestaña del navegador cuenta como una visita, así que, en lugar de fijarse en el total, compare con qué frecuencia entra ahora este cliente y con qué frecuencia suele entrar. Más visitas de lo habitual pueden indicar interés en comprar; si dejan de aparecer visitas de un cliente que solía entrar a menudo, revise los pedidos recientes que usted realizó para ese cliente y si ha cambiado la persona de contacto de compras del cliente. Pueden aparecer como el cliente representantes que ya no lo tienen asignado, así que revise las filas de actividad antes de interpretar un aumento repentino como interés.",
+          "actions": "Antes de contactar con el cliente, abra las vistas de producto y las búsquedas del cliente para ver qué se consultó. Cuando las visitas aumentan, suele ayudar un mensaje sobre esos productos o una lista compartida de esos productos, y es mejor preguntar qué necesita el cliente que dar por hecho que la compra ya está decidida. Cuando dejan de aparecer visitas de un cliente que entraba con regularidad, conviene considerar una breve llamada para saber cómo van las cosas y una tarea de seguimiento."
+        },
+        "customer_searches": {
+          "title": "Búsquedas",
+          "what": "Las búsquedas que los usuarios del cliente enviaron desde el cuadro de búsqueda de la tienda o escaneando un código de barras, agrupadas por término de búsqueda, con el número de veces que se buscó cada término. «Último término de búsqueda» muestra el más reciente.",
+          "period": "En la página de un cliente, las listas cubren del 1 de enero al final de hoy y muestran 5 términos. En la página «Actividad», siguen el período elegido allí, este año de forma predeterminada. «Último término de búsqueda» cubre todo el historial registrado.",
+          "freshness_ga": "Las nuevas búsquedas pueden tardar hasta 48 horas en aparecer.",
+          "freshness_platform": "Las nuevas búsquedas suelen aparecer en segundos; abra o vuelva a cargar la página para verlas.",
+          "caveats_ga": "Las listas se crean a partir de un número limitado de los registros más recientes o más frecuentes, así que los recuentos de términos buscados hace tiempo o pocas veces pueden ser inferiores a la cifra real. Los términos que solo se diferencian en las mayúsculas se cuentan por separado. Se excluyen las búsquedas marcadas como de representantes de ventas o realizadas por representantes con la sesión iniciada como el cliente.",
+          "caveats_platform": "Los términos se guardan en minúsculas, así que la misma palabra escrita con o sin mayúsculas cuenta como un solo término, y un término buscado dos veces cuenta dos veces. Se excluyen las búsquedas de representantes que tienen asignado actualmente al cliente, pero pueden aparecer como el cliente representantes que ya no lo tienen asignado. El historial se conserva 395 días de forma predeterminada.",
+          "reading_ga": "Los términos frecuentes muestran lo que buscan los usuarios del cliente, con sus propias palabras; la misma palabra con distintas mayúsculas aparece por separado, así que sume esas filas. Un término buscado una y otra vez, o varios términos parecidos en poco tiempo, a menudo significa que las primeras búsquedas no encontraron lo buscado. Las búsquedas recientes pueden tardar dos días en aparecer, y esta página no puede mostrar qué búsquedas no devolvieron resultados.",
+          "reading_platform": "Los términos frecuentes muestran lo que buscan los usuarios del cliente, con sus propias palabras, y cuenta cada búsqueda enviada, así que una sola persona que repite un término aumenta su recuento. Un término buscado una y otra vez, o varios términos parecidos seguidos en las filas de actividad, a menudo significa que las primeras búsquedas no encontraron lo buscado. Esta página no puede mostrar qué búsquedas no devolvieron resultados, y las búsquedas de representantes que ya no tienen asignado al cliente pueden aparecer como del cliente.",
+          "actions": "Primero compruebe si ya ha realizado un pedido de esos productos; después busque personalmente en el catálogo el término, la forma completa de cualquier abreviatura que contenga y cualquier número de referencia, con y sin separadores. Si el producto está en el catálogo, envíe al cliente un enlace o una lista compartida; si no está, avise al equipo que gestiona el catálogo y ofrezca una alternativa."
+        },
+        "customer_product_views": {
+          "title": "Vistas de producto",
+          "what": "Cuántas veces los usuarios del cliente abrieron la página de detalles de cada producto, con la fecha de la última vista. «Último producto visto» es el producto visto más recientemente.",
+          "period": "En la página de un cliente, las listas cubren del 1 de enero al final de hoy y muestran 5 productos. En la página «Actividad», siguen el período elegido allí, este año de forma predeterminada. «Último producto visto» cubre todo el historial registrado.",
+          "freshness_ga": "Las nuevas vistas de producto pueden tardar hasta 48 horas en aparecer.",
+          "freshness_platform": "Las nuevas vistas de producto suelen aparecer en segundos; abra o vuelva a cargar la página para verlas.",
+          "caveats_ga": "Las listas se crean a partir de un número limitado de los registros más recientes o más frecuentes, así que los recuentos de productos vistos hace tiempo o pocas veces pueden ser inferiores a la cifra real. Se excluyen las vistas marcadas como de representantes de ventas o realizadas por representantes con la sesión iniciada como el cliente.",
+          "caveats_platform": "Se excluyen las vistas de representantes que tienen asignado actualmente al cliente, pero pueden aparecer como el cliente representantes que ya no lo tienen asignado. El historial se conserva 395 días de forma predeterminada.",
+          "reading_ga": "Un producto visto una y otra vez, o más a menudo de lo que este cliente suele ver productos, puede indicar interés en comprar, aunque en las compras entre empresas una vista también puede ser una consulta para otra persona de la empresa o para una licitación. Las vistas recientes pueden tardar dos días en aparecer, y los recuentos de productos vistos hace tiempo o pocas veces pueden ser inferiores a la cifra real.",
+          "reading_platform": "Un producto visto una y otra vez, o más a menudo de lo habitual, puede indicar interés en comprar, aunque en las compras entre empresas una vista también puede ser una consulta para otra persona de la empresa o para una licitación. Las vistas de representantes que ya no tienen asignado al cliente pueden aparecer como del cliente, así que revise las filas de actividad antes de interpretar un aumento repentino como interés.",
+          "actions": "Primero compruebe si ya ha realizado un pedido de los productos vistos. Si no, suele ayudar un mensaje con información sobre esos productos o una lista compartida de ellos, y es mejor preguntar qué necesita el cliente que dar por hecho que la compra ya está decidida."
+        },
+        "activity_counts": {
+          "title": "Recuentos de las pestañas de actividad",
+          "what": "El número junto a cada pestaña de la página «Actividad»: pedidos que usted realizó, nuevas asignaciones de clientes a usted, y las búsquedas, vistas de producto e inicios de sesión de los clientes en el período elegido. «Todas» es la suma de los números de las demás pestañas.",
+          "period": "El período elegido en la página: este mes, este año (el predeterminado) o todo el tiempo, siempre hasta el final de hoy. En la página de un cliente, solo se cuenta ese cliente.",
+          "freshness_ga": "Las búsquedas, vistas de producto e inicios de sesión pueden tardar hasta 48 horas en aparecer.",
+          "freshness_platform": "Las búsquedas, vistas de producto y visitas suelen aparecer en segundos; abra o vuelva a cargar la página para verlas.",
+          "caveats_ga": "Las búsquedas, vistas de producto e inicios de sesión se cuentan de forma individual, mientras que la lista los agrupa en filas por hora, así que el número de una pestaña puede ser mayor que el número de filas. La pestaña «Pedidos» puede incluir pedidos cancelados, que las cifras de pedidos del panel de control excluyen. Un guion en lugar de un número significa que no se pudo leer la actividad registrada.",
+          "caveats_platform": "La pestaña «Inicios de sesión» cuenta visitas, que empiezan con cada nueva pestaña del navegador o cada inicio de sesión, no solo inicios de sesión. La pestaña «Pedidos» puede incluir pedidos cancelados, que las cifras de pedidos del panel de control excluyen. Un guion en lugar de un número significa que no se pudo leer la actividad registrada."
+        },
+        "customers_ytd_purchases": {
+          "title": "Compras del año",
+          "what": "El importe total de los pedidos que usted realizó para este cliente desde el 1 de enero, con el número de esos pedidos debajo.",
+          "period": "Desde el 1 de enero hasta el final de hoy.",
+          "caveats": "A pesar del título, solo se incluyen los pedidos que usted realizó, no todo lo que compró el cliente. Los importes se convierten a la moneda predeterminada de la tienda, que puede ser distinta de la moneda seleccionada en la tienda.",
+          "reading": "Es el importe de los pedidos que usted realizó para el cliente este año, no todo lo que compró el cliente, y con pocos pedidos un solo pedido lo cambia mucho. Compárelo con «Año pasado», que cubre los mismos días del año pasado. Si ordena la lista por esta columna, verá qué clientes representan la mayor parte de los negocios que usted hace, y un motivo de preocupación en uno de esos clientes importa más que en un cliente pequeño.",
+          "actions": "Cuando tenga poco tiempo, llame primero a los clientes con los importes más altos aquí que además den motivos de preocupación, como un intervalo inusualmente largo desde el último pedido que usted realizó o una cancelación reciente, y cree una tarea de seguimiento para cada cliente."
+        },
+        "customers_last_year": {
+          "title": "Año pasado",
+          "what": "El importe total de los pedidos que usted realizó para este cliente el año pasado, hasta el mismo día que hoy.",
+          "period": "Desde el 1 de enero del año pasado hasta el final del mismo día del año pasado, no todo el año pasado.",
+          "caveats": "El título sugiere el año completo, pero el importe se detiene en la fecha de hoy del año pasado para poder compararlo con «Compras del año». Solo se incluyen los pedidos que usted realizó, convertidos a la moneda predeterminada de la tienda.",
+          "reading": "Comparado con «Compras del año», muestra si los negocios que usted hace con este cliente van por delante o por detrás del mismo momento del año pasado, lo que tiene en cuenta las temporadas. Con pocos pedidos, un solo pedido puede hacer que la diferencia parezca grande, y un año pasado inusualmente fuerte hace que este año parezca más débil. Ir por detrás muestra que el importe de los pedidos que usted realizó es menor, no que el cliente comprara menos: no se cuentan los pedidos que realizan los propios usuarios del cliente.",
+          "actions": "Si este año sigue claramente por detrás del año pasado después de estas comprobaciones, abra la actividad del cliente para ver si los usuarios del cliente siguen visitando el sitio y buscando en él, luego llame para preguntar cómo hace ahora los pedidos el cliente y si algo ha cambiado, y cree una tarea de seguimiento."
+        },
+        "customers_last_order": {
+          "title": "Mi último pedido",
+          "what": "La fecha y el número del pedido más reciente que usted realizó para este cliente.",
+          "period": "Todos los pedidos que usted realizó, sin límite de fechas.",
+          "caveats": "Aquí no se muestran los pedidos realizados por los propios usuarios del cliente ni por cualquier otra persona. El pedido mostrado puede ser un pedido cancelado, que las columnas de compras excluyen.",
+          "reading": "Es el último pedido que usted realizó, no la última compra del cliente: puede que el cliente haya hecho pedidos después por su cuenta. Valore el intervalo según la frecuencia con la que usted suele hacer pedidos para este cliente: el mismo intervalo importa más en un cliente para el que usted suele hacer pedidos a menudo que en uno para el que los hace pocas veces, y con solo uno o dos pedidos anteriores todavía no hay un patrón. Aquí puede aparecer un pedido cancelado, así que compruebe su estado.",
+          "actions": "Primero abra la actividad del cliente para ver si los usuarios del cliente siguen visitando el sitio y buscando en él. Si el intervalo es largo para este cliente, llame o envíe un mensaje al cliente y ofrezca preparar un pedido con los artículos que el cliente suele comprar. También puede enviarle una lista guardada, un catálogo o una lista de precios. Cree una tarea de seguimiento. Un cupón, si hay cupones disponibles, solo tiene sentido en una fase posterior, después de otros contactos."
+        },
+        "reporting_sales": {
+          "title": "Ventas",
+          "what": "El importe total de los pedidos que usted realizó para todos sus clientes, o para el cliente seleccionado en la parte superior de la página, en el período elegido. El gráfico muestra el mismo importe para cada mes.",
+          "period": "El período elegido: este año (el predeterminado), los últimos 6 o 12 meses incluido el mes actual, o un trimestre de este año. El mes actual llega hasta el final de hoy, y los meses que aún no han empezado no se cuentan.",
+          "caveats": "Solo se incluyen los pedidos que usted realizó, y los pedidos cancelados quedan fuera. Los importes grandes se abrevian y redondean, por ejemplo, 1,2 mil. El subtítulo del gráfico promedia solo los meses que ya han terminado.",
+          "reading": "Aquí las ventas son los pedidos que usted realizó, así que una bajada indica menos negocio a través de usted, no necesariamente que el cliente compre menos. Compare un mes con el mismo mes del año pasado en lugar de con el mes anterior, porque un cambio respecto al mes anterior puede ser estacional, y cuente con que a un mes inusualmente fuerte le siga uno más normal. Un solo pedido grande puede hacer destacar un mes concreto.",
+          "actions": "Seleccione un único cliente en la parte superior de la página para ver si un cambio viene de un cliente o de muchos. Si uno de sus clientes más grandes va claramente por detrás del año pasado, revise la actividad de ese cliente en el sitio y la fecha del último pedido que usted realizó para ese cliente, y luego llame para preguntar si algo ha cambiado."
+        },
+        "reporting_orders": {
+          "title": "Pedidos",
+          "what": "El número de pedidos que usted realizó para todos sus clientes, o para el cliente seleccionado en la parte superior de la página, en el período elegido.",
+          "period": "El período elegido en la página, con el mes actual hasta el final de hoy.",
+          "caveats": "Solo se cuentan los pedidos que usted realizó, y los pedidos cancelados quedan fuera.",
+          "reading": "Con pocos pedidos al mes, un pedido más o menos cambia mucho la variación respecto al año pasado, así que fíjese en el número de pedidos, no solo en el porcentaje. Conviene leerlo junto con «Ventas» y «Valor medio del pedido», porque menos pedidos pero más grandes pueden dejar las ventas sin cambios. Una bajada durante varios meses dice más que un solo mes, pero indica menos pedidos a través de usted, no necesariamente que el cliente compre menos."
+        },
+        "reporting_aov": {
+          "title": "Valor medio del pedido",
+          "what": "Las ventas del período elegido divididas entre el número de pedidos de ese período. El gráfico muestra el mismo cálculo para cada mes.",
+          "period": "El período elegido en la página, con el mes actual hasta el final de hoy.",
+          "caveats": "La cifra del período divide las ventas totales entre el total de pedidos, no es la media de los valores mensuales, así que un mes con muchos pedidos pesa más. No es la misma cifra que el «Valor medio del pedido» de la página de un cliente, que siempre cubre este año. Un guion significa que no hubo pedidos.",
+          "reading": "Con pocos pedidos en un mes, un solo pedido grande o pequeño determina la media, y a un mes extremo suele seguirle uno más normal. Conviene comprobar si el número de pedidos subió al mismo tiempo, porque las mismas ventas repartidas entre más pedidos dan una media más baja.",
+          "actions": "Normalmente no hace falta actuar ante un cambio solo en la media, y es mejor no comentarlo con un cliente cuando se basa en pocos pedidos."
+        },
+        "reporting_month_to_date": {
+          "title": "Mes en curso hasta hoy",
+          "what": "Las ventas de los pedidos que usted realizó desde el día 1 del mes actual hasta el final de hoy, con una previsión para todo el mes. La barra muestra qué parte del mes ha transcurrido.",
+          "period": "Desde el día 1 del mes actual hasta el final de hoy. La tarjeta solo aparece cuando el período elegido incluye el mes actual.",
+          "caveats": "La previsión supone que las ventas siguen al mismo ritmo diario: las ventas hasta ahora, divididas entre los días transcurridos y multiplicadas por los días del mes. A principios de mes se basa en muy pocos días y puede alejarse mucho de la realidad. El día de hoy cuenta como un día completo transcurrido, así que la previsión tiende a quedarse baja a primera hora del día.",
+          "reading": "La previsión supone que el resto del mes irá como los días transcurridos, así que a principios de mes se basa en muy pocos pedidos y un solo pedido grande puede subirla o bajarla mucho. No tiene en cuenta los fines de semana ni los festivos que quedan por delante, así que tómela como una orientación aproximada hasta que haya pasado la mayor parte del mes."
+        },
+        "reporting_vs_last_year": {
+          "title": "Variación vs. año pasado",
+          "what": "La variación porcentual de una cifra de «Informes» respecto a los mismos meses del año pasado. Las descripciones que aparecen al pasar el cursor sobre el gráfico también muestran la variación respecto al mes anterior.",
+          "period": "En las tarjetas, el mismo mes del año pasado se recorta a tantos días como han pasado de este mes, hoy incluido. La variación que aparece encima de cada mes en los gráficos y la variación de la tabla comparan la previsión del mes actual con el mismo mes completo del año pasado. La variación respecto al mes anterior también usa la previsión del mes actual.",
+          "caveats": "La parte del mes actual del año pasado se estima como una proporción de ese mes completo según los días, no a partir de los pedidos realizados hasta ese día. Por eso, las tarjetas y el gráfico pueden mostrar variaciones distintas para el mes actual. No se muestra ninguna variación cuando no hay ventas del año pasado con las que comparar.",
+          "reading": "La comparación con los mismos meses del año pasado tiene en cuenta las temporadas; la comparación con el mes anterior, no. Para el mes actual, la variación se basa en una previsión o una estimación, así que es una orientación aproximada hasta que termine el mes. Con pocos pedidos, un porcentaje grande puede deberse a un solo pedido, y un mes inusualmente fuerte del año pasado hace que este año parezca más débil.",
+          "actions": "Cuando este año sigue el patrón del año pasado, no hace falta actuar. Cuando un cliente va claramente por detrás del año pasado y un único pedido grande del año pasado no lo explica, revise la actividad de ese cliente en el sitio y la fecha del último pedido que usted realizó para ese cliente, y luego llame para preguntar si algo ha cambiado."
+        },
+        "coupon_uses": {
+          "title": "Usos restantes de los cupones",
+          "what": "Para cada cupón disponible en la tienda, cuántas veces más se puede usar dentro de su límite, contando los usos de todos los clientes. «Ilimitado» significa que el cupón no tiene límite de usos.",
+          "period": "Situación actual; los cupones caducados y agotados no aparecen.",
+          "caveats": "Los cupones y sus recuentos de uso son los mismos para todos los clientes y no pertenecen al cliente cuya página está viendo. Los cupones reservados para un cliente concreto no aparecen. La lista solo se muestra cuando el módulo de marketing está instalado.",
+          "actions": "Empiece por ayudas que no bajen el precio, como preparar un pedido, compartir una lista o enviar un catálogo, y reserve el cupón para un paso posterior, porque los descuentos frecuentes pueden hacer que los clientes sean más sensibles al precio con el tiempo. Antes de ofrecer uno, compruebe si el cliente tiene precios negociados, porque un cupón podría dejar el precio por debajo de lo acordado."
+        }
+      }
     }
   }
 }

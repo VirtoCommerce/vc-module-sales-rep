@@ -49,4 +49,15 @@ describe("useSalesRepOverdueTaskCount", () => {
 
     expect(variables.today).toBe(startOfLocalDayIso());
   });
+
+  it("fetches by default, and with cache-only reads only what another caller fetched", () => {
+    const fetchPolicyOfLastCall = () =>
+      ((queryMock.useQuery.mock.calls.at(-1) ?? []) as unknown[])[2] as { fetchPolicy?: string };
+
+    useSalesRepOverdueTaskCount();
+    expect(fetchPolicyOfLastCall().fetchPolicy).toBe("cache-and-network");
+
+    useSalesRepOverdueTaskCount("cache-only");
+    expect(fetchPolicyOfLastCall().fetchPolicy).toBe("cache-only");
+  });
 });

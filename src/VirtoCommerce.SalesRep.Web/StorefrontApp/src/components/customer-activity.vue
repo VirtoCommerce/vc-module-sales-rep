@@ -54,7 +54,7 @@
                   <VcIcon class="customer-activity__icon" name="log-in" :size="15" />
                   {{ t("sales_rep.activity.customer.last_web_login") }}
                   <TrackedMetricHint />
-                  <MetricHint entry="customer_visits" />
+                  <MetricHint entry="customer_visits" :label="t('sales_rep.activity.customer.last_web_login')" />
                 </dt>
 
                 <dd class="customer-activity__value">
@@ -67,7 +67,7 @@
                   <VcIcon class="customer-activity__icon" name="activity" :size="15" />
                   {{ t("sales_rep.activity.customer.visits") }}
                   <TrackedMetricHint />
-                  <MetricHint entry="customer_visits" />
+                  <MetricHint entry="customer_visits" :label="t('sales_rep.activity.customer.visits')" />
                 </dt>
 
                 <dd class="customer-activity__value">{{ formatStatCount(summary.visitsCount) }}</dd>
@@ -78,7 +78,7 @@
                   <VcIcon class="customer-activity__icon" name="search" :size="15" />
                   {{ t("sales_rep.activity.customer.last_search_term") }}
                   <TrackedMetricHint />
-                  <MetricHint entry="customer_searches" />
+                  <MetricHint entry="customer_searches" :label="t('sales_rep.activity.customer.last_search_term')" />
                 </dt>
 
                 <dd class="customer-activity__value">
@@ -115,7 +115,10 @@
                   <VcIcon class="customer-activity__icon" name="eye" :size="15" />
                   {{ t("sales_rep.activity.customer.last_viewed_product") }}
                   <TrackedMetricHint />
-                  <MetricHint entry="customer_product_views" />
+                  <MetricHint
+                    entry="customer_product_views"
+                    :label="t('sales_rep.activity.customer.last_viewed_product')"
+                  />
                 </dt>
 
                 <dd class="customer-activity__value">

@@ -543,6 +543,230 @@
       "footnote": "{from} – {to}, mese corrente fino al {today}. Le vendite sono nette, per data dell'ordine; gli ordini annullati sono esclusi.",
       "footnote_closed": "{from} – {to}. Le vendite sono nette, per data dell'ordine; gli ordini annullati sono esclusi.",
       "footnote_upcoming": "Questo periodo non è ancora iniziato."
+    },
+    "metrics": {
+      "ui": {
+        "glossary_button": "Cosa significano questi dati?",
+        "glossary_title": "Cosa significano i dati",
+        "hint_label": "Cosa significa «{title}»",
+        "sections": {
+          "what": "Cosa viene contato",
+          "period": "Periodo",
+          "freshness": "Aggiornamento",
+          "caveats": "Da tenere presente",
+          "reading": "Come leggerlo",
+          "actions": "Cosa aiuta di solito"
+        }
+      },
+      "entries": {
+        "general": {
+          "title": "Come vengono contati i dati dell'hub",
+          "what": "I dati su ordini, vendite e prodotti più venduti contano solo gli ordini che hai effettuato tu, nel negozio corrente, per i clienti assegnati a te, e i dati sui carrelli contano solo i tuoi carrelli. Gli ordini effettuati dagli utenti del cliente stesso o da chiunque altro non sono inclusi, quindi i dati mostrano il tuo giro d'affari con il cliente, non tutto ciò che il cliente ha acquistato. Gli ordini annullati e i modelli di ordini ricorrenti sono esclusi da tutti i conteggi e da tutti i totali.",
+          "period": "Giorni, settimane, mesi e anni seguono il fuso orario impostato sul tuo dispositivo, e le settimane iniziano il lunedì. Un periodo che comprende oggi arriva fino alla fine della giornata di oggi. Un confronto usa gli stessi giorni del periodo precedente, ad esempio dal 1° al 15 di questo mese rispetto ai giorni dal 1° al 15 del mese scorso.",
+          "freshness": "I dati si aggiornano ogni volta che apri o ricarichi una pagina. La maggior parte dei dati su ordini e carrelli viene ricalcolata quando cambia uno dei tuoi ordini o carrelli e, per impostazione predefinita, al caricamento della pagina non ha mai più di 5 minuti. L'attività tracciata dei clienti ha tempi propri, descritti per ciascun dato.",
+          "caveats": "Gli importi sono convertiti nella valuta selezionata nel negozio, salvo diversa indicazione per un dato, e gli ordini in una valuta non configurata sulla piattaforma sono esclusi. I dati sui carrelli includono solo i carrelli nella valuta selezionata. Se una pagina resta aperta oltre la mezzanotte, ricaricala perché i periodi passino al nuovo giorno; la pagina «Report» lo fa da sola.",
+          "reading": "La maggior parte dei dati si basa su pochi ordini, quindi un solo ordine può spostare molto una percentuale: guarda il numero di ordini dietro una percentuale, non solo la percentuale, e considera insolita una variazione solo quando esce dall'intervallo che vedi di solito. Un periodo appena iniziato contiene pochi giorni, e una variazione rispetto al periodo precedente può essere stagionale, quindi lo stesso periodo dell'anno scorso è spesso un riferimento migliore. Dopo un periodo insolitamente buono o cattivo, il successivo di solito è più vicino alla norma, e dati che si muovono insieme non dimostrano che uno abbia causato l'altro.",
+          "actions": "Prima di agire, aspetta di vedere se una variazione si conferma nel periodo successivo, e non presentare a un cliente un singolo periodo buono o cattivo come una tendenza."
+        },
+        "new_orders": {
+          "title": "Ordini in stato «New»",
+          "what": "Il numero di ordini che hai effettuato negli ultimi 7 giorni e che ora sono in stato «New», con il loro importo totale. La riga sotto mostra quanti ordini hai effettuato negli stessi 7 giorni in qualsiasi stato tranne annullato.",
+          "period": "Gli ultimi 7 giorni incluso oggi, dall'inizio del giorno di 6 giorni fa alla fine della giornata di oggi. Non c'è un confronto con un periodo precedente.",
+          "caveats": "Gli ordini ancora in stato «New» effettuati più di 7 giorni fa non vengono contati, anche se il titolo fa pensare a tutti gli ordini in quello stato. Lo stato è quello che l'ordine ha adesso, quindi un ordine effettuato negli ultimi 7 giorni e già elaborato non viene contato. Il riquadro cerca uno stato chiamato «New»; se il tuo negozio usa un altro nome per i nuovi ordini, il dato è sempre 0."
+        },
+        "orders_week": {
+          "title": "Ordini di questa settimana",
+          "what": "Il numero di ordini che hai effettuato per i tuoi clienti questa settimana, con il loro importo totale sotto.",
+          "period": "Dal lunedì di questa settimana alla fine della giornata di oggi. La variazione confronta con gli stessi giorni della settimana scorsa, dal lunedì allo stesso giorno della settimana.",
+          "caveats": "La percentuale confronta il numero di ordini, non il loro importo totale. È nascosta quando non hai effettuato ordini negli stessi giorni della settimana scorsa. Di lunedì entrambe le settimane hanno un solo giorno, quindi la variazione si basa su pochissimi ordini.",
+          "reading": "La percentuale confronta quanti ordini hai effettuato con gli stessi giorni della settimana scorsa, e con così pochi giorni un solo ordine può trasformare un aumento in un calo. Un calo mostra che hai effettuato meno ordini, non che i tuoi clienti abbiano acquistato meno: gli ordini effettuati dagli utenti dei clienti stessi non vengono contati."
+        },
+        "orders_mtd": {
+          "title": "Ordini dall’inizio del mese",
+          "what": "Il numero di ordini che hai effettuato per i tuoi clienti dal 1° di questo mese, con il loro importo totale sotto.",
+          "period": "Dal 1° di questo mese alla fine della giornata di oggi. La variazione confronta con gli stessi giorni del mese scorso; se il mese scorso è più corto, la sua parte termina all'ultimo giorno di quel mese.",
+          "caveats": "La percentuale confronta il numero di ordini, non il loro importo totale. È nascosta quando non hai effettuato ordini negli stessi giorni del mese scorso.",
+          "reading": "La percentuale confronta con gli stessi giorni del mese scorso, ma all'inizio del mese entrambi i lati del confronto si basano su pochissimi ordini. Un calo mostra che hai effettuato meno ordini, non che i tuoi clienti abbiano acquistato meno: gli ordini effettuati dagli utenti dei clienti stessi non vengono contati. Un calo rispetto al mese scorso può essere stagionale, quindi controlla lo stesso mese dell'anno scorso nella pagina «Report»."
+        },
+        "orders_ytd": {
+          "title": "Ordini dall'inizio dell'anno",
+          "what": "Il numero di ordini che hai effettuato dal 1° gennaio di quest'anno, con il loro importo totale sotto. Nella pagina di un cliente vengono contati solo gli ordini che hai effettuato per quel cliente.",
+          "period": "Dal 1° gennaio alla fine della giornata di oggi. La variazione confronta con il periodo dal 1° gennaio allo stesso giorno dell'anno scorso.",
+          "caveats": "La percentuale confronta il numero di ordini, non il loro importo totale. È nascosta quando non hai effettuato ordini negli stessi giorni dell'anno scorso.",
+          "reading": "La percentuale confronta con gli stessi giorni dell'anno scorso, il che tiene conto della stagionalità, ma nelle prime settimane dell'anno entrambi i lati del confronto si basano su pochissimi ordini. Un calo mostra che hai effettuato meno ordini, non che i tuoi clienti abbiano acquistato meno: gli ordini effettuati dagli utenti dei clienti stessi non vengono contati. Un anno scorso insolitamente forte fa sembrare più debole quest'anno anche quando non è cambiato nulla.",
+          "actions": "Nella pagina di un cliente, se quest'anno resta nettamente indietro rispetto all'anno scorso dopo questi controlli, apri l'attività del cliente per vedere se i suoi utenti visitano ancora il sito e fanno ricerche, poi chiama per chiedere come ordina adesso il cliente e se è cambiato qualcosa. Crea un'attività di follow-up per quanto concordato."
+        },
+        "purchased_mtd": {
+          "title": "Acquisti dall’inizio del mese",
+          "what": "L'importo totale degli ordini che hai effettuato per questo cliente dal 1° di questo mese. La riga sotto mostra questo importo come quota dello stesso totale dal 1° gennaio.",
+          "period": "Dal 1° di questo mese alla fine della giornata di oggi; la quota lo confronta con il periodo dal 1° gennaio alla fine della giornata di oggi.",
+          "caveats": "Nonostante il titolo, l'importo include solo gli ordini che hai effettuato tu, non tutto ciò che il cliente ha acquistato. In questo riquadro il numero grande è un importo, mentre nel riquadro «Ordini dall’inizio del mese» della dashboard è un numero di ordini. La quota è arrotondata alla percentuale intera e mostra 0% quando quest'anno non ci sono stati ordini.",
+          "reading": "All'inizio del mese l'importo è basso e all'inizio dell'anno la quota sull'anno è alta, perché entrambi i periodi sono appena cominciati. Un solo ordine grande può far sembrare forte un mese, e il mese successivo di solito è poi più vicino alla norma. L'importo copre solo gli ordini che hai effettuato tu, quindi un valore basso non mostra cosa ha acquistato il cliente per conto proprio."
+        },
+        "avg_order_value": {
+          "title": "Valore medio ordine",
+          "what": "L'importo totale degli ordini che hai effettuato per questo cliente dal 1° gennaio, diviso per il numero di quegli ordini.",
+          "period": "Dal 1° gennaio alla fine della giornata di oggi.",
+          "caveats": "Mostra 0 quando quest'anno non hai effettuato ordini per il cliente. Non è lo stesso dato del valore medio ordine nella pagina «Report», che copre il periodo scelto in quella pagina.",
+          "reading": "Con pochi ordini quest'anno, un solo ordine grande o piccolo determina la media, e un valore estremo di solito torna verso la norma in seguito. Lo stesso totale distribuito su più ordini dà una media più bassa, quindi conviene controllare se nello stesso tempo è aumentato il numero di ordini.",
+          "actions": "Di solito non serve fare nulla per una variazione della sola media, ed è meglio non parlare con il cliente di una media più bassa quando si basa su pochi ordini."
+        },
+        "recent_orders": {
+          "title": "I miei ordini recenti",
+          "what": "Gli ultimi ordini che hai effettuato per i tuoi clienti, oppure per questo cliente nella pagina di un cliente, per impostazione predefinita dal più recente. «Totale» è il totale dell'ordine come appare sull'ordine, nella valuta in cui l'ordine è stato effettuato. Nella pagina di un cliente, «Articoli» è il numero di righe dell'ordine.",
+          "period": "Tutti i tuoi ordini, senza limiti di data.",
+          "caveats": "Il widget mostra solo poche righe, 5 per impostazione predefinita, e può essere filtrato per stato. Qui possono comparire ordini annullati, anche se i conteggi degli ordini nei riquadri li escludono. I totali non sono convertiti, quindi da questo elenco non si possono sommare ordini in valute diverse.",
+          "reading": "In questo elenco può comparire un ordine annullato, e un ordine annullato non è un acquisto. Problemi come gli annullamenti tendono a sommarsi nel tempo in un rapporto commerciale, quindi diversi annullamenti recenti per uno stesso cliente meritano un'analisi più attenta.",
+          "actions": "Per un cliente con annullamenti recenti, chiama e fai una domanda aperta su cosa non ha funzionato, segnala eventuali problemi di prodotto o di consegna al team competente e crea un'attività di follow-up."
+        },
+        "active_carts": {
+          "title": "Carrelli attivi",
+          "what": "La quantità totale di prodotti selezionati per il checkout nel tuo carrello principale per ciascun cliente, contando solo i carrelli nella valuta selezionata. La riga sotto mostra la quantità negli stessi carrelli non selezionata per il checkout. L'ultima riga mostra la quantità nelle righe del carrello aggiunte o modificate questa settimana.",
+          "period": "I carrelli come sono adesso, senza limiti di data. L'ultima riga copre le righe del carrello aggiunte o modificate dal lunedì di questa settimana alla fine della giornata di oggi.",
+          "caveats": "Il dato conta quantità di prodotti, non carrelli: un carrello con 3 unità di un prodotto mostra 3. I carrelli degli utenti del cliente non sono inclusi. L'ultima riga conta solo le righe ancora presenti nel carrello, non è un confronto con la settimana scorsa ed è mostrata in verde anche quando è 0.",
+          "reading": "Sono articoli in carrelli che hai preparato tu, non nei carrelli dei tuoi clienti, quindi il dato mostra ordini che hai avviato più che l'interesse dei clienti. Gli articoli che restano in un carrello per settimane, o che il cliente acquista regolarmente, spesso fungono da lista per i riordini più che da ordine dimenticato, e gli articoli non selezionati per il checkout sono spesso messi da parte di proposito.",
+          "actions": "Prima di ricontattare il cliente, controlla se nel frattempo è stato effettuato un ordine con questi articoli. Se il carrello funziona come lista per i riordini, di solito è più adatta una lista salvata di questi articoli condivisa con il cliente che trattare il carrello come un ordine perso; se è in attesa di una decisione del cliente, conviene chiedere se qualcuno dalla sua parte deve approvarlo."
+        },
+        "my_customers": {
+          "title": "I miei clienti",
+          "what": "Il numero di clienti (organizzazioni) assegnati a te. La riga sotto mostra per quanti di loro hai effettuato almeno un ordine questo mese, e l'ultima riga quanti ti sono stati assegnati questo mese.",
+          "period": "Il numero di clienti si riferisce alla situazione attuale. Le due righe sotto coprono il periodo dal 1° di questo mese alla fine della giornata di oggi.",
+          "freshness": "Un'assegnazione nuova o rimossa compare alla successiva apertura della pagina.",
+          "caveats": "La voce «nuovi clienti» indica i clienti appena assegnati a te, non quelli appena registrati, e un cliente la cui assegnazione viene rimossa e poi ripristinata conta di nuovo come nuovo. La voce «hanno ordinato questo mese» conta solo gli ordini che hai effettuato tu. L'ultima riga è mostrata in verde anche quando è 0.",
+          "reading": "La voce «hanno ordinato questo mese» conta i clienti per cui hai effettuato un ordine, quindi non mostra chi ha acquistato per conto proprio, ed è naturalmente bassa all'inizio del mese. I clienti ordinano con cicli molto diversi, quindi confronta ciascun cliente con il suo intervallo abituale tra un ordine e l'altro prima di considerarlo in ritardo con il prossimo ordine. Un cliente appena assegnato non ha ancora uno storico ordini con te, quindi non c'è nulla con cui confrontarlo.",
+          "actions": "Per un cliente appena assegnato, di solito è più adatta una chiamata o un messaggio di presentazione che trattarlo come un cliente in ritardo con il prossimo ordine."
+        },
+        "top_sellers": {
+          "title": "Top venditori",
+          "what": "I prodotti più venduti negli ordini che hai effettuato, ordinati per unità per impostazione predefinita oppure per entrate. «Unità» è la quantità totale ordinata, ed «Entrate» è il prezzo della riga moltiplicato per la quantità, convertito nella valuta selezionata.",
+          "period": "Dal 1° gennaio alla fine della giornata di oggi, anche se il widget non mostra il periodo.",
+          "freshness": "L'elenco non viene ricalcolato quando cambia un ordine, quindi per impostazione predefinita può essere indietro fino a 5 minuti.",
+          "caveats": "Le entrate derivano dalle righe d'ordine, quindi non includono la spedizione e possono differire dai totali degli ordini. Le righe annullate e gli ordini annullati sono esclusi. Il widget mostra 5 prodotti per impostazione predefinita e al massimo 10.",
+          "reading": "Con pochi ordini, un solo ordine grande può portare un prodotto in cima all'elenco, quindi una posizione alta non dimostra che molti clienti lo vogliano."
+        },
+        "overdue_tasks": {
+          "title": "Attività scadute",
+          "what": "Il numero di attività assegnate a te ancora aperte e con scadenza prima di oggi.",
+          "period": "Scadenza prima dell'inizio della giornata di oggi sul tuo dispositivo; un'attività che scade oggi non è scaduta.",
+          "caveats": "Le attività sono contate per te come persona, per tutti i clienti e tutti i negozi. L'avviso è nascosto quando non ci sono attività scadute. È disponibile solo se è installato il modulo di gestione delle attività.",
+          "actions": "Quando più attività sono scadute, conviene iniziare da quelle per i clienti che di recente hanno avuto un problema, come un ordine annullato, o che sono tra i tuoi clienti più grandi."
+        },
+        "customer_visits": {
+          "title": "Visite totali",
+          "what_ga": "Il numero di volte in cui gli utenti del cliente hanno effettuato l'accesso al negozio, come registrato da Google Analytics. «Ultimo accesso web» è l'ora dell'accesso più recente, e la scheda «Accessi» e le righe degli accessi elencano gli stessi accessi.",
+          "what_platform": "Il numero di visite degli utenti del cliente: una visita viene contata ogni volta che chi ha effettuato l'accesso apre il sito in una nuova scheda del browser, e di nuovo dopo l'accesso o il passaggio all'account di questo cliente. «Ultimo accesso web» è l'inizio della visita più recente, e la scheda «Accessi» e le righe degli accessi elencano le stesse visite.",
+          "period": "«Visite totali» e «Ultimo accesso web» coprono tutta la cronologia registrata. La scheda «Accessi» nella pagina «Attività» segue il periodo scelto in quella pagina, per impostazione predefinita quest'anno.",
+          "freshness_ga": "I nuovi accessi possono richiedere fino a 48 ore per comparire.",
+          "freshness_platform": "Le nuove visite di solito compaiono in pochi secondi; apri o ricarica la pagina per vederle.",
+          "caveats_ga": "Una nuova visita di chi ha ancora l'accesso attivo non viene contata, perché vengono registrati solo gli accessi. Gli orari nelle righe di attività sono arrotondati all'ora. L'attività contrassegnata come attività di agenti commerciali, o svolta da agenti commerciali con accesso a nome del cliente, è esclusa.",
+          "caveats_platform": "Nonostante le etichette «Ultimo accesso web» e «accesso», ogni voce è una visita, non un accesso; ricaricare una scheda non aggiunge una visita, aprirne una nuova sì. Sono escluse le visite degli account di agenti commerciali attualmente assegnati al cliente e le sessioni con accesso a nome del cliente da parte di agenti commerciali, ma un account di agente commerciale non più assegnato può comparire come il cliente. La cronologia viene conservata per 395 giorni per impostazione predefinita, quindi «Visite totali» copre al massimo questo periodo.",
+          "reading_ga": "Più accessi del solito per questo cliente possono indicare interesse all'acquisto, e un cambiamento nella frequenza con cui il cliente viene sul sito dice più del totale. Gli accessi recenti possono richiedere due giorni per comparire, e chi resta con l'accesso attivo non viene contato di nuovo. Se gli accessi si fermano per un cliente che veniva spesso, controlla i tuoi ordini recenti per questo cliente e se è cambiato il contatto per gli acquisti del cliente, prima di considerarlo un segnale d'allarme.",
+          "reading_platform": "Ogni nuova scheda del browser conta come una visita, quindi confronta la frequenza con cui questo cliente viene sul sito con le sue abitudini, invece di leggere il totale. Più visite del solito possono indicare interesse all'acquisto; se le visite si fermano per un cliente che veniva spesso, controlla i tuoi ordini recenti per questo cliente e se è cambiato il contatto per gli acquisti del cliente. Un account di agente commerciale non più assegnato al cliente può comparire come il cliente, quindi controlla le righe di attività prima di leggere un aumento improvviso come interesse.",
+          "actions": "Prima di contattare il cliente, apri le sue visualizzazioni prodotto e ricerche per vedere cosa ha guardato. Quando le visite aumentano, di solito aiuta un messaggio su quei prodotti o una lista condivisa con quei prodotti, ed è meglio chiedere di cosa ha bisogno il cliente che dare per scontato che sia pronto ad acquistare. Quando le visite si fermano per un cliente che veniva regolarmente, vale la pena considerare una breve chiamata per sentire come va e un'attività di follow-up."
+        },
+        "customer_searches": {
+          "title": "Ricerche",
+          "what": "Le ricerche che gli utenti del cliente hanno inviato dalla casella di ricerca del negozio o scansionando un codice a barre, raggruppate per termine di ricerca, con il numero di volte in cui ogni termine è stato cercato. «Ultimo termine di ricerca» mostra il più recente.",
+          "period": "Nella pagina di un cliente gli elenchi coprono il periodo dal 1° gennaio alla fine della giornata di oggi e mostrano 5 termini. Nella pagina «Attività» seguono il periodo scelto in quella pagina, per impostazione predefinita quest'anno. «Ultimo termine di ricerca» copre tutta la cronologia registrata.",
+          "freshness_ga": "Le nuove ricerche possono richiedere fino a 48 ore per comparire.",
+          "freshness_platform": "Le nuove ricerche di solito compaiono in pochi secondi; apri o ricarica la pagina per vederle.",
+          "caveats_ga": "Gli elenchi sono creati da un numero limitato di record tra i più recenti o i più frequenti, quindi i conteggi per termini cercati tempo fa o raramente possono essere inferiori al numero reale. I termini che differiscono solo per le maiuscole sono contati separatamente. Le ricerche contrassegnate come ricerche di agenti commerciali, o svolte da agenti commerciali con accesso a nome del cliente, sono escluse.",
+          "caveats_platform": "I termini sono salvati in minuscolo, quindi la stessa parola digitata con o senza maiuscole conta come un solo termine, e un termine cercato due volte conta due volte. Sono escluse le ricerche degli account di agenti commerciali attualmente assegnati al cliente, ma un account di agente commerciale non più assegnato può comparire come il cliente. La cronologia viene conservata per 395 giorni per impostazione predefinita.",
+          "reading_ga": "I termini frequenti mostrano cosa cercano gli utenti del cliente, con parole loro; la stessa parola con maiuscole diverse compare in righe separate, quindi somma tali righe. Un termine cercato più e più volte, o diversi termini simili a breve distanza, spesso significa che le prime ricerche non hanno trovato ciò che si voleva. Le ricerche recenti possono richiedere due giorni per comparire, e questa pagina non può mostrare quali ricerche non hanno dato risultati.",
+          "reading_platform": "I termini frequenti mostrano cosa cercano gli utenti del cliente, con parole loro, e ogni ricerca inviata conta, quindi una persona che ripete un termine ne fa salire il conteggio. Un termine cercato più e più volte, o diversi termini simili uno dopo l'altro nelle righe di attività, spesso significa che le prime ricerche non hanno trovato ciò che si voleva. Questa pagina non può mostrare quali ricerche non hanno dato risultati, e le ricerche di un account di agente commerciale non più assegnato possono comparire come ricerche del cliente.",
+          "actions": "Prima controlla se hai già effettuato un ordine per quei prodotti, poi cerca direttamente nel catalogo il termine, la forma estesa di eventuali abbreviazioni che contiene ed eventuali codici articolo con e senza separatori. Se il prodotto c'è, invia al cliente un link o una lista condivisa; se non c'è, avvisa il team che gestisce il catalogo e proponi un'alternativa."
+        },
+        "customer_product_views": {
+          "title": "Visualizzazioni prodotto",
+          "what": "Quante volte gli utenti del cliente hanno aperto la pagina di dettaglio di ciascun prodotto, con la data dell'ultima visualizzazione. «Ultimo prodotto visualizzato» è il prodotto visualizzato più di recente.",
+          "period": "Nella pagina di un cliente gli elenchi coprono il periodo dal 1° gennaio alla fine della giornata di oggi e mostrano 5 prodotti. Nella pagina «Attività» seguono il periodo scelto in quella pagina, per impostazione predefinita quest'anno. «Ultimo prodotto visualizzato» copre tutta la cronologia registrata.",
+          "freshness_ga": "Le nuove visualizzazioni prodotto possono richiedere fino a 48 ore per comparire.",
+          "freshness_platform": "Le nuove visualizzazioni prodotto di solito compaiono in pochi secondi; apri o ricarica la pagina per vederle.",
+          "caveats_ga": "Gli elenchi sono creati da un numero limitato di record tra i più recenti o i più frequenti, quindi i conteggi per prodotti visualizzati tempo fa o raramente possono essere inferiori al numero reale. Le visualizzazioni contrassegnate come visualizzazioni di agenti commerciali, o svolte da agenti commerciali con accesso a nome del cliente, sono escluse.",
+          "caveats_platform": "Sono escluse le visualizzazioni degli account di agenti commerciali attualmente assegnati al cliente, ma un account di agente commerciale non più assegnato può comparire come il cliente. La cronologia viene conservata per 395 giorni per impostazione predefinita.",
+          "reading_ga": "Un prodotto visualizzato più e più volte, o più spesso di quanto questo cliente visualizzi di solito i prodotti, può indicare interesse all'acquisto, anche se negli acquisti tra aziende una visualizzazione può anche servire a raccogliere informazioni per un'altra persona dell'azienda o per una gara d'appalto. Le visualizzazioni recenti possono richiedere due giorni per comparire, e i conteggi per prodotti visualizzati tempo fa o raramente possono essere inferiori al numero reale.",
+          "reading_platform": "Un prodotto visualizzato più e più volte, o più spesso del solito, può indicare interesse all'acquisto, anche se negli acquisti tra aziende una visualizzazione può anche servire a raccogliere informazioni per un'altra persona dell'azienda o per una gara d'appalto. Le visualizzazioni di un account di agente commerciale non più assegnato al cliente possono comparire come visualizzazioni del cliente, quindi controlla le righe di attività prima di leggere un aumento improvviso come interesse.",
+          "actions": "Prima controlla se hai già effettuato un ordine per i prodotti visualizzati. Se non l'hai fatto, di solito aiuta un messaggio con informazioni su quei prodotti o una lista condivisa con quei prodotti, ed è meglio chiedere di cosa ha bisogno il cliente che dare per scontato che sia pronto ad acquistare."
+        },
+        "activity_counts": {
+          "title": "Conteggi delle schede dell'attività",
+          "what": "Il numero accanto a ogni scheda nella pagina «Attività»: ordini che hai effettuato, clienti appena assegnati a te e ricerche, visualizzazioni prodotto e accessi dei clienti nel periodo scelto. «Tutte» è la somma dei numeri delle altre schede.",
+          "period": "Il periodo scelto nella pagina: questo mese, quest'anno (predefinito) o tutto il periodo, sempre fino alla fine della giornata di oggi. Nella pagina di un cliente viene contato solo quel cliente.",
+          "freshness_ga": "Ricerche, visualizzazioni prodotto e accessi possono richiedere fino a 48 ore per comparire.",
+          "freshness_platform": "Ricerche, visualizzazioni prodotto e visite di solito compaiono in pochi secondi; apri o ricarica la pagina per vederle.",
+          "caveats_ga": "Ricerche, visualizzazioni prodotto e accessi sono contati uno per uno, mentre l'elenco li raggruppa in righe per ora, quindi il numero di una scheda può essere più alto del numero di righe. La scheda «Ordini» può includere ordini annullati, che i dati sugli ordini nella dashboard escludono. Un trattino al posto di un numero significa che non è stato possibile leggere l'attività tracciata.",
+          "caveats_platform": "La scheda «Accessi» conta le visite, che iniziano con ogni nuova scheda del browser o con ogni accesso, non solo gli accessi. La scheda «Ordini» può includere ordini annullati, che i dati sugli ordini nella dashboard escludono. Un trattino al posto di un numero significa che non è stato possibile leggere l'attività tracciata."
+        },
+        "customers_ytd_purchases": {
+          "title": "Acquisti dell'anno",
+          "what": "L'importo totale degli ordini che hai effettuato per questo cliente dal 1° gennaio, con il numero di quegli ordini sotto.",
+          "period": "Dal 1° gennaio alla fine della giornata di oggi.",
+          "caveats": "Nonostante il titolo, sono inclusi solo gli ordini che hai effettuato tu, non tutto ciò che il cliente ha acquistato. Gli importi sono convertiti nella valuta predefinita del negozio, che può essere diversa dalla valuta selezionata nel negozio.",
+          "reading": "È ciò che hai ordinato tu per il cliente quest'anno, non tutto ciò che il cliente ha acquistato, e con pochi ordini un solo ordine cambia molto questo valore. Confrontalo con «Anno scorso», che copre gli stessi giorni dell'anno scorso. Ordinato per questa colonna, l'elenco mostra quali clienti rappresentano la maggior parte del tuo giro d'affari, e un motivo di preoccupazione per uno di loro conta di più che per un cliente piccolo.",
+          "actions": "Quando hai poco tempo, chiama prima i clienti con gli importi più alti in questa colonna che danno anche un motivo di preoccupazione, come un intervallo insolitamente lungo dal tuo ultimo ordine o un annullamento recente, e crea un'attività di follow-up per ciascuno."
+        },
+        "customers_last_year": {
+          "title": "Anno scorso",
+          "what": "L'importo totale degli ordini che hai effettuato per questo cliente l'anno scorso, fino allo stesso giorno di oggi.",
+          "period": "Dal 1° gennaio dell'anno scorso alla fine dello stesso giorno dell'anno scorso, non l'intero anno scorso.",
+          "caveats": "Il titolo fa pensare all'intero anno, ma l'importo si ferma alla data di oggi dell'anno scorso, così da essere confrontabile con «Acquisti dell'anno». Sono inclusi solo gli ordini che hai effettuato tu, convertiti nella valuta predefinita del negozio.",
+          "reading": "Confrontato con «Acquisti dell'anno», mostra se il tuo giro d'affari con questo cliente è avanti o indietro rispetto allo stesso momento dell'anno scorso, il che tiene conto della stagionalità. Con pochi ordini, un solo ordine può far sembrare grande la differenza, e un anno scorso insolitamente forte fa sembrare più debole quest'anno. Essere indietro mostra che hai ordinato meno tu per il cliente, non che il cliente abbia acquistato meno: gli ordini effettuati dagli utenti del cliente stesso non vengono contati.",
+          "actions": "Se quest'anno resta nettamente indietro rispetto all'anno scorso dopo questi controlli, apri l'attività del cliente per vedere se i suoi utenti visitano ancora il sito e fanno ricerche, poi chiama per chiedere come ordina adesso il cliente e se è cambiato qualcosa, e crea un'attività di follow-up."
+        },
+        "customers_last_order": {
+          "title": "Il mio ultimo ordine",
+          "what": "La data e il numero dell'ordine più recente che hai effettuato per questo cliente.",
+          "period": "Tutti i tuoi ordini, senza limiti di data.",
+          "caveats": "Gli ordini effettuati dagli utenti del cliente stesso o da chiunque altro non sono mostrati qui. L'ordine mostrato può essere un ordine annullato, che le colonne degli acquisti escludono.",
+          "reading": "È l'ultimo ordine che hai effettuato tu, non l'ultimo acquisto del cliente: nel frattempo il cliente potrebbe aver ordinato per conto proprio. Valuta l'intervallo in base a quanto spesso ordini di solito per questo cliente: lo stesso intervallo conta di più per un cliente per cui ordini spesso che per uno per cui ordini raramente, e con solo uno o due ordini passati non si vede ancora un andamento regolare. Qui può comparire un ordine annullato, quindi controllane lo stato.",
+          "actions": "Prima apri l'attività del cliente per vedere se i suoi utenti visitano ancora il sito e fanno ricerche. Se l'intervallo è lungo per questo cliente, chiama o invia un messaggio e offri di preparare un ordine con i suoi articoli abituali. Puoi anche inviargli una lista salvata, un catalogo o un listino prezzi. Crea un'attività di follow-up. Un coupon, se i coupon sono disponibili, trova posto solo in una fase successiva, dopo altri contatti."
+        },
+        "reporting_sales": {
+          "title": "Vendite",
+          "what": "L'importo totale degli ordini che hai effettuato per tutti i tuoi clienti, o per il cliente scelto in cima alla pagina, nel periodo scelto. Il grafico mostra lo stesso importo per ogni mese.",
+          "period": "Il periodo scelto: quest'anno (predefinito), gli ultimi 6 o 12 mesi incluso il mese corrente, oppure un trimestre di quest'anno. Il mese corrente arriva fino alla fine della giornata di oggi, e i mesi non ancora iniziati non vengono contati.",
+          "caveats": "Sono inclusi solo gli ordini che hai effettuato tu, e gli ordini annullati sono esclusi. Gli importi grandi sono abbreviati e arrotondati, ad esempio 1,2K. Il sottotitolo del grafico fa la media solo dei mesi conclusi.",
+          "reading": "Qui le vendite sono ciò che hai ordinato tu, quindi un calo mostra meno affari passati da te, non necessariamente meno acquisti da parte del cliente. Confronta un mese con lo stesso mese dell'anno scorso piuttosto che con il mese precedente, perché una variazione rispetto al mese precedente può essere stagionale, e aspettati che un mese insolitamente forte sia seguito da uno più normale. Un solo ordine grande può far spiccare un singolo mese.",
+          "actions": "Scegli un singolo cliente in cima alla pagina per vedere se una variazione viene da un cliente o da molti. Se uno dei tuoi clienti più grandi è nettamente indietro rispetto all'anno scorso, controlla la sua attività sul sito e la data del tuo ultimo ordine, poi chiama per chiedere se è cambiato qualcosa."
+        },
+        "reporting_orders": {
+          "title": "Ordini",
+          "what": "Il numero di ordini che hai effettuato per tutti i tuoi clienti, o per il cliente scelto in cima alla pagina, nel periodo scelto.",
+          "period": "Il periodo scelto nella pagina, con il mese corrente fino alla fine della giornata di oggi.",
+          "caveats": "Vengono contati solo gli ordini che hai effettuato tu, e gli ordini annullati sono esclusi.",
+          "reading": "Con pochi ordini al mese, un ordine in più o in meno sposta molto la variazione rispetto all'anno scorso, quindi guarda il numero di ordini, non solo la percentuale. Conviene leggerlo insieme a «Vendite» e «Valore medio ordine», perché ordini meno numerosi ma più grandi possono lasciare invariate le vendite. Un calo su più mesi dice più di un solo mese, ma mostra meno ordini passati da te, non necessariamente meno acquisti da parte del cliente."
+        },
+        "reporting_aov": {
+          "title": "Valore medio ordine",
+          "what": "Le vendite nel periodo scelto divise per il numero di ordini nello stesso periodo. Il grafico mostra lo stesso calcolo per ogni mese.",
+          "period": "Il periodo scelto nella pagina, con il mese corrente fino alla fine della giornata di oggi.",
+          "caveats": "Il dato del periodo divide le vendite totali per il totale degli ordini e non è la media dei valori mensili, quindi un mese con molti ordini pesa di più. Non è lo stesso dato di «Valore medio ordine» nella pagina di un cliente, che copre sempre quest'anno. Un trattino significa che non ci sono stati ordini.",
+          "reading": "Con pochi ordini in un mese, un solo ordine grande o piccolo determina la media, e un mese estremo di solito è seguito da uno più normale. Conviene controllare se nello stesso tempo è aumentato il numero di ordini, perché le stesse vendite distribuite su più ordini danno una media più bassa.",
+          "actions": "Di solito non serve fare nulla per una variazione della sola media, ed è meglio non parlarne con un cliente quando si basa su pochi ordini."
+        },
+        "reporting_month_to_date": {
+          "title": "Mese corrente a oggi",
+          "what": "Le vendite degli ordini che hai effettuato dal 1° del mese corrente alla fine della giornata di oggi, con una previsione per l'intero mese. La barra mostra quanta parte del mese è trascorsa.",
+          "period": "Dal 1° del mese corrente alla fine della giornata di oggi. Il riquadro compare solo quando il periodo scelto include il mese corrente.",
+          "caveats": "La previsione presuppone che le vendite continuino allo stesso ritmo giornaliero: vendite finora, divise per i giorni trascorsi, moltiplicate per i giorni del mese. All'inizio del mese si basa su pochissimi giorni e può essere molto lontana dal risultato reale. Oggi conta come un giorno intero trascorso, quindi la previsione tende a essere bassa nelle prime ore della giornata.",
+          "reading": "La previsione presuppone che il resto del mese vada come i giorni trascorsi finora, quindi all'inizio del mese si basa su pochissimi ordini e un solo ordine grande può spingerla molto in alto o in basso. I fine settimana e i giorni festivi ancora da venire non sono considerati, quindi trattala come un'indicazione approssimativa finché non è trascorsa la maggior parte del mese."
+        },
+        "reporting_vs_last_year": {
+          "title": "Variazione vs anno scorso",
+          "what": "La variazione percentuale di un dato della pagina «Report» rispetto agli stessi mesi dell'anno scorso. I tooltip del grafico mostrano anche la variazione rispetto al mese precedente.",
+          "period": "Nei riquadri, il mese corrente dell'anno scorso viene ridotto a tanti giorni quanti ne sono trascorsi in questo mese, oggi compreso. La variazione mostrata sopra ogni mese nei grafici e la variazione nella tabella confrontano la previsione del mese corrente con l'intero stesso mese dell'anno scorso. Anche la variazione rispetto al mese precedente usa la previsione del mese corrente.",
+          "caveats": "La parte dell'anno scorso relativa al mese corrente è stimata come quota dell'intero mese in base ai giorni, non ricavata dagli ordini effettuati fino a quel giorno. Per questo i riquadri e il grafico possono mostrare variazioni diverse per il mese corrente. Non viene mostrata alcuna variazione quando l'anno scorso non ci sono vendite con cui confrontare.",
+          "reading": "Il confronto con gli stessi mesi dell'anno scorso tiene conto della stagionalità; un confronto con il mese precedente no. Per il mese corrente la variazione si basa su una previsione o una stima, quindi è un'indicazione approssimativa fino alla fine del mese. Con pochi ordini, una percentuale alta può venire da un solo ordine, e un mese insolitamente forte l'anno scorso fa sembrare più debole quest'anno.",
+          "actions": "Dove quest'anno segue l'andamento dell'anno scorso, non serve fare nulla. Dove un cliente è nettamente indietro rispetto all'anno scorso e un singolo ordine grande dell'anno scorso non lo spiega, controlla la sua attività sul sito e la data del tuo ultimo ordine, poi chiama per chiedere se è cambiato qualcosa."
+        },
+        "coupon_uses": {
+          "title": "Utilizzi rimasti dei coupon",
+          "what": "Per ogni coupon disponibile nel negozio, quante altre volte può essere usato rispetto al suo limite, contando gli utilizzi di tutti i clienti. «Illimitato» significa che il coupon non ha un limite di utilizzi.",
+          "period": "Situazione attuale; i coupon scaduti ed esauriti non sono elencati.",
+          "caveats": "I coupon e i relativi conteggi di utilizzo sono gli stessi per ogni cliente e non appartengono al cliente di cui stai guardando la pagina. I coupon riservati a un cliente specifico non sono elencati. L'elenco viene mostrato solo se è installato il modulo marketing.",
+          "actions": "Inizia con un aiuto che non abbassa il prezzo, come preparare un ordine, condividere una lista o inviare un catalogo, e tieni un coupon per un passo successivo, perché sconti frequenti possono rendere i clienti più sensibili al prezzo nel tempo. Prima di offrirne uno, controlla se il cliente ha prezzi concordati sotto i quali un coupon potrebbe far scendere il prezzo."
+        }
+      }
     }
   }
 }

@@ -67,7 +67,7 @@ const createWrapper = createWrapperFactory(mount, CustomerActivity, {
       VcLink: VcLinkStub,
       // Rendered, not stubbed away: the tracked-metric hint draws its own trigger in the default slot.
       VcTooltip: { template: '<span><slot :trigger-props="{}" /></span>' },
-      MetricHint: { name: "MetricHint", props: ["entry"], template: "<span />" },
+      MetricHint: { name: "MetricHint", props: ["entry", "label"], template: "<span />" },
     },
   },
 });
@@ -153,6 +153,21 @@ describe("CustomerActivity summary states", () => {
       "customer_product_views",
     ]);
     expect(rows(wrapper).filter((row) => row.findComponent(TrackedMetricHint).exists())).toHaveLength(4);
+  });
+
+  // Two rows open the visits entry, so each hint takes its own row's label as its name.
+  it("names each row's hint after the row's own label", () => {
+    state.summary.value = summaryFixture();
+
+    const wrapper = createWrapper();
+    const hints = wrapper.findAllComponents({ name: "MetricHint" });
+
+    expect(hints.map((hint) => hint.props("label"))).toEqual(
+      rows(wrapper)
+        .slice(1)
+        .map((row) => row.get("dt").text()),
+    );
+    expect(new Set(hints.map((hint) => hint.props("label"))).size).toBe(4);
   });
 
   // Unconfigured analytics is a distinct state, not an error and not fake zeros: the GA-sourced rows

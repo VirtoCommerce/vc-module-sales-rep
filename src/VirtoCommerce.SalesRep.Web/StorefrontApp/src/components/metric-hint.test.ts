@@ -1,8 +1,10 @@
 import { mount } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createI18n } from "vue-i18n";
+import MetricEntryModal from "./metric-entry-modal.vue";
 import MetricHint from "./metric-hint.vue";
-import type { MetricEntryIdType } from "../metric-dictionary";
+import type { MetricEntryIdType, MetricEntryType } from "../metric-dictionary";
+import type { Component } from "vue";
 
 const config = vi.hoisted(() => ({ platform: false }));
 vi.mock("../composables/useSalesRepsConfig", () => ({
@@ -10,40 +12,65 @@ vi.mock("../composables/useSalesRepsConfig", () => ({
   isTrackedActivityFromPlatform: () => config.platform,
 }));
 
+const modal = vi.hoisted(() => ({ openModal: vi.fn() }));
+vi.mock("@vc-frontend/core", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  useModal: () => ({ openModal: modal.openModal }),
+}));
+
+type OpenedModalType = {
+  component: Component;
+  props: { entry: MetricEntryType };
+  triggerElement?: HTMLElement;
+};
+
 const UI = {
   hint_label: "What “{title}” means",
   sections: { what: "What is counted", freshness: "How fresh", reading: "How to read it" },
 };
 
-function mountHint(entry: MetricEntryIdType, entries: Record<string, Record<string, string>>) {
-  const i18n = createI18n({
+function createI18nWith(entries: Record<string, Record<string, string>>) {
+  return createI18n({
     legacy: false,
     locale: "en",
     messages: { en: { sales_rep: { metrics: { ui: UI, entries } } } },
     missingWarn: false,
     fallbackWarn: false,
   });
+}
 
+function mountHint(entry: MetricEntryIdType, entries: Record<string, Record<string, string>>, label = "Row label") {
   return mount(MetricHint, {
-    props: { entry },
+    props: { entry, label },
     global: {
-      plugins: [i18n],
+      plugins: [createI18nWith(entries)],
       stubs: {
-        // The panel's role and name are props of the real popover, and its trigger gets the kit's trigger props.
-        VcPopover: {
-          name: "VcPopover",
-          props: ["role", "ariaLabel"],
-          emits: ["closed"],
-          template:
-            "<div><slot :trigger-props=\"{ 'aria-haspopup': 'dialog' }\" /><slot name=\"content\" :close=\"() => $emit('closed')\" /></div>",
-        },
+        // The real button passes the attributes it does not declare (aria-haspopup) on to the native button.
         VcButton: {
           props: ["ariaLabel", "icon"],
-          template: '<button type="button" :aria-label="ariaLabel" />',
+          emits: ["click"],
+          template: '<button type="button" :aria-label="ariaLabel" @click="$emit(\'click\', $event)" />',
         },
-        VcDialog: { template: "<div><slot /></div>" },
-        VcDialogHeader: { name: "VcDialogHeader", emits: ["close"], template: '<h2 class="header"><slot /></h2>' },
-        VcDialogContent: { template: "<div><slot /></div>" },
+      },
+    },
+  });
+}
+
+async function open(wrapper: ReturnType<typeof mountHint>): Promise<OpenedModalType> {
+  await wrapper.get("button").trigger("click");
+  return modal.openModal.mock.calls.at(-1)?.[0] as OpenedModalType;
+}
+
+function mountOpened(opened: OpenedModalType) {
+  return mount(opened.component, {
+    props: opened.props,
+    global: {
+      plugins: [createI18nWith({})],
+      stubs: {
+        VcModal: {
+          props: ["title"],
+          template: '<div role="dialog" :aria-label="title"><h2 class="header">{{ title }}</h2><slot /></div>',
+        },
       },
     },
   });
@@ -51,47 +78,53 @@ function mountHint(entry: MetricEntryIdType, entries: Record<string, Record<stri
 
 beforeEach(() => {
   config.platform = false;
+  modal.openModal.mockClear();
 });
 
 describe("MetricHint", () => {
-  it("opens a dialog named after the figure from a button that names it too", () => {
-    const wrapper = mountHint("orders_ytd", { orders_ytd: { title: "Orders placed · YTD", what: "Every order." } });
+  it("is a button named after its own row that announces a dialog", () => {
+    const wrapper = mountHint("customer_visits", { customer_visits: { title: "Total visits", what: "Sign-ins." } });
     const button = wrapper.get("button");
 
     expect(button.attributes("type")).toBe("button");
-    expect(button.attributes("aria-label")).toBe("What “Orders placed · YTD” means");
+    expect(button.attributes("aria-label")).toBe("What “Row label” means");
     expect(button.attributes("aria-haspopup")).toBe("dialog");
-    expect(wrapper.getComponent({ name: "VcPopover" }).props()).toEqual({
-      role: "dialog",
-      ariaLabel: "Orders placed · YTD",
-    });
   });
 
-  it("shows the title once, then each section under its heading", () => {
-    const wrapper = mountHint("orders_ytd", {
-      orders_ytd: { title: "Orders placed · YTD", reading: "Compare with last year.", what: "Every order." },
-    });
+  // "Last web login" and "Total visits" share the visits entry, and one widget must not hold two buttons of one name.
+  it("names two rows that share an entry apart, while both open that entry", async () => {
+    const entries = { customer_visits: { title: "Total visits", what: "Sign-ins." } };
+    const lastLogin = mountHint("customer_visits", entries, "Last web login");
+    const visits = mountHint("customer_visits", entries, "Total visits");
 
-    expect(wrapper.findAll(".header").map((header) => header.text())).toEqual(["Orders placed · YTD"]);
-    expect(wrapper.findAll("dt").map((heading) => heading.text())).toEqual(["What is counted", "How to read it"]);
-    expect(wrapper.findAll("dd").map((text) => text.text())).toEqual(["Every order.", "Compare with last year."]);
+    expect(lastLogin.get("button").attributes("aria-label")).toBe("What “Last web login” means");
+    expect(visits.get("button").attributes("aria-label")).toBe("What “Total visits” means");
+    expect((await open(lastLogin)).props.entry.title).toBe("Total visits");
+    expect((await open(visits)).props.entry.title).toBe("Total visits");
   });
 
-  it("reads the texts written for the store's tracked-activity source", () => {
+  it("opens the entry in a modal through the host's stack, which hands focus back to the button", async () => {
+    const wrapper = mountHint("orders_ytd", { orders_ytd: { title: "Orders placed · YTD", what: "Every order." } });
+
+    const opened = await open(wrapper);
+
+    expect(modal.openModal).toHaveBeenCalledTimes(1);
+    expect(opened.component).toBe(MetricEntryModal);
+    expect(opened.props.entry).toEqual({
+      id: "orders_ytd",
+      title: "Orders placed · YTD",
+      sections: [{ field: "what", text: "Every order." }],
+    });
+    expect(opened.triggerElement).toBe(wrapper.get("button").element);
+  });
+
+  it("reads the texts written for the store's tracked-activity source", async () => {
     config.platform = true;
     const wrapper = mountHint("customer_visits", {
       customer_visits: { title: "Visits", what_ga: "Sign-ins.", what_platform: "Sessions.", freshness_ga: "48 hours." },
     });
 
-    expect(wrapper.findAll("dd").map((text) => text.text())).toEqual(["Sessions."]);
-  });
-
-  it("closes from the dialog's own close button", async () => {
-    const wrapper = mountHint("orders_ytd", { orders_ytd: { title: "Orders placed · YTD", what: "Every order." } });
-
-    await wrapper.getComponent({ name: "VcDialogHeader" }).vm.$emit("close");
-
-    expect(wrapper.getComponent({ name: "VcPopover" }).emitted("closed")).toHaveLength(1);
+    expect((await open(wrapper)).props.entry.sections).toEqual([{ field: "what", text: "Sessions." }]);
   });
 
   it.each([
@@ -103,5 +136,21 @@ describe("MetricHint", () => {
 
     expect(wrapper.find("button").exists()).toBe(false);
     expect(wrapper.html()).toBe("<!--v-if-->");
+  });
+});
+
+describe("MetricEntryModal", () => {
+  it("is named by the entry, shows its title once, then each section under its heading", async () => {
+    const opened = await open(
+      mountHint("orders_ytd", {
+        orders_ytd: { title: "Orders placed · YTD", reading: "Compare with last year.", what: "Every order." },
+      }),
+    );
+    const dialog = mountOpened(opened);
+
+    expect(dialog.get('[role="dialog"]').attributes("aria-label")).toBe("Orders placed · YTD");
+    expect(dialog.findAll(".header").map((header) => header.text())).toEqual(["Orders placed · YTD"]);
+    expect(dialog.findAll("dt").map((heading) => heading.text())).toEqual(["What is counted", "How to read it"]);
+    expect(dialog.findAll("dd").map((text) => text.text())).toEqual(["Every order.", "Compare with last year."]);
   });
 });
