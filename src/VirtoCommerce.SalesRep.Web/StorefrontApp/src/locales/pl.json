@@ -368,6 +368,57 @@
         "load_failed": "Nie udało się załadować aktywności klienta"
       }
     },
+    "assistant": {
+      "title": "Asystent",
+      "intro": "Wybierz cel i zapytaj. Asystent odczytuje liczby widoczne dla Ciebie w centrum i proponuje maksymalnie trzy kolejne kroki.",
+      "goal_label": "Cel",
+      "goals": {
+        "repeat_orders": "Ponowne zamówienia",
+        "average_order_value": "Średnia wartość zamówienia",
+        "win_back": "Odzyskiwanie klientów",
+        "search_gaps": "Wyszukiwania bez wyników"
+      },
+      "ask": "Zapytaj asystenta",
+      "try_again": "Spróbuj ponownie",
+      "loading": "Asystent analizuje liczby. Może to potrwać do minuty.",
+      "ready": "Odpowiedź asystenta jest gotowa.",
+      "steps_title": "Proponowane kolejne kroki",
+      "no_steps": "Brak proponowanych kolejnych kroków dla tego celu.",
+      "reason_label": "Dlaczego:",
+      "evidence_label": "Liczby, na których opiera się ten krok",
+      "confidence": {
+        "low": "Niska pewność",
+        "medium": "Średnia pewność",
+        "high": "Wysoka pewność"
+      },
+      "figures": {
+        "customers": "Klienci",
+        "assigned": "Przypisanie do Ciebie",
+        "order_count": "Zamówienia",
+        "order_total": "Suma zamówień",
+        "average_order_value": "Średnia wartość zamówienia",
+        "largest_order": "Największe zamówienie",
+        "last_order": "Ostatnie zamówienie",
+        "order_gap": "Odstęp między zamówieniami",
+        "ytd_vs_last_year": "Ten rok a poprzedni",
+        "visits": "Wizyty",
+        "searches": "Wyszukiwania",
+        "search_no_results": "Wyszukiwania bez wyników",
+        "product_views": "Wyświetlenia produktów",
+        "open_cart": "Otwarty koszyk",
+        "overdue_tasks": "Zaległe zadania"
+      },
+      "missing_title": "Czego zabrakło asystentowi",
+      "generated": "Wygenerowano {date}",
+      "generated_cached": "Zapisana odpowiedź, wygenerowano {date}",
+      "refresh": "Odśwież",
+      "ai_notice": "Ten tekst został wygenerowany przez AI na podstawie liczb z centrum. Sprawdź go przed podjęciem działań.",
+      "no_data": "Na razie nie ma nic do przeanalizowania dla tego celu.",
+      "no_activity": "Na razie nie ma nic do przeanalizowania dla tego celu: aktywność w witrynie nie jest zbierana dla tego sklepu.",
+      "limit_reached": "Dzisiejszy limit zapytań do asystenta został wykorzystany. Wróć jutro.",
+      "unavailable": "Asystent jest teraz niedostępny.",
+      "timed_out": "Odpowiedź zajmuje więcej czasu niż zwykle. Spróbuj ponownie później."
+    },
     "documents": {
       "title": "Biblioteka dokumentów",
       "browse_all": "Przeglądaj wszystkie",

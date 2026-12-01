@@ -3,15 +3,18 @@ import {
   ENABLED_KEY,
   ANALYTICS_ENABLED_KEY,
   ANALYTICS_MODULE_ID,
+  ASSISTANT_ENABLED_KEY,
   GOOGLE_ANALYTICS_MODULE_ID,
   MARKETING_MODULE_ID,
   MODULE_ID,
   SALES_REP_ACCESS_PERMISSION,
+  SALES_REP_ASSISTANT_PERMISSION,
   TRACKED_ACTIVITY_SOURCE_KEY,
   TRACKED_ACTIVITY_SOURCE_PLATFORM,
 } from "../constants";
 import {
   isSalesRepAnalyticsEnabled,
+  isSalesRepAssistantEnabled,
   isTrackedActivityFromPlatform,
   isSalesRepCouponsEnabled,
   isSalesRepsEnabled,
@@ -180,6 +183,41 @@ describe("useSalesRepsConfig", () => {
       checkPermissions.mockReturnValue(false);
 
       expect(isSalesRepCouponsEnabled()).toBe(false);
+    });
+  });
+
+  describe("isSalesRepAssistantEnabled", () => {
+    function setUp(options: { setting: boolean; permissions: string[] }): void {
+      isEnabled.mockImplementation((key: string) => key !== ASSISTANT_ENABLED_KEY || options.setting);
+      checkPermissions.mockImplementation((...permissions: string[]) =>
+        permissions.every((permission) => options.permissions.includes(permission)),
+      );
+    }
+
+    it("is on for a rep holding the assistant permission while the store setting is on", () => {
+      setUp({ setting: true, permissions: [SALES_REP_ACCESS_PERMISSION, SALES_REP_ASSISTANT_PERMISSION] });
+
+      expect(isSalesRepAssistantEnabled()).toBe(true);
+      expect(isEnabled).toHaveBeenCalledWith(ASSISTANT_ENABLED_KEY);
+      expect(checkPermissions).toHaveBeenCalledWith(SALES_REP_ASSISTANT_PERMISSION);
+    });
+
+    it("is off while the store setting is off", () => {
+      setUp({ setting: false, permissions: [SALES_REP_ACCESS_PERMISSION, SALES_REP_ASSISTANT_PERMISSION] });
+
+      expect(isSalesRepAssistantEnabled()).toBe(false);
+    });
+
+    it("is off for a rep without the assistant permission", () => {
+      setUp({ setting: true, permissions: [SALES_REP_ACCESS_PERMISSION] });
+
+      expect(isSalesRepAssistantEnabled()).toBe(false);
+    });
+
+    it("is off for a user who is not a rep", () => {
+      setUp({ setting: true, permissions: [SALES_REP_ASSISTANT_PERMISSION] });
+
+      expect(isSalesRepAssistantEnabled()).toBe(false);
     });
   });
 });

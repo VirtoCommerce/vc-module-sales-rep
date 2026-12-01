@@ -2,11 +2,13 @@ import { useModuleSettings, useUser } from "@vc-frontend/core";
 import {
   ANALYTICS_ENABLED_KEY,
   ANALYTICS_MODULE_ID,
+  ASSISTANT_ENABLED_KEY,
   ENABLED_KEY,
   GOOGLE_ANALYTICS_MODULE_ID,
   MARKETING_MODULE_ID,
   MODULE_ID,
   SALES_REP_ACCESS_PERMISSION,
+  SALES_REP_ASSISTANT_PERMISSION,
   TASK_MANAGEMENT_MODULE_ID,
   TRACKED_ACTIVITY_SOURCE_KEY,
   TRACKED_ACTIVITY_SOURCE_PLATFORM,
@@ -57,4 +59,14 @@ export function isSalesRepAnalyticsEnabled(): boolean {
 // Coupons (VCST-6158) ride on vc-module-marketing the same way: present in the store's module list => enabled.
 export function isSalesRepCouponsEnabled(): boolean {
   return isSalesRepUser() && useModuleSettings(MARKETING_MODULE_ID).hasModuleSettings.value;
+}
+
+// The AI assistant (VCST-7003): off by default per store, and a paid feature granted per role. The setting arrives with
+// the store's settings and the permission with the user, both loaded before init(), so neither costs a request.
+export function isSalesRepAssistantEnabled(): boolean {
+  return (
+    isSalesRepUser() &&
+    useModuleSettings(MODULE_ID).isEnabled(ASSISTANT_ENABLED_KEY) &&
+    useUser().checkPermissions(SALES_REP_ASSISTANT_PERMISSION)
+  );
 }

@@ -368,6 +368,57 @@
         "load_failed": "Não foi possível carregar a atividade do cliente"
       }
     },
+    "assistant": {
+      "title": "Assistente",
+      "intro": "Escolha um objetivo e pergunte. O assistente lê os números visíveis na central e sugere até três próximos passos.",
+      "goal_label": "Objetivo",
+      "goals": {
+        "repeat_orders": "Pedidos recorrentes",
+        "average_order_value": "Valor médio do pedido",
+        "win_back": "Recuperar clientes",
+        "search_gaps": "Pesquisas sem resultado"
+      },
+      "ask": "Perguntar ao assistente",
+      "try_again": "Tentar novamente",
+      "loading": "O assistente analisa os números. Pode levar até um minuto.",
+      "ready": "A resposta do assistente está pronta.",
+      "steps_title": "Próximos passos sugeridos",
+      "no_steps": "Nenhum próximo passo sugerido para este objetivo.",
+      "reason_label": "Motivo:",
+      "evidence_label": "Números que sustentam este passo",
+      "confidence": {
+        "low": "Confiança baixa",
+        "medium": "Confiança média",
+        "high": "Confiança alta"
+      },
+      "figures": {
+        "customers": "Clientes",
+        "assigned": "Atribuição",
+        "order_count": "Pedidos",
+        "order_total": "Total dos pedidos",
+        "average_order_value": "Valor médio do pedido",
+        "largest_order": "Maior pedido",
+        "last_order": "Último pedido",
+        "order_gap": "Intervalo entre pedidos",
+        "ytd_vs_last_year": "Este ano vs. ano passado",
+        "visits": "Visitas",
+        "searches": "Pesquisas",
+        "search_no_results": "Pesquisas sem resultados",
+        "product_views": "Visualizações de produtos",
+        "open_cart": "Carrinho aberto",
+        "overdue_tasks": "Tarefas atrasadas"
+      },
+      "missing_title": "O que faltou ao assistente",
+      "generated": "Gerado em {date}",
+      "generated_cached": "Resposta armazenada, gerada em {date}",
+      "refresh": "Atualizar",
+      "ai_notice": "Este texto foi gerado por IA a partir dos números da central. Verifique-o antes de agir.",
+      "no_data": "Ainda não há nada a analisar para este objetivo.",
+      "no_activity": "Ainda não há nada a analisar para este objetivo: esta loja não acompanha a atividade no site.",
+      "limit_reached": "O limite diário de consultas ao assistente foi atingido. Volte amanhã.",
+      "unavailable": "O assistente não está disponível no momento.",
+      "timed_out": "A resposta demora mais do que o habitual. Tente novamente mais tarde."
+    },
     "documents": {
       "title": "Biblioteca de documentos",
       "browse_all": "Ver todos",

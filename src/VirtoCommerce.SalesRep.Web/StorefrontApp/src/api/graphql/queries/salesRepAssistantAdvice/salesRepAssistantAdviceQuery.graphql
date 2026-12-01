@@ -1,0 +1,38 @@
+query SalesRepAssistantAdvice(
+  $storeId: String!
+  $goal: String!
+  $organizationId: String
+  $cultureName: String
+  $currencyCode: String
+  $refresh: Boolean
+) {
+  salesRepAssistantAdvice(
+    storeId: $storeId
+    goal: $goal
+    organizationId: $organizationId
+    cultureName: $cultureName
+    currencyCode: $currencyCode
+    refresh: $refresh
+  ) {
+    status
+    goal
+    generatedAt
+    isCached
+    activitySource
+    summary
+    recommendations {
+      title
+      action
+      reason
+      confidence
+      organizationId
+      organizationName
+      evidence {
+        metric
+        value
+        period
+      }
+    }
+    missingData
+  }
+}

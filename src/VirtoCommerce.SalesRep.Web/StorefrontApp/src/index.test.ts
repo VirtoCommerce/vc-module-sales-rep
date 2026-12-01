@@ -1,9 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { CUSTOMER_PROFILE_LAYOUT_SCOPE, DASHBOARD_ROUTE_NAME, HUB_HEADER_LINK_ID } from "./constants";
+import {
+  CUSTOMER_PROFILE_LAYOUT_SCOPE,
+  DASHBOARD_LAYOUT_SCOPE,
+  DASHBOARD_ROUTE_NAME,
+  HUB_HEADER_LINK_ID,
+} from "./constants";
 import type { MenuType } from "@vc-frontend/core";
 import type { DeepPartial } from "utility-types";
 
-const config = vi.hoisted(() => ({ analyticsEnabled: true, couponsEnabled: true, isSalesRep: true }));
+const config = vi.hoisted(() => ({
+  analyticsEnabled: true,
+  assistantEnabled: true,
+  couponsEnabled: true,
+  isSalesRep: true,
+}));
 const mergeMenuSchema = vi.hoisted(() => vi.fn<(schema: DeepPartial<MenuType>) => void>());
 // Block ids init() registered, per scope.
 const registered = vi.hoisted(() => new Map<string, string[]>());
@@ -14,6 +24,7 @@ vi.mock("./composables/useSalesRepsConfig", () => ({
   isSalesRepTasksEnabled: () => false,
   isSalesRepAnalyticsEnabled: () => config.analyticsEnabled,
   isSalesRepCouponsEnabled: () => config.couponsEnabled,
+  isSalesRepAssistantEnabled: () => config.assistantEnabled,
 }));
 
 // init() adds routes, merges its locales into the host's i18n, registers its blocks into the host's layout
@@ -34,14 +45,21 @@ vi.mock("@vc-frontend/core", async (importOriginal) => ({
 
 // init() registers once per module instance (the MF loader re-invokes the entry on HMR), so each case loads a fresh
 // one and reads what that instance registered.
-async function profileBlocksAfterInit(): Promise<string[]> {
+async function blocksAfterInit(): Promise<{ dashboard: string[]; profile: string[] }> {
   vi.resetModules();
   registered.clear();
   const { init } = await import("./index");
 
   init();
 
-  return registered.get(CUSTOMER_PROFILE_LAYOUT_SCOPE) ?? [];
+  return {
+    dashboard: registered.get(DASHBOARD_LAYOUT_SCOPE) ?? [],
+    profile: registered.get(CUSTOMER_PROFILE_LAYOUT_SCOPE) ?? [],
+  };
+}
+
+async function profileBlocksAfterInit(): Promise<string[]> {
+  return (await blocksAfterInit()).profile;
 }
 
 // The links a fresh init() merged into the desktop header icon row and the mobile main menu.
@@ -60,6 +78,7 @@ async function headerRowLinksAfterInit() {
 
 beforeEach(() => {
   config.analyticsEnabled = true;
+  config.assistantEnabled = true;
   config.couponsEnabled = true;
   config.isSalesRep = true;
   mergeMenuSchema.mockClear();
@@ -94,6 +113,28 @@ describe("plugin init: the coupons widget", () => {
 
     expect(blocks).not.toContain("coupons");
     expect(blocks.length).toBeGreaterThan(0);
+  });
+});
+
+// The assistant (VCST-7003) costs money per answer: without the store setting and the permission it is not registered,
+// so nothing renders and nothing can send its request.
+describe("plugin init: the assistant widget", () => {
+  it("is on the dashboard and the customer profile while the setting is on and the rep holds the permission", async () => {
+    const { dashboard, profile } = await blocksAfterInit();
+
+    expect(dashboard).toContain("assistant");
+    expect(profile).toContain("assistant");
+  });
+
+  it("is on neither surface while the setting is off or the permission is missing", async () => {
+    config.assistantEnabled = false;
+
+    const { dashboard, profile } = await blocksAfterInit();
+
+    expect(dashboard).not.toContain("assistant");
+    expect(profile).not.toContain("assistant");
+    expect(dashboard.length).toBeGreaterThan(0);
+    expect(profile.length).toBeGreaterThan(0);
   });
 });
 

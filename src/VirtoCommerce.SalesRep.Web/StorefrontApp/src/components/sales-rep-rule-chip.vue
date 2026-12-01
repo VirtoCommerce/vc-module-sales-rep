@@ -6,6 +6,7 @@
         size="sm"
         :value="value"
         :model-value="modelValue"
+        :disabled="disabled"
         @change="$emit('change', value)"
       >
         <span class="sales-rep-rule-chip__label">{{ label }}</span>
@@ -32,6 +33,7 @@
     size="sm"
     :value="value"
     :model-value="modelValue"
+    :disabled="disabled"
     @change="$emit('change', value)"
   >
     <span class="sales-rep-rule-chip__label">{{ label }}</span>
@@ -68,6 +70,7 @@ const props = defineProps<{
   // nested-interactive). The template root carries no comment: a comment there makes the root a fragment in dev, and
   // a caller reading the chip's $el would get the fragment's anchor instead.
   hint?: string;
+  disabled?: boolean;
 }>();
 
 // The tab's own rule, read here rather than off its `--checked` class: the kit's classes are not ours to select.

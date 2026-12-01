@@ -368,6 +368,57 @@
         "load_failed": "Impossible de charger l'activité du client"
       }
     },
+    "assistant": {
+      "title": "Assistant",
+      "intro": "Choisissez un objectif et posez la question. L'assistant lit les chiffres que vous voyez dans votre espace et propose jusqu'à trois prochaines étapes.",
+      "goal_label": "Objectif",
+      "goals": {
+        "repeat_orders": "Commandes récurrentes",
+        "average_order_value": "Valeur moyenne des commandes",
+        "win_back": "Reconquête de clients",
+        "search_gaps": "Recherches sans résultat"
+      },
+      "ask": "Interroger l'assistant",
+      "try_again": "Réessayer",
+      "loading": "L'assistant analyse les chiffres. Cela peut prendre jusqu'à une minute.",
+      "ready": "La réponse de l'assistant est prête.",
+      "steps_title": "Prochaines étapes suggérées",
+      "no_steps": "Aucune prochaine étape n'est suggérée pour cet objectif.",
+      "reason_label": "Pourquoi :",
+      "evidence_label": "Chiffres à l'appui de cette étape",
+      "confidence": {
+        "low": "Confiance faible",
+        "medium": "Confiance moyenne",
+        "high": "Confiance élevée"
+      },
+      "figures": {
+        "customers": "Clients",
+        "assigned": "Attribution",
+        "order_count": "Commandes",
+        "order_total": "Total des commandes",
+        "average_order_value": "Valeur moyenne des commandes",
+        "largest_order": "Plus grosse commande",
+        "last_order": "Dernière commande",
+        "order_gap": "Intervalle entre commandes",
+        "ytd_vs_last_year": "Cette année vs l'an dernier",
+        "visits": "Visites",
+        "searches": "Recherches",
+        "search_no_results": "Recherches sans résultat",
+        "product_views": "Consultations de produits",
+        "open_cart": "Panier ouvert",
+        "overdue_tasks": "Tâches en retard"
+      },
+      "missing_title": "Ce qui a manqué à l'assistant",
+      "generated": "Généré le {date}",
+      "generated_cached": "Réponse enregistrée, générée le {date}",
+      "refresh": "Actualiser",
+      "ai_notice": "Ce texte est généré par l'IA à partir des chiffres de votre espace. Vérifiez-le avant d'agir.",
+      "no_data": "Il n'y a encore rien à analyser pour cet objectif.",
+      "no_activity": "Il n'y a encore rien à analyser pour cet objectif : l'activité sur le site n'est pas collectée pour cette boutique.",
+      "limit_reached": "Vous avez utilisé toutes vos demandes à l'assistant pour aujourd'hui. Revenez demain.",
+      "unavailable": "L'assistant n'est pas disponible pour le moment.",
+      "timed_out": "La réponse prend plus de temps que d'habitude. Réessayez plus tard."
+    },
     "documents": {
       "title": "Bibliothèque de documents",
       "browse_all": "Tout parcourir",

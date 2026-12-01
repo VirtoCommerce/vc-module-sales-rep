@@ -17,6 +17,7 @@ import { statisticsTypePolicies } from "./api/graphql/cache-policies";
 import { useSharedSalesRepCustomersCount } from "./composables/useSalesRepCustomersCount";
 import {
   isSalesRepAnalyticsEnabled,
+  isSalesRepAssistantEnabled,
   isSalesRepCouponsEnabled,
   isSalesRepsEnabled,
   isSalesRepTasksEnabled,
@@ -43,6 +44,7 @@ import {
   SALES_REP_ACCESS_PERMISSION,
   SALES_REP_DOCUMENTS_READ_PERMISSION,
 } from "./constants";
+import { assistantBlock } from "./layout/assistant-block";
 import { registerHubBlocks } from "./layout/blocks";
 import { couponsBlock } from "./layout/coupons-block";
 import { customerActivityBlock } from "./layout/customer-activity-block";
@@ -181,6 +183,12 @@ export function init(): void {
   // Same seam and caveat, for the customer profile's coupons widget (VCST-6158) on vc-module-marketing.
   if (isSalesRepCouponsEnabled()) {
     registerBlock(CUSTOMER_PROFILE_LAYOUT_SCOPE, couponsBlock);
+  }
+
+  // Same seam and caveat for the AI assistant (VCST-7003): no block, no request, while either gate is closed.
+  if (isSalesRepAssistantEnabled()) {
+    registerBlock(DASHBOARD_LAYOUT_SCOPE, assistantBlock);
+    registerBlock(CUSTOMER_PROFILE_LAYOUT_SCOPE, assistantBlock);
   }
 
   if (canReadDocuments) {

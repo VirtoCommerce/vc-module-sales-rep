@@ -368,6 +368,57 @@
         "load_failed": "顧客アクティビティを読み込めませんでした"
       }
     },
+    "assistant": {
+      "title": "アシスタント",
+      "intro": "目標を選んで質問してください。アシスタントがハブに表示される数値を読み取り、次のステップを最大 3 つ提案します。",
+      "goal_label": "目標",
+      "goals": {
+        "repeat_orders": "リピート注文",
+        "average_order_value": "平均注文額",
+        "win_back": "顧客の呼び戻し",
+        "search_gaps": "結果のない検索"
+      },
+      "ask": "アシスタントに質問",
+      "try_again": "再試行",
+      "loading": "アシスタントが数値を分析しています。最大 1 分ほどかかる場合があります。",
+      "ready": "アシスタントの回答の準備ができました。",
+      "steps_title": "提案される次のステップ",
+      "no_steps": "この目標について提案される次のステップはありません。",
+      "reason_label": "理由：",
+      "evidence_label": "このステップの根拠となる数値",
+      "confidence": {
+        "low": "確度：低",
+        "medium": "確度：中",
+        "high": "確度：高"
+      },
+      "figures": {
+        "customers": "顧客",
+        "assigned": "担当期間",
+        "order_count": "注文数",
+        "order_total": "注文合計",
+        "average_order_value": "平均注文額",
+        "largest_order": "最大の注文",
+        "last_order": "最終注文",
+        "order_gap": "注文間隔",
+        "ytd_vs_last_year": "今年と昨年の比較",
+        "visits": "訪問",
+        "searches": "検索",
+        "search_no_results": "結果のない検索",
+        "product_views": "商品閲覧",
+        "open_cart": "未完了のカート",
+        "overdue_tasks": "期限切れのタスク"
+      },
+      "missing_title": "アシスタントに不足していた情報",
+      "generated": "{date} に生成",
+      "generated_cached": "保存済みの回答（{date} に生成）",
+      "refresh": "更新",
+      "ai_notice": "このテキストは、ハブの数値をもとに AI が生成したものです。行動する前に内容を確認してください。",
+      "no_data": "この目標について分析できるデータはまだありません。",
+      "no_activity": "この目標について分析できるデータはまだありません。このストアではサイトの行動データを収集していません。",
+      "limit_reached": "本日のアシスタントへのリクエスト上限に達しました。明日またご利用ください。",
+      "unavailable": "アシスタントは現在利用できません。",
+      "timed_out": "回答にいつもより時間がかかっています。しばらくしてから再試行してください。"
+    },
     "documents": {
       "title": "ドキュメントライブラリ",
       "browse_all": "すべて表示",

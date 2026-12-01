@@ -368,6 +368,57 @@
         "load_failed": "No se pudo cargar la actividad del cliente"
       }
     },
+    "assistant": {
+      "title": "Asistente",
+      "intro": "Elige un objetivo y pregunta. El asistente lee las cifras que ves en el centro y sugiere hasta tres próximos pasos.",
+      "goal_label": "Objetivo",
+      "goals": {
+        "repeat_orders": "Pedidos recurrentes",
+        "average_order_value": "Valor medio del pedido",
+        "win_back": "Recuperar clientes",
+        "search_gaps": "Búsquedas sin resultados"
+      },
+      "ask": "Preguntar al asistente",
+      "try_again": "Reintentar",
+      "loading": "El asistente está analizando las cifras. Puede tardar hasta un minuto.",
+      "ready": "La respuesta del asistente está lista.",
+      "steps_title": "Próximos pasos sugeridos",
+      "no_steps": "No se sugieren próximos pasos para este objetivo.",
+      "reason_label": "Por qué:",
+      "evidence_label": "Cifras en las que se basa este paso",
+      "confidence": {
+        "low": "Confianza baja",
+        "medium": "Confianza media",
+        "high": "Confianza alta"
+      },
+      "figures": {
+        "customers": "Clientes",
+        "assigned": "Asignado a ti",
+        "order_count": "Pedidos",
+        "order_total": "Total de pedidos",
+        "average_order_value": "Valor medio del pedido",
+        "largest_order": "Pedido más grande",
+        "last_order": "Último pedido",
+        "order_gap": "Tiempo entre pedidos",
+        "ytd_vs_last_year": "Este año frente al anterior",
+        "visits": "Visitas",
+        "searches": "Búsquedas",
+        "search_no_results": "Búsquedas sin resultados",
+        "product_views": "Vistas de productos",
+        "open_cart": "Carrito abierto",
+        "overdue_tasks": "Tareas vencidas"
+      },
+      "missing_title": "Lo que le faltó al asistente",
+      "generated": "Generado el {date}",
+      "generated_cached": "Respuesta guardada, generada el {date}",
+      "refresh": "Actualizar",
+      "ai_notice": "Este texto lo ha generado una IA a partir de las cifras del centro. Compruébalo antes de actuar.",
+      "no_data": "Todavía no hay nada que analizar para este objetivo.",
+      "no_activity": "Todavía no hay nada que analizar para este objetivo: en esta tienda no se recoge la actividad del sitio.",
+      "limit_reached": "Ya has usado todas las consultas al asistente de hoy. Vuelve mañana.",
+      "unavailable": "El asistente no está disponible en este momento.",
+      "timed_out": "La respuesta está tardando más de lo habitual. Inténtalo de nuevo más tarde."
+    },
     "documents": {
       "title": "Biblioteca de documentos",
       "browse_all": "Ver todos",

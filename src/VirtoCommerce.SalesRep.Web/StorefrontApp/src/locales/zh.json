@@ -368,6 +368,57 @@
         "load_failed": "无法加载客户活动"
       }
     },
+    "assistant": {
+      "title": "助手",
+      "intro": "选择一个目标并提问。助手会读取你在中心看到的数据，并建议最多三个后续步骤。",
+      "goal_label": "目标",
+      "goals": {
+        "repeat_orders": "复购订单",
+        "average_order_value": "平均订单金额",
+        "win_back": "挽回客户",
+        "search_gaps": "无结果搜索"
+      },
+      "ask": "询问助手",
+      "try_again": "重试",
+      "loading": "助手正在分析数据，最长可能需要一分钟。",
+      "ready": "助手的回答已准备好。",
+      "steps_title": "建议的后续步骤",
+      "no_steps": "此目标暂无建议的后续步骤。",
+      "reason_label": "原因：",
+      "evidence_label": "此步骤依据的数据",
+      "confidence": {
+        "low": "低置信度",
+        "medium": "中置信度",
+        "high": "高置信度"
+      },
+      "figures": {
+        "customers": "客户",
+        "assigned": "分配给你",
+        "order_count": "订单数",
+        "order_total": "订单总额",
+        "average_order_value": "平均订单金额",
+        "largest_order": "最大订单",
+        "last_order": "最近一次订单",
+        "order_gap": "订单间隔",
+        "ytd_vs_last_year": "今年与去年对比",
+        "visits": "访问",
+        "searches": "搜索",
+        "search_no_results": "无结果搜索",
+        "product_views": "商品浏览",
+        "open_cart": "未结购物车",
+        "overdue_tasks": "逾期任务"
+      },
+      "missing_title": "助手缺少的信息",
+      "generated": "生成于 {date}",
+      "generated_cached": "已保存的回答，生成于 {date}",
+      "refresh": "刷新",
+      "ai_notice": "此文本由 AI 根据中心内的数据生成。请在采取行动前核实。",
+      "no_data": "此目标暂时没有可分析的数据。",
+      "no_activity": "此目标暂时没有可分析的数据：此商店未收集网站活动。",
+      "limit_reached": "你今天的助手请求次数已用完，请明天再来。",
+      "unavailable": "助手当前不可用。",
+      "timed_out": "回答所需时间比平时长，请稍后重试。"
+    },
     "documents": {
       "title": "文档库",
       "browse_all": "浏览全部",

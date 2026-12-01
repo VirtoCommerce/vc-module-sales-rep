@@ -75,3 +75,37 @@ describe("metric dictionary translations", () => {
     expect(withSyntax).toEqual([]);
   });
 });
+
+const assistantOf = (messages: MessagesType) => (messages.sales_rep as MessagesType).assistant as MessagesType;
+const enAssistant = new Map(leaves(assistantOf(enMessages)));
+// The only placeholders the assistant's texts take; anything else in braces would be read as message syntax.
+const ASSISTANT_PLACEHOLDERS = /\{date\}/g;
+
+describe("assistant translations", () => {
+  it.each(Object.entries(LOCALES))("%s has exactly the English keys, in the English order", (_path, messages) => {
+    expect(leaves(assistantOf(messages)).map(([key]) => key)).toEqual([...enAssistant.keys()]);
+  });
+
+  it.each(Object.entries(LOCALES))("%s translates every sentence", (_path, messages) => {
+    const copies = leaves(assistantOf(messages))
+      .filter(([key, text]) => text.length >= MIN_UNTRANSLATED_LENGTH && text === enAssistant.get(key))
+      .map(([key]) => key);
+
+    expect(copies).toEqual([]);
+  });
+
+  it.each([["en", enMessages], ...Object.entries(LOCALES)])(
+    "%s keeps the English placeholders and no other message syntax",
+    (_path, messages) => {
+      const broken = leaves(assistantOf(messages as MessagesType))
+        .filter(([key, text]) => {
+          const placeholders = text.match(ASSISTANT_PLACEHOLDERS) ?? [];
+          const expected = enAssistant.get(key)?.match(ASSISTANT_PLACEHOLDERS) ?? [];
+          return placeholders.length !== expected.length || /[{}@|$]/.test(text.replace(ASSISTANT_PLACEHOLDERS, ""));
+        })
+        .map(([key]) => key);
+
+      expect(broken).toEqual([]);
+    },
+  );
+});

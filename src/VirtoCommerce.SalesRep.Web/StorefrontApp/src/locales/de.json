@@ -368,6 +368,57 @@
         "load_failed": "Kundenaktivität konnte nicht geladen werden"
       }
     },
+    "assistant": {
+      "title": "Assistent",
+      "intro": "Wählen Sie ein Ziel und fragen Sie. Der Assistent liest die Kennzahlen, die Sie im Hub sehen, und schlägt bis zu drei nächste Schritte vor.",
+      "goal_label": "Ziel",
+      "goals": {
+        "repeat_orders": "Wiederholungsbestellungen",
+        "average_order_value": "Durchschnittlicher Bestellwert",
+        "win_back": "Kunden zurückgewinnen",
+        "search_gaps": "Suchen ohne Treffer"
+      },
+      "ask": "Assistent fragen",
+      "try_again": "Erneut versuchen",
+      "loading": "Der Assistent analysiert die Kennzahlen. Das kann bis zu einer Minute dauern.",
+      "ready": "Die Antwort des Assistenten ist da.",
+      "steps_title": "Vorgeschlagene nächste Schritte",
+      "no_steps": "Für dieses Ziel werden keine nächsten Schritte vorgeschlagen.",
+      "reason_label": "Warum:",
+      "evidence_label": "Kennzahlen zu diesem Schritt",
+      "confidence": {
+        "low": "Geringe Sicherheit",
+        "medium": "Mittlere Sicherheit",
+        "high": "Hohe Sicherheit"
+      },
+      "figures": {
+        "customers": "Kunden",
+        "assigned": "Ihnen zugeordnet",
+        "order_count": "Bestellungen",
+        "order_total": "Bestellsumme",
+        "average_order_value": "Durchschnittlicher Bestellwert",
+        "largest_order": "Größte Bestellung",
+        "last_order": "Letzte Bestellung",
+        "order_gap": "Abstand zwischen Bestellungen",
+        "ytd_vs_last_year": "Dieses Jahr vs. Vorjahr",
+        "visits": "Besuche",
+        "searches": "Suchanfragen",
+        "search_no_results": "Suchanfragen ohne Ergebnis",
+        "product_views": "Produktaufrufe",
+        "open_cart": "Offener Warenkorb",
+        "overdue_tasks": "Überfällige Aufgaben"
+      },
+      "missing_title": "Was dem Assistenten fehlte",
+      "generated": "Erstellt am {date}",
+      "generated_cached": "Gespeicherte Antwort, erstellt am {date}",
+      "refresh": "Aktualisieren",
+      "ai_notice": "Dieser Text wurde von KI aus den Kennzahlen im Hub erstellt. Prüfen Sie ihn, bevor Sie handeln.",
+      "no_data": "Für dieses Ziel gibt es noch nichts zu analysieren.",
+      "no_activity": "Für dieses Ziel gibt es noch nichts zu analysieren: Für diesen Shop wird keine Website-Aktivität erfasst.",
+      "limit_reached": "Sie haben alle heutigen Anfragen an den Assistenten aufgebraucht. Versuchen Sie es morgen wieder.",
+      "unavailable": "Der Assistent ist gerade nicht verfügbar.",
+      "timed_out": "Die Antwort dauert länger als üblich. Versuchen Sie es später erneut."
+    },
     "documents": {
       "title": "Dokumentbibliothek",
       "browse_all": "Alle anzeigen",

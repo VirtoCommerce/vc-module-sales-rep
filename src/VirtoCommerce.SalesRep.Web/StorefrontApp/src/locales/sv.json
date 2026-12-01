@@ -368,6 +368,57 @@
         "load_failed": "Kunde inte ladda kundaktivitet"
       }
     },
+    "assistant": {
+      "title": "Assistent",
+      "intro": "Välj ett mål och fråga. Assistenten läser siffrorna du ser i hubben och föreslår upp till tre nästa steg.",
+      "goal_label": "Mål",
+      "goals": {
+        "repeat_orders": "Återkommande beställningar",
+        "average_order_value": "Genomsnittligt ordervärde",
+        "win_back": "Vinna tillbaka kunder",
+        "search_gaps": "Sökningar utan träff"
+      },
+      "ask": "Fråga assistenten",
+      "try_again": "Försök igen",
+      "loading": "Assistenten analyserar siffrorna. Det kan ta upp till en minut.",
+      "ready": "Assistentens svar är klart.",
+      "steps_title": "Föreslagna nästa steg",
+      "no_steps": "Inga nästa steg föreslås för det här målet.",
+      "reason_label": "Varför:",
+      "evidence_label": "Siffrorna bakom det här steget",
+      "confidence": {
+        "low": "Låg säkerhet",
+        "medium": "Medelhög säkerhet",
+        "high": "Hög säkerhet"
+      },
+      "figures": {
+        "customers": "Kunder",
+        "assigned": "Tilldelad dig",
+        "order_count": "Beställningar",
+        "order_total": "Ordersumma",
+        "average_order_value": "Genomsnittligt ordervärde",
+        "largest_order": "Största beställning",
+        "last_order": "Senaste beställning",
+        "order_gap": "Tid mellan beställningar",
+        "ytd_vs_last_year": "I år jämfört med i fjol",
+        "visits": "Besök",
+        "searches": "Sökningar",
+        "search_no_results": "Sökningar utan resultat",
+        "product_views": "Produktvisningar",
+        "open_cart": "Öppen kundvagn",
+        "overdue_tasks": "Försenade uppgifter"
+      },
+      "missing_title": "Vad assistenten saknade",
+      "generated": "Skapat {date}",
+      "generated_cached": "Sparat svar, skapat {date}",
+      "refresh": "Uppdatera",
+      "ai_notice": "Texten är AI-genererad utifrån siffrorna i hubben. Kontrollera den innan du agerar.",
+      "no_data": "Det finns inget att analysera för det här målet ännu.",
+      "no_activity": "Det finns inget att analysera för det här målet ännu: aktivitet på webbplatsen samlas inte in för den här butiken.",
+      "limit_reached": "Du har använt alla dagens förfrågningar till assistenten. Kom tillbaka i morgon.",
+      "unavailable": "Assistenten är inte tillgänglig just nu.",
+      "timed_out": "Svaret tar längre tid än vanligt. Försök igen senare."
+    },
     "documents": {
       "title": "Dokumentbibliotek",
       "browse_all": "Bläddra bland alla",

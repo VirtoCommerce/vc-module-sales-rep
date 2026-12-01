@@ -368,6 +368,57 @@
         "load_failed": "Kunne ikke laste kundeaktivitet"
       }
     },
+    "assistant": {
+      "title": "Assistent",
+      "intro": "Velg et mål og spør. Assistenten leser tallene du ser i huben, og foreslår opptil tre neste steg.",
+      "goal_label": "Mål",
+      "goals": {
+        "repeat_orders": "Gjentatte bestillinger",
+        "average_order_value": "Gjennomsnittlig ordreverdi",
+        "win_back": "Vinne tilbake kunder",
+        "search_gaps": "Søk uten treff"
+      },
+      "ask": "Spør assistenten",
+      "try_again": "Prøv igjen",
+      "loading": "Assistenten analyserer tallene. Dette kan ta opptil ett minutt.",
+      "ready": "Svaret fra assistenten er klart.",
+      "steps_title": "Foreslåtte neste steg",
+      "no_steps": "Ingen neste steg er foreslått for dette målet.",
+      "reason_label": "Hvorfor:",
+      "evidence_label": "Tallene bak dette steget",
+      "confidence": {
+        "low": "Lav sikkerhet",
+        "medium": "Middels sikkerhet",
+        "high": "Høy sikkerhet"
+      },
+      "figures": {
+        "customers": "Kunder",
+        "assigned": "Tildelt deg",
+        "order_count": "Bestillinger",
+        "order_total": "Ordresum",
+        "average_order_value": "Gjennomsnittlig ordreverdi",
+        "largest_order": "Største bestilling",
+        "last_order": "Siste bestilling",
+        "order_gap": "Tid mellom bestillinger",
+        "ytd_vs_last_year": "I år mot i fjor",
+        "visits": "Besøk",
+        "searches": "Søk",
+        "search_no_results": "Søk uten resultater",
+        "product_views": "Produktvisninger",
+        "open_cart": "Åpen handlekurv",
+        "overdue_tasks": "Forfalte oppgaver"
+      },
+      "missing_title": "Hva assistenten manglet",
+      "generated": "Generert {date}",
+      "generated_cached": "Lagret svar, generert {date}",
+      "refresh": "Oppdater",
+      "ai_notice": "Denne teksten er generert av KI ut fra tallene i huben. Sjekk den før du handler.",
+      "no_data": "Det er ingenting å analysere for dette målet ennå.",
+      "no_activity": "Det er ingenting å analysere for dette målet ennå: aktivitet på nettstedet samles ikke inn for denne butikken.",
+      "limit_reached": "Du har brukt opp dagens forespørsler til assistenten. Kom tilbake i morgen.",
+      "unavailable": "Assistenten er ikke tilgjengelig akkurat nå.",
+      "timed_out": "Svaret tar lengre tid enn vanlig. Prøv igjen senere."
+    },
     "documents": {
       "title": "Dokumentbibliotek",
       "browse_all": "Bla gjennom alle",
