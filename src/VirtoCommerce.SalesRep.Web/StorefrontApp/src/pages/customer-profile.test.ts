@@ -1,6 +1,10 @@
-import { mount } from "@vue/test-utils";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ApolloClient, ApolloLink, InMemoryCache, Observable } from "@apollo/client/core";
+import { provideApolloClient } from "@vue/apollo-composable";
+import { enableAutoUnmount, mount } from "@vue/test-utils";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { nextTick } from "vue";
 import { createWrapperFactory } from "@vc-frontend/core/testing";
+import { SalesRepCustomerActivitySummaryDocument } from "../api/graphql/types";
 import { DASHBOARD_ROUTE_NAME } from "../constants";
 import CustomerProfile from "./customer-profile.vue";
 
@@ -56,11 +60,50 @@ const createWrapper = createWrapperFactory(mount, CustomerProfile, {
       VcImage: true,
       VcIcon: true,
       LayoutSurface: true,
+      MetricGlossary: { name: "MetricGlossary", props: ["page", "layout", "hiddenEntries"], template: "<div />" },
     },
   },
 });
 
 const emptyView = (wrapper: ReturnType<typeof createWrapper>) => wrapper.find("vc-empty-view-stub");
+
+// The activity widget's own request fills this cache; the page may only read it.
+const requests = vi.fn();
+const client = new ApolloClient({
+  cache: new InMemoryCache(),
+  queryDeduplication: false,
+  link: new ApolloLink((operation) => {
+    requests(operation.operationName);
+    return new Observable(() => {});
+  }),
+});
+provideApolloClient(client);
+enableAutoUnmount(afterEach);
+
+function writeActivitySummary(isAnalyticsAvailable: boolean): void {
+  client.writeQuery({
+    query: SalesRepCustomerActivitySummaryDocument,
+    variables: { organizationId: "org-1", storeId: "test-store", cultureName: "en-US" },
+    data: {
+      salesRepCustomerActivitySummary: {
+        createdOn: null,
+        lastWebLogin: null,
+        visitsCount: 0,
+        lastSearchTerm: "",
+        lastSearchedDate: null,
+        isAnalyticsAvailable,
+        lastViewedDate: null,
+        lastViewedProduct: { code: "SKU-1", productId: "p1", name: "Gloves" },
+      },
+    },
+  });
+}
+
+async function settle(): Promise<void> {
+  await nextTick();
+  await new Promise((resolve) => setTimeout(resolve));
+  await nextTick();
+}
 
 beforeEach(() => {
   state.customer.value = undefined;
@@ -68,6 +111,8 @@ beforeEach(() => {
   state.failed.value = false;
   state.notFound.value = false;
   widgets.settled = undefined;
+  requests.mockClear();
+  return client.clearStore();
 });
 
 describe("CustomerProfile states", () => {
@@ -80,6 +125,17 @@ describe("CustomerProfile states", () => {
     const hub = items.find((item) => item.title === "sales_rep.hub.title");
 
     expect(hub?.route).toEqual({ name: DASHBOARD_ROUTE_NAME });
+  });
+
+  // The glossary leaves out the figures of hidden blocks, so it must read the very layout the surface renders.
+  it("hands the glossary the layout the surface renders", () => {
+    state.customer.value = { organizationId: "org-1", organizationName: "Acme" };
+
+    const wrapper = createWrapper();
+    const glossary = wrapper.getComponent({ name: "MetricGlossary" });
+
+    expect(glossary.props("page")).toBe("customer_profile");
+    expect(glossary.props("layout")).toBe(wrapper.getComponent({ name: "LayoutSurface" }).props("layout"));
   });
 
   it("shows the profile once the customer resolved", () => {
@@ -146,5 +202,38 @@ describe("CustomerProfile statistics", () => {
     createWrapper();
 
     expect(widgets.settled?.value).toBe(false);
+  });
+});
+
+describe("CustomerProfile glossary", () => {
+  it("leaves the tracked figures out once the activity widget reports analytics unavailable", async () => {
+    state.customer.value = { organizationId: "org-1", organizationName: "Acme" };
+    writeActivitySummary(false);
+
+    const wrapper = createWrapper();
+    await settle();
+
+    expect(wrapper.getComponent({ name: "MetricGlossary" }).props("hiddenEntries")).toEqual([
+      "customer_visits",
+      "customer_searches",
+      "customer_product_views",
+    ]);
+    expect(requests).not.toHaveBeenCalled();
+  });
+
+  it("keeps them while analytics is available, or before the widget has answered", async () => {
+    state.customer.value = { organizationId: "org-1", organizationName: "Acme" };
+
+    const wrapper = createWrapper();
+    const hiddenEntries = () => wrapper.getComponent({ name: "MetricGlossary" }).props("hiddenEntries");
+    await settle();
+
+    expect(hiddenEntries()).toEqual([]);
+
+    writeActivitySummary(true);
+    await settle();
+
+    expect(hiddenEntries()).toEqual([]);
+    expect(requests).not.toHaveBeenCalled();
   });
 });

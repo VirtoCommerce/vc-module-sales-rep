@@ -543,6 +543,230 @@
       "footnote": "{from} – {to}, kuluva kuu {today} asti. Myynti on nettomyyntiä tilauspäivän mukaan; peruutetut tilaukset eivät sisälly lukuihin.",
       "footnote_closed": "{from} – {to}. Myynti on nettomyyntiä tilauspäivän mukaan; peruutetut tilaukset eivät sisälly lukuihin.",
       "footnote_upcoming": "Tämä ajanjakso ei ole vielä alkanut."
+    },
+    "metrics": {
+      "ui": {
+        "glossary_button": "Mitä nämä luvut tarkoittavat?",
+        "glossary_title": "Mitä luvut tarkoittavat",
+        "hint_label": "Mitä ”{title}” tarkoittaa",
+        "sections": {
+          "what": "Mitä lasketaan",
+          "period": "Ajanjakso",
+          "freshness": "Kuinka tuoreita",
+          "caveats": "Huomaa",
+          "reading": "Miten tulkita",
+          "actions": "Mikä yleensä auttaa"
+        }
+      },
+      "entries": {
+        "general": {
+          "title": "Miten keskuksen luvut lasketaan",
+          "what": "Tilaus-, myynti- ja myydyimpien tuotteiden luvut sisältävät vain tilaukset, jotka olet itse tehnyt nykyisessä kaupassa sinulle määritetyille asiakkaille, ja ostoskoriluvut vain omat ostoskorisi. Tilauksia, jotka asiakkaan omat käyttäjät tai muut ovat tehneet, ei lasketa mukaan. Luvut näyttävät siis asiakkaan kanssa tekemäsi kaupan, eivät kaikkea, mitä asiakas on ostanut. Peruutetut tilaukset ja toistuvien tilausten tilauspohjat jätetään pois kaikista määristä ja summista.",
+          "period": "Päivät, viikot, kuukaudet ja vuodet määräytyvät laitteellesi asetetun aikavyöhykkeen mukaan, ja viikko alkaa maanantaista. Jos ajanjaksoon kuuluu tämä päivä, se jatkuu tämän päivän loppuun. Vertailussa käytetään edellisen ajanjakson samoja päiviä: esimerkiksi tämän kuun 1.–15. päivää verrataan viime kuun 1.–15. päivään.",
+          "freshness": "Luvut päivittyvät aina, kun avaat sivun tai lataat sen uudelleen. Useimmat tilaus- ja ostoskoriluvut lasketaan uudelleen, kun jokin tilauksistasi tai ostoskoreistasi muuttuu, ja oletuksena ne ovat sivun latautuessa enintään 5 minuuttia vanhoja. Seuratulla asiakkaiden toiminnalla on oma aikataulunsa, joka kerrotaan kunkin luvun kohdalla.",
+          "caveats": "Summat muunnetaan verkkokaupassa valittuun valuuttaan, ellei luvun kohdalla mainita toisin, ja tilaukset valuutassa, jota ei ole määritetty alustalle, jätetään pois. Ostoskoriluvut sisältävät vain valitun valuutan ostoskorit. Jos sivu on auki keskiyön yli, lataa se uudelleen, jotta ajanjaksot siirtyvät uuteen päivään. ”Raportit”-sivu tekee tämän itse.",
+          "reading": "Useimmat luvut perustuvat muutamaan tilaukseen, joten yksi tilaus voi muuttaa prosenttia paljon. Katso siksi prosentin lisäksi myös sen taustalla olevien tilausten määrää, ja pidä muutosta poikkeuksellisena vain, jos se on tavallisesti näkemäsi vaihteluvälin ulkopuolella. Juuri alkaneessa ajanjaksossa on vähän päiviä, ja muutos edelliseen ajanjaksoon voi olla kausivaihtelua, joten viime vuoden sama ajankohta on usein parempi vertailukohta. Poikkeuksellisen hyvän tai huonon ajanjakson jälkeen seuraava on yleensä lähempänä tavallista. Yhdessä liikkuvat luvut eivät myöskään osoita, että toinen olisi aiheuttanut toisen.",
+          "actions": "Odota ja katso, säilyykö muutos seuraavalla ajanjaksolla, ennen kuin toimit sen perusteella. Älä esitä asiakkaalle yksittäistä hyvää tai huonoa ajanjaksoa trendinä."
+        },
+        "new_orders": {
+          "title": "Tilaukset tilassa ”New”",
+          "what": "Niiden tilausten määrä, jotka olet tehnyt viimeisten 7 päivän aikana ja jotka ovat nyt tilassa ”New”, sekä niiden yhteissumma. Alla oleva rivi näyttää, montako tilausta teit samojen 7 päivän aikana missä tahansa muussa kuin peruutetussa tilassa.",
+          "period": "Viimeiset 7 päivää tämä päivä mukaan lukien, eli 6 päivän takaisen päivän alusta tämän päivän loppuun. Vertailua aiempaan ajanjaksoon ei ole.",
+          "caveats": "Tilassa ”New” yhä olevia tilauksia, jotka on tehty yli 7 päivää sitten, ei lasketa, vaikka otsikko viittaa kaikkiin tässä tilassa oleviin tilauksiin. Ratkaiseva on tilauksen nykyinen tila, joten viimeisten 7 päivän aikana tehtyä ja jo käsiteltyä tilausta ei lasketa. Kortti etsii tilaa, jonka nimi on ”New”. Jos kauppasi käyttää uusille tilauksille toista nimeä, luku on aina 0."
+        },
+        "orders_week": {
+          "title": "Tilaukset tällä viikolla",
+          "what": "Asiakkaillesi tällä viikolla tekemiesi tilausten määrä ja sen alla niiden yhteissumma.",
+          "period": "Tämän viikon maanantaista tämän päivän loppuun. Muutosta verrataan viime viikon samoihin päiviin, maanantaista samaan viikonpäivään.",
+          "caveats": "Prosentti vertaa tilausten määrää, ei tilausten yhteissummaa. Se piilotetaan, jos et tehnyt yhtään tilausta viime viikon samoina päivinä. Maanantaina kummassakin viikossa on vain yksi päivä, joten muutos perustuu hyvin harvaan tilaukseen.",
+          "reading": "Prosentti vertaa tekemiesi tilausten määrää viime viikon samoihin päiviin, ja kun päiviä on näin vähän, yksi tilaus voi kääntää nousun laskuksi. Lasku tarkoittaa, että sinä teit vähemmän tilauksia, ei sitä, että asiakkaasi ostivat vähemmän: asiakkaiden omien käyttäjien tekemiä tilauksia ei lasketa."
+        },
+        "orders_mtd": {
+          "title": "Tilaukset kuluvan kuun alusta",
+          "what": "Asiakkaillesi tämän kuun 1. päivästä alkaen tekemiesi tilausten määrä ja sen alla niiden yhteissumma.",
+          "period": "Tämän kuun 1. päivästä tämän päivän loppuun. Muutosta verrataan viime kuun samoihin päiviin. Jos viime kuu on lyhyempi, sen osuus päättyy sen viimeiseen päivään.",
+          "caveats": "Prosentti vertaa tilausten määrää, ei tilausten yhteissummaa. Se piilotetaan, jos et tehnyt yhtään tilausta viime kuun samoina päivinä.",
+          "reading": "Prosenttia verrataan viime kuun samoihin päiviin, mutta kuun alussa molemmat puolet perustuvat hyvin harvaan tilaukseen. Lasku tarkoittaa, että sinä teit vähemmän tilauksia, ei sitä, että asiakkaasi ostivat vähemmän: asiakkaiden omien käyttäjien tekemiä tilauksia ei lasketa. Lasku viime kuuhun verrattuna voi olla kausivaihtelua, joten tarkista viime vuoden sama kuukausi ”Raportit”-sivulta."
+        },
+        "orders_ytd": {
+          "title": "Tilaukset kuluvan vuoden alusta",
+          "what": "Tämän vuoden 1. tammikuuta alkaen tekemiesi tilausten määrä ja sen alla niiden yhteissumma. Asiakkaan sivulla lasketaan vain tilaukset, jotka olet tehnyt kyseiselle asiakkaalle.",
+          "period": "1. tammikuuta alkaen tämän päivän loppuun. Muutosta verrataan viime vuoden jaksoon 1. tammikuuta alkaen samaan päivään asti.",
+          "caveats": "Prosentti vertaa tilausten määrää, ei tilausten yhteissummaa. Se piilotetaan, jos et tehnyt yhtään tilausta viime vuoden samoina päivinä.",
+          "reading": "Prosenttia verrataan viime vuoden samoihin päiviin, mikä ottaa kausivaihtelun huomioon, mutta vuoden ensimmäisillä viikoilla molemmat puolet perustuvat hyvin harvaan tilaukseen. Lasku tarkoittaa, että sinä teit vähemmän tilauksia, ei sitä, että asiakkaasi ostivat vähemmän: asiakkaiden omien käyttäjien tekemiä tilauksia ei lasketa. Poikkeuksellisen vahva viime vuosi saa tämän vuoden näyttämään heikommalta, vaikka mikään ei olisi muuttunut.",
+          "actions": "Jos tämä vuosi jää asiakkaan sivulla näiden tarkistusten jälkeenkin selvästi jälkeen viime vuodesta, avaa asiakkaan aktiviteetti ja katso, käyvätkö sen käyttäjät yhä sivustolla ja tekevätkö he siellä hakuja. Soita sitten ja kysy, miten he nyt tilaavat ja onko jokin muuttunut. Luo seurantatehtävä siitä, mitä sovitte."
+        },
+        "purchased_mtd": {
+          "title": "Ostot kuluvan kuun alusta",
+          "what": "Tälle asiakkaalle tämän kuun 1. päivästä alkaen tekemiesi tilausten yhteissumma. Alla oleva rivi näyttää tämän summan osuutena vastaavasta summasta 1. tammikuuta alkaen.",
+          "period": "Tämän kuun 1. päivästä tämän päivän loppuun. Osuutta varten sitä verrataan jaksoon 1. tammikuuta alkaen tämän päivän loppuun.",
+          "caveats": "Otsikosta huolimatta summa sisältää vain tekemäsi tilaukset, ei kaikkea, mitä asiakas on ostanut. Tällä kortilla iso luku on summa, kun taas hallintapaneelin kortilla ”Tilaukset kuluvan kuun alusta” se on tilausten määrä. Osuus pyöristetään kokonaiseen prosenttiin, ja se näyttää 0 %, jos tänä vuonna ei ole ollut tilauksia.",
+          "reading": "Kuun alussa summa on pieni ja vuoden alussa osuus vuodesta suuri, koska molemmat ajanjaksot ovat vasta alkaneet. Yksi suuri tilaus voi saada kuukauden näyttämään vahvalta, ja seuraava kuukausi on silloin yleensä lähempänä tavallista. Summa kattaa vain tekemäsi tilaukset, joten pieni luku ei kerro, mitä asiakas on ostanut itse."
+        },
+        "avg_order_value": {
+          "title": "Keskimääräinen tilausarvo",
+          "what": "Tälle asiakkaalle 1. tammikuuta alkaen tekemiesi tilausten yhteissumma jaettuna näiden tilausten määrällä.",
+          "period": "1. tammikuuta alkaen tämän päivän loppuun.",
+          "caveats": "Luku on 0, jos et ole tehnyt asiakkaalle yhtään tilausta tänä vuonna. Se ei ole sama luku kuin ”Raportit”-sivun keskimääräinen tilausarvo, joka kattaa siellä valitun ajanjakson.",
+          "reading": "Kun tilauksia on tänä vuonna vain muutama, yksi suuri tai pieni tilaus määrää keskiarvon, ja ääriarvo palaa yleensä myöhemmin lähemmäs tavallista. Sama yhteissumma useampaan tilaukseen jaettuna antaa pienemmän keskiarvon, joten kannattaa tarkistaa, kasvoiko tilausten määrä samaan aikaan.",
+          "actions": "Pelkkä keskiarvon muutos ei yleensä vaadi toimia. Laskenutta keskiarvoa ei kannata ottaa puheeksi asiakkaan kanssa, kun se perustuu muutamaan tilaukseen."
+        },
+        "recent_orders": {
+          "title": "Omat viimeisimmät tilaukset",
+          "what": "Viimeisimmät asiakkaillesi tekemäsi tilaukset tai asiakkaan sivulla tälle asiakkaalle tekemäsi tilaukset, oletuksena uusin ensin. ”Yhteensä” on tilauksen loppusumma sellaisena kuin se näkyy tilauksessa, siinä valuutassa, jossa tilaus tehtiin. Asiakkaan sivulla ”Tuotteet” on tilauksen rivien määrä.",
+          "period": "Kaikki tilauksesi ilman päivämäärärajaa.",
+          "caveats": "Widget näyttää vain muutaman rivin, oletuksena 5, ja sen voi suodattaa tilan mukaan. Täällä voi näkyä peruutettuja tilauksia, vaikka korttien tilausmäärät jättävät ne pois. Summia ei muunneta, joten eri valuuttojen tilauksia ei voi laskea yhteen tästä luettelosta.",
+          "reading": "Tässä luettelossa voi näkyä peruutettu tilaus, eikä peruutettu tilaus ole osto. Peruutusten kaltaiset ongelmat kasautuvat liikesuhteessa yleensä ajan myötä, joten useampi tuore peruutus samalla asiakkaalla kannattaa katsoa tarkemmin.",
+          "actions": "Jos asiakkaalla on tuoreita peruutuksia, soita ja kysy avoimella kysymyksellä, mikä meni vikaan. Välitä tuote- tai toimitusongelmat asianomaiselle tiimille ja luo seurantatehtävä."
+        },
+        "active_carts": {
+          "title": "Aktiiviset ostoskorit",
+          "what": "Kassalle valittujen tuotteiden kokonaismäärä omassa pääostoskorissasi kunkin asiakkaan kohdalla. Mukaan lasketaan vain valitun valuutan ostoskorit. Alla oleva rivi näyttää samojen ostoskorien tuotemäärän, jota ei ole valittu kassalle. Alin rivi näyttää tuotemäärän niillä ostoskorin riveillä, jotka on lisätty tai joita on muutettu tällä viikolla.",
+          "period": "Ostoskorit nykyisessä tilassaan ilman päivämäärärajaa. Alin rivi kattaa ostoskorin rivit, jotka on lisätty tai joita on muutettu tämän viikon maanantaista tämän päivän loppuun.",
+          "caveats": "Luku laskee tuotemääriä, ei ostoskoreja: ostoskori, jossa on 3 kappaletta yhtä tuotetta, näyttää 3. Asiakkaan omien käyttäjien ostoskoreja ei lasketa. Alin rivi laskee vain rivit, jotka ovat yhä ostoskorissa. Se ei ole vertailu viime viikkoon, ja se näkyy vihreänä, vaikka se olisi 0.",
+          "reading": "Nämä ovat tuotteita ostoskoreissa, jotka olet itse valmistellut, eivät asiakkaidesi ostoskoreissa. Luku näyttää siis aloittamiasi tilauksia eikä asiakkaiden kiinnostusta. Tuotteet, jotka ovat ostoskorissa viikkoja tai joita asiakas ostaa säännöllisesti, toimivat usein uudelleentilauslistana eivätkä ole unohtunut tilaus. Kassalle valitsemattomat tuotteet on usein jätetty sivuun tarkoituksella.",
+          "actions": "Tarkista ennen yhteydenottoa, onko näillä tuotteilla tehty tilaus sen jälkeen. Jos ostoskori toimii uudelleentilauslistana, näistä tuotteista tallennettu ja asiakkaalle jaettu lista sopii yleensä paremmin kuin ostoskorin käsitteleminen menetettynä tilauksena. Jos ostoskori odottaa asiakkaan päätöstä, kannattaa kysyä, pitääkö jonkun asiakkaan puolella hyväksyä se."
+        },
+        "my_customers": {
+          "title": "Omat asiakkaat",
+          "what": "Sinulle määritettyjen asiakkaiden (organisaatioiden) määrä. Alla oleva rivi näyttää, monelleko niistä olet tehnyt vähintään yhden tilauksen tässä kuussa, ja alin rivi, montako asiakasta on määritetty sinulle tässä kuussa.",
+          "period": "Asiakkaiden määrä on tämänhetkinen. Kaksi alempaa riviä kattavat tämän kuun 1. päivästä tämän päivän loppuun.",
+          "freshness": "Uusi tai poistettu määritys näkyy, kun sivu avataan seuraavan kerran.",
+          "caveats": "Merkintä ”uudet asiakkaat” tarkoittaa sinulle äskettäin määritettyjä asiakkaita, ei äskettäin rekisteröityneitä. Asiakas, jonka määritys poistetaan ja joka sitten määritetään uudelleen, lasketaan taas uudeksi. Merkintä ”tilasi tässä kuussa” laskee vain tekemäsi tilaukset. Alin rivi näkyy vihreänä, vaikka se olisi 0.",
+          "reading": "Merkintä ”tilasi tässä kuussa” laskee asiakkaat, joille olet tehnyt tilauksen, joten se ei näytä, ketkä ovat ostaneet itse, ja kuun alussa se on luonnollisesti pieni. Asiakkaat tilaavat hyvin eri tahtiin, joten vertaa kutakin asiakasta sen omaan tavalliseen tilausväliin, ennen kuin katsot, että sen seuraava tilaus on myöhässä. Äskettäin määritetyllä asiakkaalla ei ole vielä tilaushistoriaa kanssasi, joten vertailukohtaa ei ole.",
+          "actions": "Äskettäin määritetylle asiakkaalle esittäytymispuhelu tai -viesti sopii yleensä paremmin kuin asiakkaan seuraavan tilauksen pitäminen myöhässä olevana."
+        },
+        "top_sellers": {
+          "title": "Suosituimmat myyjät",
+          "what": "Tuotteet, joita on myyty eniten tekemissäsi tilauksissa, järjestettynä oletuksena yksiköiden mukaan tai vaihtoehtoisesti tuoton mukaan. ”Yksiköt” on tilattu kokonaismäärä, ja ”Tuotto” on rivihinta kerrottuna määrällä ja muunnettuna valittuun valuuttaan.",
+          "period": "1. tammikuuta alkaen tämän päivän loppuun, vaikka widget ei näytä ajanjaksoa.",
+          "freshness": "Luetteloa ei lasketa uudelleen, kun tilaus muuttuu, joten oletuksena se voi olla jopa 5 minuuttia jäljessä.",
+          "caveats": "Tuotto lasketaan tilausriveistä, joten se ei sisällä toimituskuluja ja voi poiketa tilausten loppusummista. Peruutetut rivit ja peruutetut tilaukset jätetään pois. Widget näyttää oletuksena 5 tuotetta ja enintään 10.",
+          "reading": "Kun tilauksia on vähän, yksi suuri tilaus voi nostaa tuotteen luettelon kärkeen, joten korkea sija ei osoita, että moni asiakas haluaa sitä."
+        },
+        "overdue_tasks": {
+          "title": "Myöhässä olevat tehtävät",
+          "what": "Niiden sinulle määritettyjen tehtävien määrä, jotka ovat yhä avoinna ja joiden eräpäivä oli ennen tätä päivää.",
+          "period": "Eräpäivä ennen tämän päivän alkua laitteesi ajassa. Tänään erääntyvä tehtävä ei ole myöhässä.",
+          "caveats": "Tehtävät lasketaan sinulle henkilökohtaisesti kaikkien asiakkaiden ja kauppojen osalta. Ilmoitus piilotetaan, kun myöhässä olevia tehtäviä ei ole. Se on käytettävissä vain, kun tehtävienhallintamoduuli on asennettu.",
+          "actions": "Kun useampi tehtävä on myöhässä, kannattaa aloittaa niistä, jotka koskevat asiakkaita, joilla on äskettäin ollut ongelma, kuten peruutettu tilaus, tai jotka kuuluvat suurimpiin asiakkaisiisi."
+        },
+        "customer_visits": {
+          "title": "Käynnit yhteensä",
+          "what_ga": "Kuinka monta kertaa asiakkaan käyttäjät ovat kirjautuneet verkkokauppaan Google Analyticsin tallentamana. ”Viimeisin verkkokirjautuminen” on viimeisimmän kirjautumisen ajankohta, ja ”Kirjautumiset”-välilehti ja kirjautumisrivit luettelevat samat kirjautumiset.",
+          "what_platform": "Asiakkaan käyttäjien käyntien määrä. Käynti lasketaan aina, kun kirjautunut käyttäjä avaa sivuston uudessa selainvälilehdessä, ja uudelleen kirjautumisen tai tämän asiakkaan tilille vaihtamisen jälkeen. ”Viimeisin verkkokirjautuminen” on viimeisimmän käynnin alku, ja ”Kirjautumiset”-välilehti ja kirjautumisrivit luettelevat samat käynnit.",
+          "period": "”Käynnit yhteensä” ja ”Viimeisin verkkokirjautuminen” kattavat koko tallennetun historian. ”Aktiviteetti”-sivun ”Kirjautumiset”-välilehti noudattaa siellä valittua ajanjaksoa, oletuksena tätä vuotta.",
+          "freshness_ga": "Uusien kirjautumisten näkyminen voi kestää jopa 48 tuntia.",
+          "freshness_platform": "Uudet käynnit näkyvät yleensä muutamassa sekunnissa. Avaa sivu tai lataa se uudelleen nähdäksesi ne.",
+          "caveats_ga": "Käyttäjän paluukäyntiä ei lasketa, jos hän on yhä kirjautuneena, koska vain kirjautumiset tallennetaan. Aktiviteettirivien ajat pyöristetään tunnin tarkkuuteen. Myyntiedustajan toiminnaksi merkitty toiminta ja asiakkaana kirjautuneen myyntiedustajan toiminta jätetään pois.",
+          "caveats_platform": "Merkinnöistä ”Viimeisin verkkokirjautuminen” ja ”kirjautuminen” huolimatta kukin niistä on käynti eikä kirjautuminen. Välilehden uudelleenlataus ei lisää käyntiä, mutta uuden välilehden avaaminen lisää. Asiakkaalle tällä hetkellä määritettyjen myyntiedustajien käynnit ja istunnot, joissa myyntiedustaja on kirjautunut asiakkaana, jätetään pois. Myyntiedustaja, jota ei enää ole määritetty asiakkaalle, voi kuitenkin näkyä asiakkaana. Historiaa säilytetään oletuksena 395 päivää, joten ”Käynnit yhteensä” kattaa enintään tämän ajan.",
+          "reading_ga": "Tavallista useammat kirjautumiset tältä asiakkaalta voivat viitata ostokiinnostukseen, ja muutos käyntitiheydessä kertoo enemmän kuin kokonaismäärä. Viimeisimpien kirjautumisten näkyminen voi kestää kaksi päivää, eikä kirjautuneena pysyvää käyttäjää lasketa uudelleen. Jos kirjautumiset loppuvat asiakkaalta, joka kävi aiemmin usein, tarkista viimeisimmät tilauksesi asiakkaalle ja onko asiakkaan ostoyhteyshenkilö vaihtunut, ennen kuin pidät sitä varoitusmerkkinä.",
+          "reading_platform": "Jokainen uusi selainvälilehti lasketaan käynniksi, joten vertaa sitä, kuinka usein tämä asiakas käy, asiakkaan tavalliseen tahtiin kokonaismäärän tulkitsemisen sijaan. Tavallista useammat käynnit voivat viitata ostokiinnostukseen. Jos käynnit loppuvat asiakkaalta, joka kävi aiemmin usein, tarkista viimeisimmät tilauksesi asiakkaalle ja onko asiakkaan ostoyhteyshenkilö vaihtunut. Myyntiedustaja, jota ei enää ole määritetty asiakkaalle, voi näkyä asiakkaana, joten tarkista aktiviteettirivit, ennen kuin tulkitset äkillisen nousun kiinnostukseksi.",
+          "actions": "Avaa ennen yhteydenottoa asiakkaan tuotekatselut ja haut nähdäksesi, mitä siellä katsottiin. Kun käynnit lisääntyvät, viesti näistä tuotteista tai niistä jaettu lista auttaa yleensä. On parempi kysyä, mitä asiakas tarvitsee, kuin olettaa sen olevan valmis ostamaan. Kun säännöllisen kävijän käynnit loppuvat, kannattaa harkita lyhyttä kuulumispuhelua ja seurantatehtävää."
+        },
+        "customer_searches": {
+          "title": "Haut",
+          "what": "Haut, jotka asiakkaan käyttäjät ovat tehneet verkkokaupan hakukentästä tai skannaamalla viivakoodin, ryhmiteltynä hakusanan mukaan, sekä kunkin hakusanan hakukertojen määrä. ”Viimeisin hakusana” näyttää viimeisimmän hakusanan.",
+          "period": "Asiakkaan sivulla luettelot kattavat 1. tammikuuta alkaen tämän päivän loppuun ja näyttävät 5 hakusanaa. ”Aktiviteetti”-sivulla ne noudattavat siellä valittua ajanjaksoa, oletuksena tätä vuotta. ”Viimeisin hakusana” kattaa koko tallennetun historian.",
+          "freshness_ga": "Uusien hakujen näkyminen voi kestää jopa 48 tuntia.",
+          "freshness_platform": "Uudet haut näkyvät yleensä muutamassa sekunnissa. Avaa sivu tai lataa se uudelleen nähdäksesi ne.",
+          "caveats_ga": "Luettelot muodostetaan rajallisesta määrästä viimeisimpiä tai yleisimpiä tietueita, joten kauan sitten tai harvoin haettujen hakusanojen määrät voivat olla todellista pienempiä. Hakusanat, jotka eroavat vain isojen kirjainten osalta, lasketaan erikseen. Myyntiedustajan hauiksi merkittyjä hakuja ja asiakkaana kirjautuneen myyntiedustajan hakuja ei lasketa.",
+          "caveats_platform": "Hakusanat tallennetaan pienillä kirjaimilla, joten sama sana isoilla tai pienillä kirjaimilla kirjoitettuna lasketaan yhdeksi hakusanaksi, ja kahdesti haettu hakusana lasketaan kahdesti. Asiakkaalle tällä hetkellä määritettyjen myyntiedustajien hakuja ei lasketa, mutta myyntiedustaja, jota ei enää ole määritetty asiakkaalle, voi näkyä asiakkaana. Historiaa säilytetään oletuksena 395 päivää.",
+          "reading_ga": "Yleiset hakusanat näyttävät asiakkaan käyttäjien omin sanoin, mitä he etsivät. Sama sana eri isoilla kirjaimilla näkyy erikseen, joten laske tällaiset rivit yhteen. Yhä uudelleen haettu hakusana tai useat samankaltaiset hakusanat lähekkäin tarkoittavat usein, että ensimmäisillä hauilla ei löytynyt etsittyä. Viimeisimpien hakujen näkyminen voi kestää kaksi päivää, eikä tämä sivu voi näyttää, mitkä haut eivät tuottaneet tuloksia.",
+          "reading_platform": "Yleiset hakusanat näyttävät asiakkaan käyttäjien omin sanoin, mitä he etsivät. Jokainen lähetetty haku lasketaan, joten jos yksi henkilö toistaa hakusanaa, sen määrä kasvaa. Yhä uudelleen haettu hakusana tai useat samankaltaiset hakusanat peräkkäin aktiviteettiriveillä tarkoittavat usein, että ensimmäisillä hauilla ei löytynyt etsittyä. Tämä sivu ei voi näyttää, mitkä haut eivät tuottaneet tuloksia, ja asiakkaalle enää määrittämättömän myyntiedustajan haut voivat näkyä asiakkaan hakuina.",
+          "actions": "Tarkista ensin, oletko jo tehnyt tilauksen näistä tuotteista. Hae sitten itse tuoteluettelosta hakusanaa, siinä mahdollisesti olevien lyhenteiden auki kirjoitettuja muotoja ja mahdollista osanumeroa erottimien kanssa ja ilman. Jos tuote löytyy, lähetä asiakkaalle linkki tai jaa lista. Jos ei löydy, kerro tuoteluetteloa hallinnoivalle tiimille ja tarjoa vaihtoehto."
+        },
+        "customer_product_views": {
+          "title": "Tuotekatselut",
+          "what": "Kuinka monta kertaa asiakkaan käyttäjät ovat avanneet kunkin tuotteen tuotesivun, sekä viimeisimmän katselun päivämäärä. ”Viimeksi katseltu tuote” näyttää viimeisimpänä katsellun tuotteen.",
+          "period": "Asiakkaan sivulla luettelot kattavat 1. tammikuuta alkaen tämän päivän loppuun ja näyttävät 5 tuotetta. ”Aktiviteetti”-sivulla ne noudattavat siellä valittua ajanjaksoa, oletuksena tätä vuotta. ”Viimeksi katseltu tuote” kattaa koko tallennetun historian.",
+          "freshness_ga": "Uusien tuotekatselujen näkyminen voi kestää jopa 48 tuntia.",
+          "freshness_platform": "Uudet tuotekatselut näkyvät yleensä muutamassa sekunnissa. Avaa sivu tai lataa se uudelleen nähdäksesi ne.",
+          "caveats_ga": "Luettelot muodostetaan rajallisesta määrästä viimeisimpiä tai yleisimpiä tietueita, joten kauan sitten tai harvoin katseltujen tuotteiden määrät voivat olla todellista pienempiä. Myyntiedustajan katseluiksi merkittyjä katseluja ja asiakkaana kirjautuneen myyntiedustajan katseluja ei lasketa.",
+          "caveats_platform": "Asiakkaalle tällä hetkellä määritettyjen myyntiedustajien katseluja ei lasketa, mutta myyntiedustaja, jota ei enää ole määritetty asiakkaalle, voi näkyä asiakkaana. Historiaa säilytetään oletuksena 395 päivää.",
+          "reading_ga": "Yhä uudelleen katseltu tuote tai tuote, jota katsotaan useammin kuin tämä asiakas yleensä katselee tuotteita, voi viitata ostokiinnostukseen. Yritysostoissa katselu voi kuitenkin olla myös taustatyötä kollegalle tai tarjouskilpailua varten. Viimeisimpien katselujen näkyminen voi kestää kaksi päivää, ja kauan sitten tai harvoin katseltujen tuotteiden määrät voivat olla todellista pienempiä.",
+          "reading_platform": "Yhä uudelleen tai tavallista useammin katseltu tuote voi viitata ostokiinnostukseen. Yritysostoissa katselu voi kuitenkin olla myös taustatyötä kollegalle tai tarjouskilpailua varten. Asiakkaalle enää määrittämättömän myyntiedustajan katselut voivat näkyä asiakkaan katseluina, joten tarkista aktiviteettirivit, ennen kuin tulkitset äkillisen nousun kiinnostukseksi.",
+          "actions": "Tarkista ensin, oletko jo tehnyt tilauksen katselluista tuotteista. Jos et ole, viesti, jossa on tietoa niistä, tai niistä jaettu lista auttaa yleensä. On parempi kysyä, mitä asiakas tarvitsee, kuin olettaa sen olevan valmis ostamaan."
+        },
+        "activity_counts": {
+          "title": "Aktiviteettivälilehtien määrät",
+          "what": "Luku kunkin välilehden vieressä ”Aktiviteetti”-sivulla: tekemäsi tilaukset, sinulle äskettäin määritetyt asiakkaat sekä asiakkaiden haut, tuotekatselut ja kirjautumiset valitulla ajanjaksolla. ”Kaikki” on muiden välilehtien lukujen summa.",
+          "period": "Sivulla valittu ajanjakso: tämä kuukausi, tämä vuosi (oletus) tai koko aika, kukin tämän päivän loppuun. Asiakkaan sivulla lasketaan vain kyseinen asiakas.",
+          "freshness_ga": "Hakujen, tuotekatselujen ja kirjautumisten näkyminen voi kestää jopa 48 tuntia.",
+          "freshness_platform": "Haut, tuotekatselut ja käynnit näkyvät yleensä muutamassa sekunnissa. Avaa sivu tai lataa se uudelleen nähdäksesi ne.",
+          "caveats_ga": "Haut, tuotekatselut ja kirjautumiset lasketaan yksitellen, mutta luettelo ryhmittelee ne riveiksi tunneittain, joten välilehden luku voi olla rivien määrää suurempi. ”Tilaukset”-välilehdellä voi olla peruutettuja tilauksia, jotka hallintapaneelin tilausluvut jättävät pois. Viiva luvun paikalla tarkoittaa, että seurattua toimintaa ei voitu lukea.",
+          "caveats_platform": "”Kirjautumiset”-välilehti laskee käyntejä, jotka alkavat jokaisesta uudesta selainvälilehdestä tai kirjautumisesta, eikä pelkkiä kirjautumisia. ”Tilaukset”-välilehdellä voi olla peruutettuja tilauksia, jotka hallintapaneelin tilausluvut jättävät pois. Viiva luvun paikalla tarkoittaa, että seurattua toimintaa ei voitu lukea."
+        },
+        "customers_ytd_purchases": {
+          "title": "Ostot tänä vuonna",
+          "what": "Tälle asiakkaalle 1. tammikuuta alkaen tekemiesi tilausten yhteissumma ja sen alla näiden tilausten määrä.",
+          "period": "1. tammikuuta alkaen tämän päivän loppuun.",
+          "caveats": "Otsikosta huolimatta mukana ovat vain tekemäsi tilaukset, ei kaikkea, mitä asiakas on ostanut. Summat muunnetaan kaupan oletusvaluuttaan, joka voi poiketa verkkokaupassa valitusta valuutasta.",
+          "reading": "Tämä on asiakkaalle tänä vuonna tekemiesi tilausten summa, ei kaikkea, mitä asiakas on ostanut, ja kun tilauksia on vähän, yksi tilaus muuttaa sitä paljon. Vertaa sitä sarakkeeseen ”Viime vuosi”, joka kattaa viime vuoden samat päivät. Kun luettelo lajitellaan tämän sarakkeen mukaan, näet, mitkä asiakkaat muodostavat suurimman osan kaupastasi. Huolenaihe jonkin niistä kohdalla painaa enemmän kuin pienen asiakkaan kohdalla.",
+          "actions": "Kun aikaa on vähän, soita ensin asiakkaille, joilla on tässä suurimmat summat ja joihin liittyy myös huolenaihe, kuten tavallista pidempi tauko viimeisimmästä tilauksestasi tai tuore peruutus. Luo kullekin seurantatehtävä."
+        },
+        "customers_last_year": {
+          "title": "Viime vuosi",
+          "what": "Tälle asiakkaalle viime vuonna tekemiesi tilausten yhteissumma tätä päivää vastaavaan päivään asti.",
+          "period": "Viime vuoden 1. tammikuuta alkaen viime vuoden saman päivän loppuun, ei koko viime vuotta.",
+          "caveats": "Otsikko viittaa koko vuoteen, mutta summa päättyy viime vuoden tämänpäiväiseen päivämäärään, jotta sitä voi verrata sarakkeeseen ”Ostot tänä vuonna”. Mukana ovat vain tekemäsi tilaukset kaupan oletusvaluuttaan muunnettuina.",
+          "reading": "Sarakkeeseen ”Ostot tänä vuonna” verrattuna se näyttää, onko kauppasi tämän asiakkaan kanssa edellä vai jäljessä viime vuoden samasta kohdasta, mikä ottaa kausivaihtelun huomioon. Kun tilauksia on vähän, yksi tilaus voi saada eron näyttämään suurelta, ja poikkeuksellisen vahva viime vuosi saa tämän vuoden näyttämään heikommalta. Jäljessä oleminen tarkoittaa, että sinun tekemiäsi tilauksia oli vähemmän, ei sitä, että asiakas osti vähemmän: asiakkaan omien käyttäjien tekemiä tilauksia ei lasketa.",
+          "actions": "Jos tämä vuosi jää näiden tarkistusten jälkeenkin selvästi jälkeen viime vuodesta, avaa asiakkaan aktiviteetti ja katso, käyvätkö sen käyttäjät yhä sivustolla ja tekevätkö he siellä hakuja. Soita sitten ja kysy, miten he nyt tilaavat ja onko jokin muuttunut, ja luo seurantatehtävä."
+        },
+        "customers_last_order": {
+          "title": "Viimeisin tilaukseni",
+          "what": "Viimeisimmän tälle asiakkaalle tekemäsi tilauksen päivämäärä ja numero.",
+          "period": "Kaikki tilauksesi ilman päivämäärärajaa.",
+          "caveats": "Asiakkaan omien käyttäjien tai muiden tekemiä tilauksia ei näytetä tässä. Näytetty tilaus voi olla peruutettu, ja ostosarakkeet jättävät peruutetut tilaukset pois.",
+          "reading": "Tämä on viimeisin sinun tekemäsi tilaus, ei asiakkaan viimeisin osto: asiakas on voinut sen jälkeen tilata itse. Arvioi taukoa sen mukaan, kuinka usein yleensä teet tilauksia tälle asiakkaalle. Sama tauko painaa enemmän sellaisen asiakkaan kohdalla, jolle teet tilauksia yleensä usein, kuin sellaisen, jolle teet niitä harvoin, ja kun aiempia tilauksia on vain yksi tai kaksi, säännönmukaisuutta ei vielä ole. Tässä voi näkyä peruutettu tilaus, joten tarkista sen tila.",
+          "actions": "Avaa ensin asiakkaan aktiviteetti ja katso, käyvätkö sen käyttäjät yhä sivustolla ja tekevätkö he siellä hakuja. Jos tauko on tälle asiakkaalle pitkä, soita tai lähetä viesti ja tarjoudu valmistelemaan tilaus asiakkaan tavallisista tuotteista. Voit myös lähettää asiakkaalle tallennetun listan, kuvaston tai hinnaston. Luo seurantatehtävä. Kuponki, jos kuponkeja on saatavilla, kuuluu vasta myöhempään vaiheeseen muun yhteydenpidon jälkeen."
+        },
+        "reporting_sales": {
+          "title": "Myynti",
+          "what": "Kaikille asiakkaillesi tai sivun yläosassa valitulle asiakkaalle valitulla ajanjaksolla tekemiesi tilausten yhteissumma. Kaavio näyttää saman summan kuukausittain.",
+          "period": "Valittu ajanjakso: kuluva vuosi (oletus), viimeiset 6 tai 12 kuukautta kuluva kuukausi mukaan lukien tai yksi tämän vuoden vuosineljännes. Kuluva kuukausi jatkuu tämän päivän loppuun, eikä vielä alkamattomia kuukausia lasketa.",
+          "caveats": "Mukana ovat vain tekemäsi tilaukset, ja peruutetut tilaukset jätetään pois. Suuret summat lyhennetään ja pyöristetään, esimerkiksi 1,2 t. Kaavion alaotsikko laskee keskiarvon vain päättyneistä kuukausista.",
+          "reading": "Myynti tarkoittaa tässä sinun tekemiäsi tilauksia, joten lasku tarkoittaa vähemmän kauppaa sinun kauttasi, ei välttämättä sitä, että asiakas ostaa vähemmän. Vertaa kuukautta viime vuoden samaan kuukauteen äläkä edelliseen kuukauteen, koska muutos edelliseen kuukauteen voi olla kausivaihtelua. Odota, että poikkeuksellisen vahvaa kuukautta seuraa tavallisempi. Yksi suuri tilaus voi saada yksittäisen kuukauden erottumaan.",
+          "actions": "Valitse sivun yläosasta yksi asiakas nähdäksesi, johtuuko muutos yhdestä asiakkaasta vai monesta. Jos jokin suurimmista asiakkaistasi on selvästi jäljessä viime vuodesta, tarkista asiakkaan toiminta sivustolla ja viimeisimmän tilauksesi päivämäärä. Soita sitten ja kysy, onko jokin muuttunut."
+        },
+        "reporting_orders": {
+          "title": "Tilaukset",
+          "what": "Kaikille asiakkaillesi tai sivun yläosassa valitulle asiakkaalle valitulla ajanjaksolla tekemiesi tilausten määrä.",
+          "period": "Sivulla valittu ajanjakso, ja kuluva kuukausi tämän päivän loppuun.",
+          "caveats": "Vain tekemäsi tilaukset lasketaan, ja peruutetut tilaukset jätetään pois.",
+          "reading": "Kun tilauksia on kuukaudessa vähän, yksi tilaus enemmän tai vähemmän muuttaa vertailua viime vuoteen paljon, joten katso tilausmääriä, älä pelkkää prosenttia. Lukua kannattaa tarkastella yhdessä lukujen ”Myynti” ja ”Keskimääräinen tilausarvo” kanssa, koska harvemmat mutta suuremmat tilaukset voivat jättää myynnin ennalleen. Useamman kuukauden lasku kertoo enemmän kuin yksi kuukausi, mutta se tarkoittaa vähemmän tilauksia sinun kauttasi, ei välttämättä sitä, että asiakas ostaa vähemmän."
+        },
+        "reporting_aov": {
+          "title": "Keskimääräinen tilausarvo",
+          "what": "Valitun ajanjakson myynti jaettuna ajanjakson tilausten määrällä. Kaavio näyttää saman laskelman kuukausittain.",
+          "period": "Sivulla valittu ajanjakso, ja kuluva kuukausi tämän päivän loppuun.",
+          "caveats": "Ajanjakson luku jakaa kokonaismyynnin tilausten kokonaismäärällä eikä ole kuukausiarvojen keskiarvo, joten kuukausi, jossa on paljon tilauksia, painaa enemmän. Se ei ole sama luku kuin asiakkaan sivun ”Keskimääräinen tilausarvo”, joka kattaa aina tämän vuoden. Viiva tarkoittaa, ettei tilauksia ollut.",
+          "reading": "Kun kuukaudessa on vähän tilauksia, yksi suuri tai pieni tilaus määrää keskiarvon, ja poikkeuksellista kuukautta seuraa yleensä tavallisempi. Kannattaa tarkistaa, kasvoiko tilausten määrä samaan aikaan, koska sama myynti useampaan tilaukseen jaettuna antaa pienemmän keskiarvon.",
+          "actions": "Pelkkä keskiarvon muutos ei yleensä vaadi toimia. Sitä ei kannata ottaa puheeksi asiakkaan kanssa, kun se perustuu muutamaan tilaukseen."
+        },
+        "reporting_month_to_date": {
+          "title": "Kuluva kuukausi tähän mennessä",
+          "what": "Kuluvan kuun 1. päivästä tämän päivän loppuun tekemiesi tilausten myynti sekä ennuste koko kuukaudelle. Palkki näyttää, kuinka suuri osa kuukaudesta on kulunut.",
+          "period": "Kuluvan kuun 1. päivästä tämän päivän loppuun. Kortti näkyy vain, kun valittu ajanjakso sisältää kuluvan kuukauden.",
+          "caveats": "Ennuste olettaa myynnin jatkuvan samalla päivävauhdilla: tähänastinen myynti jaetaan kuluneiden päivien määrällä ja kerrotaan kuukauden päivien määrällä. Kuun alussa ennuste perustuu hyvin harvaan päivään ja voi olla kaukana todellisesta. Tämä päivä lasketaan kokonaan kuluneeksi, joten ennuste on päivän alussa yleensä alakanttiin.",
+          "reading": "Ennuste olettaa, että loppukuu sujuu kuten tähänastiset päivät. Kuun alussa se perustuu siksi hyvin harvaan tilaukseen, ja yksi suuri tilaus voi nostaa tai laskea sitä paljon. Edessä olevia viikonloppuja ja pyhäpäiviä ei oteta huomioon, joten pidä ennustetta karkeana suuntana, kunnes suurin osa kuukaudesta on kulunut."
+        },
+        "reporting_vs_last_year": {
+          "title": "Muutos vs viime vuosi",
+          "what": "”Raportit”-sivun luvun prosentuaalinen muutos viime vuoden samoihin kuukausiin verrattuna. Kaavion työkaluvihjeet näyttävät myös muutoksen edelliseen kuukauteen.",
+          "period": "Korteilla viime vuoden sama kuukausi rajataan yhtä moneen päivään kuin tässä kuussa on kulunut, tämä päivä mukaan lukien. Kaavioissa kunkin kuukauden yläpuolella näkyvä muutos ja taulukon muutos vertaavat kuluvan kuukauden ennustetta viime vuoden saman kuukauden kokonaislukuun. Myös muutos edelliseen kuukauteen lasketaan kuluvan kuukauden ennusteesta.",
+          "caveats": "Viime vuoden saman kuukauden osuus arvioidaan päivien mukaan osuutena koko kuukaudesta, eikä sitä lasketa kyseiseen päivään mennessä tehdyistä tilauksista. Siksi kortit ja kaavio voivat näyttää kuluvalle kuukaudelle eri muutoksen. Muutosta ei näytetä, kun viime vuodelta ei ole myyntiä, johon verrata.",
+          "reading": "Vertailu viime vuoden samoihin kuukausiin ottaa kausivaihtelun huomioon, vertailu edelliseen kuukauteen ei. Kuluvan kuukauden muutos perustuu ennusteeseen tai arvioon, joten se on vain karkea suunta kuukauden loppuun asti. Kun tilauksia on vähän, suuri prosentti voi johtua yhdestä tilauksesta, ja poikkeuksellisen vahva kuukausi viime vuonna saa tämän vuoden näyttämään heikommalta.",
+          "actions": "Kun tämä vuosi seuraa viime vuoden kaavaa, toimia ei tarvita. Kun asiakas on selvästi jäljessä viime vuodesta eikä yksi viime vuoden suuri tilaus selitä sitä, tarkista asiakkaan toiminta sivustolla ja viimeisimmän tilauksesi päivämäärä. Soita sitten ja kysy, onko jokin muuttunut."
+        },
+        "coupon_uses": {
+          "title": "Kuponkien jäljellä olevat käyttökerrat",
+          "what": "Kunkin kaupassa saatavilla olevan kupongin osalta se, kuinka monta kertaa sitä voi vielä käyttää käyttörajastaan, kun kaikkien asiakkaiden käytöt lasketaan mukaan. ”Rajoittamaton” tarkoittaa, ettei kupongilla ole käyttörajaa.",
+          "period": "Tämänhetkinen tilanne. Vanhentuneita ja loppuun käytettyjä kuponkeja ei näytetä.",
+          "caveats": "Kupongit ja niiden käyttömäärät ovat samat kaikille asiakkaille, eivätkä ne kuulu sille asiakkaalle, jonka sivulla olet. Tietylle asiakkaalle varattuja kuponkeja ei näytetä. Luettelo näytetään vain, kun markkinointimoduuli on asennettu.",
+          "actions": "Tarjoa ensin apua, joka ei laske hintaa, kuten tilauksen valmistelua, listan jakamista tai kuvaston lähettämistä, ja säästä kuponki myöhempään vaiheeseen, koska toistuvat alennukset voivat ajan mittaan tehdä asiakkaista hintaherkempiä. Tarkista ennen kupongin tarjoamista, onko asiakkaalla neuvoteltuja hintoja, koska kuponki voisi laskea hinnan sovittua alemmaksi."
+        }
+      }
     }
   }
 }

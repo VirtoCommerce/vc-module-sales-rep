@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createI18n } from "vue-i18n";
+import enMessages from "./locales/en.json";
 import ptMessages from "./locales/pt.json";
 
 // `pt.json` serves pt-PT as well as pt-BR, and module messages are registered under the
@@ -24,5 +25,53 @@ describe("pt plural forms", () => {
     for (const [key, expected] of PT_ZERO_FORMS) {
       expect(i18n.global.t(key, { count: 0 }, 0)).toBe(expected);
     }
+  });
+});
+
+type MessagesType = { [key: string]: string | MessagesType };
+
+const LOCALES = import.meta.glob<MessagesType>(["./locales/*.json", "!./locales/en.json"], {
+  eager: true,
+  import: "default",
+});
+
+// Short labels can legitimately read the same in English; a sentence that does was left untranslated.
+const MIN_UNTRANSLATED_LENGTH = 40;
+
+function leaves(messages: MessagesType, prefix = ""): [string, string][] {
+  return Object.entries(messages).flatMap(([key, value]) => {
+    const path = prefix ? `${prefix}.${key}` : key;
+    return typeof value === "string" ? [[path, value] as [string, string]] : leaves(value, path);
+  });
+}
+
+const metricsOf = (messages: MessagesType) => (messages.sales_rep as MessagesType).metrics as MessagesType;
+const enMetrics = new Map(leaves(metricsOf(enMessages)));
+
+describe("metric dictionary translations", () => {
+  it("covers every locale file", () => {
+    expect(Object.keys(LOCALES)).toHaveLength(12);
+  });
+
+  // A missing key falls back to English silently, so only a test notices it.
+  it.each(Object.entries(LOCALES))("%s has exactly the English keys", (_path, messages) => {
+    expect(leaves(metricsOf(messages)).map(([key]) => key)).toEqual([...enMetrics.keys()]);
+  });
+
+  it.each(Object.entries(LOCALES))("%s translates every sentence", (_path, messages) => {
+    const copies = leaves(metricsOf(messages))
+      .filter(([key, text]) => text.length >= MIN_UNTRANSLATED_LENGTH && text === enMetrics.get(key))
+      .map(([key]) => key);
+
+    expect(copies).toEqual([]);
+  });
+
+  // vue-i18n reads these as message syntax; only the hint label carries a placeholder.
+  it.each(Object.entries(LOCALES))("%s keeps message syntax out of the texts", (_path, messages) => {
+    const withSyntax = leaves(metricsOf(messages))
+      .filter(([key, text]) => /[{}@|$]/.test(key === "ui.hint_label" ? text.replace("{title}", "") : text))
+      .map(([key]) => key);
+
+    expect(withSyntax).toEqual([]);
   });
 });

@@ -543,6 +543,230 @@
       "footnote": "{from} – {to}, bieżący miesiąc do {today}. Sprzedaż netto, według daty zamówienia; anulowane zamówienia nie są uwzględniane.",
       "footnote_closed": "{from} – {to}. Sprzedaż netto, według daty zamówienia; anulowane zamówienia nie są uwzględniane.",
       "footnote_upcoming": "Ten okres jeszcze się nie rozpoczął."
+    },
+    "metrics": {
+      "ui": {
+        "glossary_button": "Co oznaczają te dane?",
+        "glossary_title": "Co oznaczają dane",
+        "hint_label": "Co oznacza „{title}”",
+        "sections": {
+          "what": "Co jest liczone",
+          "period": "Okres",
+          "freshness": "Aktualność",
+          "caveats": "Warto pamiętać",
+          "reading": "Jak to odczytywać",
+          "actions": "Co zwykle pomaga"
+        }
+      },
+      "entries": {
+        "general": {
+          "title": "Jak liczone są dane w Centrum przedstawiciela handlowego",
+          "what": "Dane o zamówieniach, sprzedaży i najlepiej sprzedających się produktach obejmują tylko zamówienia złożone osobiście przez Ciebie w bieżącym sklepie dla przypisanych Ci klientów, a dane o koszykach obejmują tylko Twoje własne koszyki. Zamówienia złożone przez własnych użytkowników klienta lub przez kogokolwiek innego nie są uwzględniane, więc dane pokazują Twoje obroty z klientem, a nie wszystkie zakupy klienta. Anulowane zamówienia i szablony zamówień cyklicznych są pomijane we wszystkich liczbach i sumach.",
+          "period": "Dni, tygodnie, miesiące i lata są liczone według strefy czasowej ustawionej na Twoim urządzeniu, a tygodnie zaczynają się w poniedziałek. Okres obejmujący dzisiejszy dzień trwa do końca dnia dzisiejszego. Porównanie obejmuje te same dni poprzedniego okresu, na przykład dni od 1 do 15 tego miesiąca w porównaniu z dniami od 1 do 15 poprzedniego miesiąca.",
+          "freshness": "Dane są odświeżane przy każdym otwarciu lub ponownym wczytaniu strony. Większość danych o zamówieniach i koszykach jest przeliczana, gdy zmienia się któreś z Twoich zamówień lub koszyków, i domyślnie w chwili wczytania strony nigdy nie są one starsze niż 5 minut. Śledzona aktywność klientów ma własny harmonogram, opisany przy poszczególnych danych.",
+          "caveats": "Kwoty są przeliczane na walutę wybraną w sklepie, chyba że przy danej wartości podano inaczej, a zamówienia w walucie, która nie jest skonfigurowana na platformie, są pomijane. Dane o koszykach obejmują tylko koszyki w wybranej walucie. Jeśli strona pozostaje otwarta po północy, wczytaj ją ponownie, aby okresy przesunęły się na nowy dzień; strona „Raporty” robi to sama.",
+          "reading": "Większość danych opiera się na kilku zamówieniach, więc jedno zamówienie może mocno zmienić wartość procentową: patrz na liczbę zamówień stojących za wartością procentową, a nie tylko na samą wartość procentową, i uznawaj zmianę za nietypową dopiero wtedy, gdy wykracza poza zakres, który zwykle widzisz. Okres, który dopiero się zaczął, obejmuje niewiele dni, a zmiana względem poprzedniego okresu może być sezonowa, więc ten sam czas w poprzednim roku jest często lepszym punktem odniesienia. Po wyjątkowo dobrym lub złym okresie następny jest zwykle bliższy normy, a to, że dane zmieniają się razem, nie dowodzi, że jedna zmiana wywołała drugą.",
+          "actions": "Zanim zareagujesz na zmianę, poczekaj, czy utrzyma się w kolejnym okresie, i nie przedstawiaj klientowi jednego dobrego lub złego okresu jako trendu."
+        },
+        "new_orders": {
+          "title": "Zamówienia w statusie „New”",
+          "what": "Liczba zamówień złożonych przez Ciebie w ciągu ostatnich 7 dni, które mają obecnie status „New”, wraz z ich łączną wartością. Wiersz poniżej pokazuje liczbę wszystkich zamówień złożonych przez Ciebie w tych samych 7 dniach, w dowolnym statusie z wyjątkiem anulowanego.",
+          "period": "Ostatnie 7 dni łącznie z dzisiejszym: od początku dnia sprzed 6 dni do końca dnia dzisiejszego. Nie ma porównania z wcześniejszym okresem.",
+          "caveats": "Zamówienia nadal w statusie „New”, ale złożone ponad 7 dni temu, nie są liczone, choć tytuł sugeruje wszystkie zamówienia w tym statusie. Liczy się status, jaki zamówienie ma teraz, więc zamówienie złożone w ciągu ostatnich 7 dni i już przetworzone nie jest liczone. Kafelek szuka statusu o nazwie „New”; jeśli Twój sklep używa innej nazwy dla nowych zamówień, wartość zawsze wynosi 0."
+        },
+        "orders_week": {
+          "title": "Zamówienia w tym tygodniu",
+          "what": "Liczba zamówień złożonych przez Ciebie dla Twoich klientów w tym tygodniu, z ich łączną wartością poniżej.",
+          "period": "Od poniedziałku bieżącego tygodnia do końca dnia dzisiejszego. Zmiana jest porównywana z tymi samymi dniami poprzedniego tygodnia, od poniedziałku do tego samego dnia tygodnia.",
+          "caveats": "Wartość procentowa porównuje liczbę zamówień, a nie łączną kwotę tych zamówień. Jest ukryta, gdy w tych samych dniach poprzedniego tygodnia nie było żadnych zamówień złożonych przez Ciebie. W poniedziałek oba tygodnie mają tylko jeden dzień, więc zmiana opiera się na bardzo niewielu zamówieniach.",
+          "reading": "Wartość procentowa porównuje liczbę zamówień złożonych przez Ciebie z tymi samymi dniami poprzedniego tygodnia, a przy tak małej liczbie dni jedno zamówienie może zamienić wzrost w spadek. Spadek oznacza mniej zamówień złożonych przez Ciebie, a nie mniejsze zakupy Twoich klientów: zamówienia składane przez ich własnych użytkowników nie są liczone."
+        },
+        "orders_mtd": {
+          "title": "Zamówienia od początku miesiąca",
+          "what": "Liczba zamówień złożonych przez Ciebie dla Twoich klientów od 1. dnia bieżącego miesiąca, z ich łączną wartością poniżej.",
+          "period": "Od 1. dnia bieżącego miesiąca do końca dnia dzisiejszego. Zmiana jest porównywana z tymi samymi dniami poprzedniego miesiąca; jeśli poprzedni miesiąc był krótszy, porównywana część kończy się na jego ostatnim dniu.",
+          "caveats": "Wartość procentowa porównuje liczbę zamówień, a nie łączną kwotę tych zamówień. Jest ukryta, gdy w tych samych dniach poprzedniego miesiąca nie było żadnych zamówień złożonych przez Ciebie.",
+          "reading": "Wartość procentowa porównuje z tymi samymi dniami poprzedniego miesiąca, ale na początku miesiąca obie strony opierają się na bardzo niewielu zamówieniach. Spadek oznacza mniej zamówień złożonych przez Ciebie, a nie mniejsze zakupy Twoich klientów: zamówienia składane przez ich własnych użytkowników nie są liczone. Spadek względem poprzedniego miesiąca może być sezonowy, więc sprawdź ten sam miesiąc poprzedniego roku na stronie „Raporty”."
+        },
+        "orders_ytd": {
+          "title": "Zamówienia od początku roku",
+          "what": "Liczba zamówień złożonych przez Ciebie od 1 stycznia bieżącego roku, z ich łączną wartością poniżej. Na stronie klienta liczone są tylko zamówienia złożone przez Ciebie dla tego klienta.",
+          "period": "Od 1 stycznia do końca dnia dzisiejszego. Zmiana jest porównywana z okresem od 1 stycznia do tego samego dnia poprzedniego roku.",
+          "caveats": "Wartość procentowa porównuje liczbę zamówień, a nie łączną kwotę tych zamówień. Jest ukryta, gdy w tych samych dniach poprzedniego roku nie było żadnych zamówień złożonych przez Ciebie.",
+          "reading": "Wartość procentowa porównuje z tymi samymi dniami poprzedniego roku, co uwzględnia sezonowość, ale w pierwszych tygodniach roku obie strony opierają się na bardzo niewielu zamówieniach. Spadek oznacza mniej zamówień złożonych przez Ciebie, a nie mniejsze zakupy Twoich klientów: zamówienia składane przez ich własnych użytkowników nie są liczone. Wyjątkowo dobry poprzedni rok sprawia, że bieżący rok wygląda słabiej, nawet jeśli nic się nie zmieniło.",
+          "actions": "Jeśli na stronie klienta bieżący rok po tych sprawdzeniach nadal wyraźnie odstaje od poprzedniego roku, otwórz aktywność klienta, aby zobaczyć, czy użytkownicy klienta nadal odwiedzają stronę i korzystają z wyszukiwarki, a następnie zadzwoń i zapytaj, jak teraz zamawiają i czy coś się zmieniło. Utwórz zadanie następcze dotyczące tego, co ustalicie."
+        },
+        "purchased_mtd": {
+          "title": "Zakupy od początku miesiąca",
+          "what": "Łączna wartość zamówień złożonych przez Ciebie dla tego klienta od 1. dnia bieżącego miesiąca. Wiersz poniżej pokazuje tę kwotę jako udział w tej samej sumie liczonej od 1 stycznia.",
+          "period": "Od 1. dnia bieżącego miesiąca do końca dnia dzisiejszego; udział porównuje tę kwotę z okresem od 1 stycznia do końca dnia dzisiejszego.",
+          "caveats": "Wbrew tytułowi kwota obejmuje tylko zamówienia złożone przez Ciebie, a nie wszystkie zakupy klienta. Na tym kafelku duża liczba to kwota, a na kafelku „Zamówienia od początku miesiąca” w panelu to liczba zamówień. Udział jest zaokrąglany do pełnego procentu i wynosi 0%, gdy w tym roku nie było zamówień.",
+          "reading": "Na początku miesiąca kwota jest niska, a na początku roku udział w roku jest wysoki, ponieważ oba okresy dopiero się zaczęły. Jedno duże zamówienie może sprawić, że miesiąc wygląda dobrze, a kolejny miesiąc jest wtedy zwykle bliższy normy. Kwota obejmuje tylko zamówienia złożone przez Ciebie, więc niska wartość nie pokazuje samodzielnych zakupów klienta."
+        },
+        "avg_order_value": {
+          "title": "Średnia wartość zamówienia",
+          "what": "Łączna wartość zamówień złożonych przez Ciebie dla tego klienta od 1 stycznia podzielona przez liczbę tych zamówień.",
+          "period": "Od 1 stycznia do końca dnia dzisiejszego.",
+          "caveats": "Wynosi 0, gdy w tym roku nie było żadnych zamówień złożonych przez Ciebie dla tego klienta. To nie jest ta sama wartość co średnia wartość zamówienia na stronie „Raporty”, która obejmuje okres wybrany na tamtej stronie.",
+          "reading": "Przy zaledwie kilku zamówieniach w tym roku jedno duże lub małe zamówienie wyznacza średnią, a skrajna wartość zwykle później wraca w stronę normy. Ta sama suma rozłożona na więcej zamówień daje niższą średnią, więc warto sprawdzić, czy liczba zamówień w tym samym czasie wzrosła.",
+          "actions": "Sama zmiana średniej zwykle nie wymaga działania, a niższej średniej lepiej nie poruszać w rozmowie z klientem, jeśli opiera się na kilku zamówieniach."
+        },
+        "recent_orders": {
+          "title": "Moje ostatnie zamówienia",
+          "what": "Najnowsze zamówienia złożone przez Ciebie dla Twoich klientów, a na stronie klienta – dla tego klienta, domyślnie od najnowszych. „Razem” to suma zamówienia widoczna w zamówieniu, w walucie, w której je złożono. Na stronie klienta „Pozycje” to liczba pozycji w zamówieniu.",
+          "period": "Wszystkie zamówienia złożone przez Ciebie, bez ograniczenia dat.",
+          "caveats": "Widżet pokazuje tylko kilka wierszy, domyślnie 5, i można go filtrować według statusu. Mogą się tu pojawiać anulowane zamówienia, choć liczby zamówień na kafelkach je pomijają. Sumy nie są przeliczane, więc zamówień w różnych walutach nie da się zsumować na podstawie tej listy.",
+          "reading": "Na tej liście może się pojawić anulowane zamówienie, a anulowane zamówienie to nie zakup. Problemy takie jak anulowania mają tendencję do kumulowania się w relacji biznesowej, więc kilku niedawnym anulowaniom u jednego klienta warto przyjrzeć się bliżej.",
+          "actions": "Jeśli klient ma niedawne anulowania, zadzwoń i zadaj otwarte pytanie o to, co poszło nie tak, przekaż ewentualny problem z produktem lub dostawą do odpowiedniego zespołu i utwórz zadanie następcze."
+        },
+        "active_carts": {
+          "title": "Aktywne koszyki",
+          "what": "Łączna liczba sztuk produktów zaznaczonych do kasy w Twoim własnym głównym koszyku dla każdego klienta, przy czym liczone są tylko koszyki w wybranej walucie. Wiersz poniżej pokazuje liczbę sztuk w tych samych koszykach, których nie zaznaczono do kasy. Dolny wiersz pokazuje liczbę sztuk w pozycjach koszyka dodanych lub zmienionych w tym tygodniu.",
+          "period": "Koszyki w obecnym stanie, bez ograniczenia dat. Dolny wiersz obejmuje pozycje koszyka dodane lub zmienione od poniedziałku bieżącego tygodnia do końca dnia dzisiejszego.",
+          "caveats": "Wartość liczy sztuki produktów, a nie koszyki: jeden koszyk z 3 sztukami produktu pokazuje 3. Koszyki własnych użytkowników klienta nie są uwzględniane. Dolny wiersz liczy tylko pozycje, które nadal są w koszyku, nie jest porównaniem z poprzednim tygodniem i jest wyświetlany na zielono nawet wtedy, gdy wynosi 0.",
+          "reading": "To produkty w koszykach przygotowanych osobiście przez Ciebie, a nie w koszykach Twoich klientów, więc wartość pokazuje zamówienia rozpoczęte przez Ciebie, a nie zainteresowanie klienta. Produkty, które leżą w koszyku tygodniami lub które klient regularnie kupuje, często służą jako lista do ponownego zamówienia, a nie jako zapomniane zamówienie, a produkty niezaznaczone do kasy często są celowo odłożone na bok.",
+          "actions": "Zanim skontaktujesz się w tej sprawie, sprawdź, czy od tamtej pory złożono zamówienie z tymi produktami. Jeśli koszyk służy jako lista do ponownego zamówienia, zwykle lepiej sprawdza się zapisana lista tych produktów udostępniona klientowi niż traktowanie koszyka jak utraconego zamówienia; jeśli koszyk czeka na decyzję klienta, warto zapytać, czy ktoś po stronie klienta musi go zatwierdzić."
+        },
+        "my_customers": {
+          "title": "Moi klienci",
+          "what": "Liczba klientów (organizacji) przypisanych do Ciebie. Wiersz poniżej pokazuje, dla ilu z nich w tym miesiącu jest co najmniej jedno zamówienie złożone przez Ciebie, a dolny wiersz – ilu klientów przypisano Ci w tym miesiącu.",
+          "period": "Liczba klientów jest podawana według stanu na teraz. Dwa wiersze poniżej obejmują okres od 1. dnia bieżącego miesiąca do końca dnia dzisiejszego.",
+          "freshness": "Nowe lub usunięte przypisanie jest widoczne przy następnym otwarciu strony.",
+          "caveats": "Etykieta „nowi klienci” oznacza nowe przypisanie do Ciebie, a nie nową rejestrację, a klient, którego przypisanie usunięto, a potem przywrócono, znowu liczy się jako nowy. Etykieta „zamówiło w tym miesiącu” uwzględnia tylko zamówienia złożone przez Ciebie. Dolny wiersz jest wyświetlany na zielono nawet wtedy, gdy wynosi 0.",
+          "reading": "Etykieta „zamówiło w tym miesiącu” liczy klientów, dla których jest zamówienie złożone przez Ciebie, więc nie pokazuje samodzielnych zakupów klientów, a na początku miesiąca ta liczba jest naturalnie niska. Klienci zamawiają w bardzo różnych cyklach, więc zanim uznasz, że klient spóźnia się z kolejnym zamówieniem, porównaj odstęp ze zwykłym odstępem między zamówieniami tego klienta. Klient z nowym przypisaniem nie ma jeszcze z Tobą historii zamówień, więc nie ma z czym porównywać.",
+          "actions": "W przypadku klienta z nowym przypisaniem zwykle lepiej sprawdza się rozmowa lub wiadomość zapoznawcza niż uznanie, że spóźnia się z kolejnym zamówieniem."
+        },
+        "top_sellers": {
+          "title": "Najlepsi sprzedawcy",
+          "what": "Produkty, które sprzedały się najlepiej w zamówieniach złożonych przez Ciebie, uszeregowane domyślnie według sztuk lub według przychodów. „Sztuki” to łączna zamówiona ilość, a „Przychody” to cena pozycji pomnożona przez ilość, przeliczona na wybraną walutę.",
+          "period": "Od 1 stycznia do końca dnia dzisiejszego, choć widżet nie pokazuje okresu.",
+          "freshness": "Lista nie jest przeliczana, gdy zmienia się zamówienie, więc domyślnie może być opóźniona nawet o 5 minut.",
+          "caveats": "Przychody pochodzą z pozycji zamówień, więc nie obejmują kosztów wysyłki i mogą się różnić od sum zamówień. Anulowane pozycje i anulowane zamówienia są pomijane. Widżet pokazuje domyślnie 5 produktów, a maksymalnie 10.",
+          "reading": "Przy niewielu zamówieniach jedno duże zamówienie może wynieść produkt na szczyt listy, więc wysoka pozycja nie dowodzi, że chce go wielu klientów."
+        },
+        "overdue_tasks": {
+          "title": "Zaległe zadania",
+          "what": "Liczba zadań przypisanych do Ciebie, które są nadal otwarte, a ich termin przypadał przed dzisiejszym dniem.",
+          "period": "Termin przed początkiem dzisiejszego dnia według Twojego urządzenia; zadanie z terminem na dziś nie jest zaległe.",
+          "caveats": "Zadania są liczone dla Ciebie jako osoby, dla wszystkich klientów i sklepów. Komunikat jest ukryty, gdy nie ma zaległych zadań. Jest dostępny tylko wtedy, gdy zainstalowany jest moduł zarządzania zadaniami.",
+          "actions": "Gdy zaległych zadań jest kilka, warto zacząć od tych dotyczących klientów z niedawnym problemem, na przykład anulowanym zamówieniem, lub należących do Twoich największych klientów."
+        },
+        "customer_visits": {
+          "title": "Łączna liczba wizyt",
+          "what_ga": "Liczba logowań użytkowników klienta w sklepie według danych Google Analytics. „Ostatnie logowanie w sieci” to czas najnowszego logowania, a zakładka „Logowania” i wiersze logowań pokazują te same logowania.",
+          "what_platform": "Liczba wizyt użytkowników klienta: wizyta jest liczona za każdym razem, gdy użytkownik z aktywną sesją otwiera stronę w nowej karcie przeglądarki, a także ponownie po zalogowaniu się lub przełączeniu na konto tego klienta. „Ostatnie logowanie w sieci” to początek najnowszej wizyty, a zakładka „Logowania” i wiersze logowań pokazują te same wizyty.",
+          "period": "„Łączna liczba wizyt” i „Ostatnie logowanie w sieci” obejmują całą zarejestrowaną historię. Zakładka „Logowania” na stronie „Aktywność” uwzględnia okres wybrany na tej stronie, domyślnie bieżący rok.",
+          "freshness_ga": "Nowe logowania mogą pojawić się z opóźnieniem do 48 godzin.",
+          "freshness_platform": "Nowe wizyty zwykle pojawiają się w ciągu kilku sekund; otwórz lub odśwież stronę, aby je zobaczyć.",
+          "caveats_ga": "Powrót użytkownika z nadal aktywną sesją nie jest liczony, bo rejestrowane są tylko logowania. Godziny w wierszach aktywności są zaokrąglane do pełnej godziny. Pomijana jest aktywność oznaczona jako aktywność przedstawiciela handlowego oraz wykonana przez przedstawiciela po zalogowaniu się jako klient.",
+          "caveats_platform": "Mimo etykiet „Ostatnie logowanie w sieci” i „logowanie” każdy taki wpis to wizyta, a nie logowanie; odświeżenie karty przeglądarki nie dodaje wizyty, ale otwarcie nowej karty – tak. Pomijane są wizyty przedstawicieli, którym klient jest obecnie przypisany, oraz sesje, w których przedstawiciel działa po zalogowaniu się jako klient, ale przedstawiciel, któremu klient nie jest już przypisany, może pojawiać się jako klient. Historia jest domyślnie przechowywana przez 395 dni, więc „Łączna liczba wizyt” obejmuje najwyżej ten okres.",
+          "reading_ga": "Więcej logowań niż zwykle u tego klienta może wskazywać na zainteresowanie zakupem, a zmiana tego, jak często klient zagląda do sklepu, mówi więcej niż łączna liczba. Ostatnie logowania mogą pojawić się dopiero po dwóch dniach, a użytkownik z wciąż aktywną sesją nie jest liczony ponownie. Jeśli przestają pojawiać się logowania klienta, u którego wcześniej były częste, sprawdź ostatnie zamówienia złożone przez Ciebie dla tego klienta i to, czy zmieniła się osoba kontaktowa ds. zakupów, zanim uznasz to za sygnał ostrzegawczy.",
+          "reading_platform": "Każda nowa karta przeglądarki liczy się jako wizyta, więc zamiast patrzeć na łączną liczbę, porównuj częstotliwość wizyt ze zwykłym wzorcem tego klienta. Więcej wizyt niż zwykle może wskazywać na zainteresowanie zakupem; jeśli przestają pojawiać się wizyty klienta, u którego wcześniej były częste, sprawdź ostatnie zamówienia złożone przez Ciebie dla tego klienta i to, czy zmieniła się osoba kontaktowa ds. zakupów. Przedstawiciel, któremu klient nie jest już przypisany, może pojawiać się jako klient, więc sprawdź wiersze aktywności, zanim uznasz nagły wzrost za oznakę zainteresowania.",
+          "actions": "Zanim skontaktujesz się z klientem, otwórz wyświetlenia produktów i wyszukiwania klienta, aby zobaczyć, co oglądano. Gdy liczba wizyt rośnie, zwykle pomaga wiadomość o tych produktach lub udostępniona lista tych produktów, a lepiej zapytać, czego klient potrzebuje, niż zakładać, że zakup jest już przesądzony. Gdy ustają wizyty klienta, u którego wcześniej były regularne, warto rozważyć krótki telefon z pytaniem, jak się sprawy mają, i zadanie następcze."
+        },
+        "customer_searches": {
+          "title": "Wyszukiwania",
+          "what": "Wyszukiwania wysłane przez użytkowników klienta z pola wyszukiwania w sklepie lub przez zeskanowanie kodu kreskowego, pogrupowane według wyszukiwanego hasła, z liczbą wyszukiwań każdego hasła. „Ostatnie wyszukiwane hasło” pokazuje najnowsze z nich.",
+          "period": "Na stronie klienta listy obejmują okres od 1 stycznia do końca dnia dzisiejszego i pokazują 5 haseł. Na stronie „Aktywność” uwzględniają okres wybrany na tej stronie, domyślnie bieżący rok. „Ostatnie wyszukiwane hasło” obejmuje całą zarejestrowaną historię.",
+          "freshness_ga": "Nowe wyszukiwania mogą pojawić się z opóźnieniem do 48 godzin.",
+          "freshness_platform": "Nowe wyszukiwania zwykle pojawiają się w ciągu kilku sekund; otwórz lub odśwież stronę, aby je zobaczyć.",
+          "caveats_ga": "Listy powstają z ograniczonej liczby najnowszych lub najczęstszych wpisów, więc liczby dla haseł wyszukiwanych dawno lub rzadko mogą być niższe niż w rzeczywistości. Hasła różniące się tylko wielkością liter są liczone osobno. Pomijane są wyszukiwania oznaczone jako wyszukiwania przedstawiciela handlowego oraz wykonane przez przedstawiciela po zalogowaniu się jako klient.",
+          "caveats_platform": "Hasła są zapisywane małymi literami, więc to samo słowo wpisane z wielkimi literami lub bez nich liczy się jako jedno hasło, a hasło wyszukane dwa razy liczy się dwa razy. Pomijane są wyszukiwania przedstawicieli, którym klient jest obecnie przypisany, ale przedstawiciel, któremu klient nie jest już przypisany, może pojawiać się jako klient. Historia jest domyślnie przechowywana przez 395 dni.",
+          "reading_ga": "Częste hasła pokazują, czego szukają użytkownicy klienta, ich własnymi słowami; to samo słowo z różną wielkością liter jest pokazywane osobno, więc zsumuj takie wiersze. Hasło wyszukiwane raz po raz albo kilka podobnych haseł w krótkim czasie często oznacza, że pierwsze wyszukiwania nie znalazły tego, czego szukano. Ostatnie wyszukiwania mogą pojawić się dopiero po dwóch dniach, a ta strona nie może pokazać, które wyszukiwania nie zwróciły wyników.",
+          "reading_platform": "Częste hasła pokazują, czego szukają użytkownicy klienta, ich własnymi słowami, a liczy się każde wysłane wyszukiwanie, więc jedna osoba powtarzająca hasło zwiększa jego licznik. Hasło wyszukiwane raz po raz albo kilka podobnych haseł jedno po drugim w wierszach aktywności często oznacza, że pierwsze wyszukiwania nie znalazły tego, czego szukano. Ta strona nie może pokazać, które wyszukiwania nie zwróciły wyników, a wyszukiwania przedstawiciela, któremu klient nie jest już przypisany, mogą pojawiać się jako wyszukiwania klienta.",
+          "actions": "Najpierw sprawdź, czy zamówienie na te produkty zostało już złożone przez Ciebie, a potem samodzielnie wyszukaj w katalogu to hasło, pełne brzmienie każdego zawartego w nim skrótu oraz ewentualny numer katalogowy z separatorami i bez nich. Jeśli produkt jest w katalogu, wyślij klientowi link lub udostępnioną listę; jeśli go nie ma, poinformuj zespół zarządzający katalogiem i zaproponuj alternatywę."
+        },
+        "customer_product_views": {
+          "title": "Wyświetlenia produktów",
+          "what": "Liczba otwarć strony szczegółów każdego produktu przez użytkowników klienta, z datą ostatniego wyświetlenia. „Ostatnio oglądany produkt” to produkt wyświetlony jako ostatni.",
+          "period": "Na stronie klienta listy obejmują okres od 1 stycznia do końca dnia dzisiejszego i pokazują 5 produktów. Na stronie „Aktywność” uwzględniają okres wybrany na tej stronie, domyślnie bieżący rok. „Ostatnio oglądany produkt” obejmuje całą zarejestrowaną historię.",
+          "freshness_ga": "Nowe wyświetlenia produktów mogą pojawić się z opóźnieniem do 48 godzin.",
+          "freshness_platform": "Nowe wyświetlenia produktów zwykle pojawiają się w ciągu kilku sekund; otwórz lub odśwież stronę, aby je zobaczyć.",
+          "caveats_ga": "Listy powstają z ograniczonej liczby najnowszych lub najczęstszych wpisów, więc liczby dla produktów wyświetlanych dawno lub rzadko mogą być niższe niż w rzeczywistości. Pomijane są wyświetlenia oznaczone jako wyświetlenia przedstawiciela handlowego oraz wykonane przez przedstawiciela po zalogowaniu się jako klient.",
+          "caveats_platform": "Pomijane są wyświetlenia przedstawicieli, którym klient jest obecnie przypisany, ale przedstawiciel, któremu klient nie jest już przypisany, może pojawiać się jako klient. Historia jest domyślnie przechowywana przez 395 dni.",
+          "reading_ga": "Produkt wyświetlany raz po raz albo częściej, niż ten klient zwykle wyświetla produkty, może wskazywać na zainteresowanie zakupem, choć w zakupach firmowych wyświetlenie może też być rozeznaniem na potrzeby innej osoby z firmy lub przetargu. Ostatnie wyświetlenia mogą pojawić się dopiero po dwóch dniach, a liczby dla produktów wyświetlanych dawno lub rzadko mogą być niższe niż w rzeczywistości.",
+          "reading_platform": "Produkt wyświetlany raz po raz albo częściej niż zwykle może wskazywać na zainteresowanie zakupem, choć w zakupach firmowych wyświetlenie może też być rozeznaniem na potrzeby innej osoby z firmy lub przetargu. Wyświetlenia przedstawiciela, któremu klient nie jest już przypisany, mogą pojawiać się jako wyświetlenia klienta, więc sprawdź wiersze aktywności, zanim uznasz nagły wzrost za oznakę zainteresowania.",
+          "actions": "Najpierw sprawdź, czy zamówienie na wyświetlane produkty zostało już złożone przez Ciebie. Jeśli nie, zwykle pomaga wiadomość z informacjami o tych produktach lub udostępniona lista z nimi, a lepiej zapytać, czego klient potrzebuje, niż zakładać, że zakup jest już przesądzony."
+        },
+        "activity_counts": {
+          "title": "Liczniki na zakładkach aktywności",
+          "what": "Liczba przy każdej zakładce na stronie „Aktywność”: zamówienia złożone przez Ciebie, nowe przypisania klientów do Ciebie oraz wyszukiwania, wyświetlenia produktów i logowania klientów w wybranym okresie. „Wszystkie” to suma liczb na pozostałych zakładkach.",
+          "period": "Okres wybrany na stronie: ten miesiąc, ten rok (domyślnie) lub cały okres, zawsze do końca dnia dzisiejszego. Na stronie klienta liczony jest tylko ten klient.",
+          "freshness_ga": "Wyszukiwania, wyświetlenia produktów i logowania mogą pojawić się z opóźnieniem do 48 godzin.",
+          "freshness_platform": "Wyszukiwania, wyświetlenia produktów i wizyty zwykle pojawiają się w ciągu kilku sekund; otwórz lub odśwież stronę, aby je zobaczyć.",
+          "caveats_ga": "Wyszukiwania, wyświetlenia produktów i logowania są liczone pojedynczo, a lista grupuje je w wiersze według godzin, więc liczba na zakładce może być wyższa niż liczba wierszy. Zakładka „Zamówienia” może obejmować anulowane zamówienia, które dane o zamówieniach w panelu pomijają. Kreska zamiast liczby oznacza, że nie udało się odczytać śledzonej aktywności.",
+          "caveats_platform": "Zakładka „Logowania” liczy wizyty, które zaczynają się z każdą nową kartą przeglądarki lub każdym logowaniem, a nie same logowania. Zakładka „Zamówienia” może obejmować anulowane zamówienia, które dane o zamówieniach w panelu pomijają. Kreska zamiast liczby oznacza, że nie udało się odczytać śledzonej aktywności."
+        },
+        "customers_ytd_purchases": {
+          "title": "Zakupy w tym roku",
+          "what": "Łączna wartość zamówień złożonych przez Ciebie dla tego klienta od 1 stycznia, z liczbą tych zamówień poniżej.",
+          "period": "Od 1 stycznia do końca dnia dzisiejszego.",
+          "caveats": "Wbrew tytułowi uwzględniane są tylko zamówienia złożone przez Ciebie, a nie wszystkie zakupy klienta. Kwoty są przeliczane na domyślną walutę sklepu, która może się różnić od waluty wybranej w sklepie.",
+          "reading": "To wartość zamówień złożonych przez Ciebie dla klienta w tym roku, a nie wszystkie zakupy klienta, a przy niewielu zamówieniach jedno zamówienie mocno ją zmienia. Porównaj ją z kolumną „W zeszłym roku”, która obejmuje te same dni poprzedniego roku. Po posortowaniu listy według tej kolumny widać, którzy klienci odpowiadają za największą część Twoich obrotów, a niepokojący sygnał u jednego z tych klientów waży więcej niż u małego klienta.",
+          "actions": "Gdy brakuje czasu, najpierw zadzwoń do klientów z najwyższymi kwotami w tej kolumnie, u których jest też powód do niepokoju, na przykład wyjątkowo długi odstęp od ostatniego zamówienia złożonego przez Ciebie lub niedawne anulowanie, i utwórz zadanie następcze dla każdego takiego klienta."
+        },
+        "customers_last_year": {
+          "title": "W zeszłym roku",
+          "what": "Łączna wartość zamówień złożonych przez Ciebie dla tego klienta w poprzednim roku, do tego samego dnia co dzisiaj.",
+          "period": "Od 1 stycznia poprzedniego roku do końca tego samego dnia w poprzednim roku, a nie cały poprzedni rok.",
+          "caveats": "Tytuł sugeruje cały rok, ale kwota kończy się na dzisiejszej dacie sprzed roku, aby można ją było porównać z kolumną „Zakupy w tym roku”. Uwzględniane są tylko zamówienia złożone przez Ciebie, przeliczone na domyślną walutę sklepu.",
+          "reading": "W porównaniu z kolumną „Zakupy w tym roku” pokazuje, czy Twoje obroty z tym klientem są wyższe, czy niższe niż w tym samym momencie poprzedniego roku, co uwzględnia sezonowość. Przy niewielu zamówieniach jedno zamówienie może sprawić, że różnica wygląda na dużą, a wyjątkowo dobry poprzedni rok sprawia, że bieżący rok wygląda słabiej. Wynik poniżej zeszłego roku oznacza mniejszą wartość zamówień złożonych przez Ciebie, a nie mniejsze zakupy klienta: zamówienia składane przez własnych użytkowników klienta nie są liczone.",
+          "actions": "Jeśli po tych sprawdzeniach bieżący rok nadal wyraźnie odstaje od poprzedniego roku, otwórz aktywność klienta, aby zobaczyć, czy użytkownicy klienta nadal odwiedzają stronę i korzystają z wyszukiwarki, następnie zadzwoń i zapytaj, jak teraz zamawiają i czy coś się zmieniło, a potem utwórz zadanie następcze."
+        },
+        "customers_last_order": {
+          "title": "Moje ostatnie zamówienie",
+          "what": "Data i numer najnowszego zamówienia złożonego przez Ciebie dla tego klienta.",
+          "period": "Wszystkie zamówienia złożone przez Ciebie, bez ograniczenia dat.",
+          "caveats": "Zamówienia złożone przez własnych użytkowników klienta lub przez kogokolwiek innego nie są tu pokazywane. Pokazane zamówienie może być zamówieniem anulowanym, które kolumny zakupów pomijają.",
+          "reading": "To ostatnie zamówienie złożone przez Ciebie, a nie ostatni zakup klienta: od tego czasu mogły pojawić się samodzielne zamówienia klienta. Oceniaj odstęp na tle tego, jak często zwykle składasz zamówienia dla tego klienta: ten sam odstęp znaczy więcej u klienta, dla którego zwykle często składasz zamówienia, niż u takiego, dla którego składasz je rzadko, a przy zaledwie jednym lub dwóch wcześniejszych zamówieniach nie ma jeszcze wzorca. Może się tu pojawić anulowane zamówienie, więc sprawdź jego status.",
+          "actions": "Najpierw otwórz aktywność klienta, aby zobaczyć, czy użytkownicy klienta nadal odwiedzają stronę i korzystają z wyszukiwarki. Jeśli odstęp jest długi jak na tego klienta, zadzwoń lub napisz i zaproponuj przygotowanie zamówienia z produktami, które klient zwykle kupuje. Możesz też wysłać klientowi zapisaną listę, katalog lub cennik. Utwórz zadanie następcze. Kupon, jeśli kupony są dostępne, ma sens dopiero na późniejszym etapie, po innych formach kontaktu."
+        },
+        "reporting_sales": {
+          "title": "Sprzedaż",
+          "what": "Łączna wartość zamówień złożonych przez Ciebie dla wszystkich Twoich klientów lub dla klienta wybranego u góry strony w wybranym okresie. Wykres pokazuje tę samą kwotę dla każdego miesiąca.",
+          "period": "Wybrany okres: bieżący rok (domyślnie), ostatnie 6 lub 12 miesięcy łącznie z bieżącym miesiącem albo jeden kwartał bieżącego roku. Bieżący miesiąc trwa do końca dnia dzisiejszego, a miesiące, które jeszcze się nie zaczęły, nie są liczone.",
+          "caveats": "Uwzględniane są tylko zamówienia złożone przez Ciebie, a anulowane zamówienia są pomijane. Duże kwoty są skracane i zaokrąglane, na przykład 1,2 tys. Podtytuł wykresu uśrednia tylko miesiące, które już się zakończyły.",
+          "reading": "Sprzedaż oznacza tu zamówienia złożone przez Ciebie, więc spadek pokazuje mniejsze obroty realizowane przez Ciebie, niekoniecznie mniejsze zakupy klienta. Porównuj miesiąc z tym samym miesiącem poprzedniego roku, a nie z poprzednim miesiącem, bo zmiana względem poprzedniego miesiąca może być sezonowa, i licz się z tym, że po wyjątkowo dobrym miesiącu przyjdzie bardziej typowy. Jedno duże zamówienie może wyróżnić pojedynczy miesiąc.",
+          "actions": "Wybierz jednego klienta u góry strony, aby sprawdzić, czy zmiana wynika z jednego klienta, czy z wielu. Jeśli jeden z Twoich największych klientów wyraźnie odstaje od poprzedniego roku, sprawdź aktywność tego klienta w sklepie i datę ostatniego zamówienia złożonego przez Ciebie, a następnie zadzwoń i zapytaj, czy coś się zmieniło."
+        },
+        "reporting_orders": {
+          "title": "Zamówienia",
+          "what": "Liczba zamówień złożonych przez Ciebie dla wszystkich Twoich klientów lub dla klienta wybranego u góry strony w wybranym okresie.",
+          "period": "Okres wybrany na stronie, z bieżącym miesiącem do końca dnia dzisiejszego.",
+          "caveats": "Liczone są tylko zamówienia złożone przez Ciebie, a anulowane zamówienia są pomijane.",
+          "reading": "Przy niewielu zamówieniach w miesiącu jedno zamówienie więcej lub mniej mocno zmienia wynik względem poprzedniego roku, więc patrz na liczby zamówień, a nie tylko na wartość procentową. Warto odczytywać to razem z danymi „Sprzedaż” i „Średnia wartość zamówienia”, bo mniej, ale większych zamówień może nie zmienić sprzedaży. Spadek przez kilka miesięcy mówi więcej niż jeden miesiąc, ale pokazuje mniej zamówień złożonych przez Ciebie, niekoniecznie mniejsze zakupy klienta."
+        },
+        "reporting_aov": {
+          "title": "Średnia wartość zamówienia",
+          "what": "Sprzedaż w wybranym okresie podzielona przez liczbę zamówień w tym okresie. Wykres pokazuje to samo wyliczenie dla każdego miesiąca.",
+          "period": "Okres wybrany na stronie, z bieżącym miesiącem do końca dnia dzisiejszego.",
+          "caveats": "Wartość za okres to łączna sprzedaż podzielona przez łączną liczbę zamówień, a nie średnia z wartości miesięcznych, więc miesiąc z wieloma zamówieniami waży więcej. To nie jest ta sama wartość co „Średnia wartość zamówienia” na stronie klienta, która zawsze obejmuje bieżący rok. Kreska oznacza, że nie było zamówień.",
+          "reading": "Przy niewielu zamówieniach w miesiącu jedno duże lub małe zamówienie wyznacza średnią, a po skrajnym miesiącu zwykle przychodzi bardziej typowy. Warto sprawdzić, czy liczba zamówień w tym samym czasie wzrosła, bo ta sama sprzedaż rozłożona na więcej zamówień daje niższą średnią.",
+          "actions": "Sama zmiana średniej zwykle nie wymaga działania, a jeśli opiera się na kilku zamówieniach, lepiej nie poruszać jej w rozmowie z klientem."
+        },
+        "reporting_month_to_date": {
+          "title": "Bieżący miesiąc do dziś",
+          "what": "Sprzedaż z zamówień złożonych przez Ciebie od 1. dnia bieżącego miesiąca do końca dnia dzisiejszego wraz z prognozą na cały miesiąc. Pasek pokazuje, jaka część miesiąca już minęła.",
+          "period": "Od 1. dnia bieżącego miesiąca do końca dnia dzisiejszego. Kafelek pojawia się tylko wtedy, gdy wybrany okres obejmuje bieżący miesiąc.",
+          "caveats": "Prognoza zakłada, że sprzedaż utrzyma to samo dzienne tempo: dotychczasowa sprzedaż podzielona przez liczbę minionych dni i pomnożona przez liczbę dni w miesiącu. Na początku miesiąca opiera się na bardzo niewielu dniach i może znacznie odbiegać od rzeczywistości. Dzisiejszy dzień liczy się jako pełny miniony dzień, więc wczesną porą dnia prognoza bywa zaniżona.",
+          "reading": "Prognoza zakłada, że reszta miesiąca przebiegnie tak jak dotychczasowe dni, więc na początku miesiąca opiera się na bardzo niewielu zamówieniach, a jedno duże zamówienie może ją mocno podnieść lub obniżyć. Nie uwzględnia nadchodzących weekendów i świąt, więc traktuj ją jako przybliżoną wskazówkę, dopóki nie minie większa część miesiąca."
+        },
+        "reporting_vs_last_year": {
+          "title": "Zmiana vs poprzedni rok",
+          "what": "Procentowa zmiana wartości ze strony „Raporty” względem tych samych miesięcy poprzedniego roku. Podpowiedzi na wykresie pokazują też zmianę względem poprzedniego miesiąca.",
+          "period": "Na kafelkach ten sam miesiąc z poprzedniego roku jest skracany do tylu dni, ile minęło w bieżącym miesiącu, łącznie z dniem dzisiejszym. Zmiana pokazywana nad każdym miesiącem na wykresach i zmiana w tabeli porównują prognozę bieżącego miesiąca z całym tym samym miesiącem poprzedniego roku. Zmiana względem poprzedniego miesiąca również korzysta z prognozy bieżącego miesiąca.",
+          "caveats": "Część bieżącego miesiąca z poprzedniego roku jest szacowana jako proporcjonalna część całego tamtego miesiąca według liczby dni, a nie wyliczana z zamówień złożonych do tego dnia. Dlatego kafelki i wykres mogą pokazywać różne zmiany dla bieżącego miesiąca. Zmiana nie jest pokazywana, gdy w poprzednim roku nie było sprzedaży do porównania.",
+          "reading": "Porównanie z tymi samymi miesiącami poprzedniego roku uwzględnia sezonowość; porównanie z poprzednim miesiącem – nie. Dla bieżącego miesiąca zmiana opiera się na prognozie lub szacunku, więc do końca miesiąca jest tylko przybliżoną wskazówką. Przy niewielu zamówieniach duża wartość procentowa może wynikać z jednego zamówienia, a wyjątkowo dobry miesiąc w poprzednim roku sprawia, że bieżący rok wygląda słabiej.",
+          "actions": "Jeśli bieżący rok przebiega według wzorca z poprzedniego roku, działanie nie jest potrzebne. Jeśli klient wyraźnie odstaje od poprzedniego roku, a nie wyjaśnia tego jedno duże zamówienie z poprzedniego roku, sprawdź aktywność tego klienta w sklepie i datę ostatniego zamówienia złożonego przez Ciebie, a następnie zadzwoń i zapytaj, czy coś się zmieniło."
+        },
+        "coupon_uses": {
+          "title": "Pozostałe użycia kuponów",
+          "what": "Dla każdego kuponu dostępnego w sklepie: ile razy jeszcze można go użyć w ramach jego limitu, licząc użycia przez wszystkich klientów. „Bez limitu” oznacza, że kupon nie ma limitu użyć.",
+          "period": "Stan na teraz; wygasłe i wykorzystane kupony nie są wyświetlane.",
+          "caveats": "Kupony i liczby ich użyć są takie same dla każdego klienta i nie należą do klienta, którego stronę oglądasz. Kupony zarezerwowane dla konkretnego klienta nie są wyświetlane. Lista jest widoczna tylko wtedy, gdy zainstalowany jest moduł marketingowy.",
+          "actions": "Zacznij od pomocy, która nie obniża ceny, na przykład przygotowania zamówienia, udostępnienia listy lub wysłania katalogu, a kupon zostaw na późniejszy etap, bo częste rabaty mogą z czasem zwiększać wrażliwość klientów na cenę. Zanim zaproponujesz kupon, sprawdź, czy klient ma wynegocjowane ceny, bo kupon mógłby obniżyć cenę poniżej uzgodnionej."
+        }
+      }
     }
   }
 }

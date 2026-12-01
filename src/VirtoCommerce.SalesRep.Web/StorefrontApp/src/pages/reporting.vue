@@ -6,6 +6,8 @@
 
     <p class="sales-rep-reporting__subtitle">{{ t("sales_rep.reporting.subtitle") }}</p>
 
+    <MetricGlossary class="sales-rep-reporting__glossary" page="reporting" />
+
     <VcWidget class="sales-rep-reporting__card">
       <template #header>
         <div class="sales-rep-reporting__card-header">
@@ -48,6 +50,7 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { usePageHead } from "@vc-frontend/core";
+import MetricGlossary from "../components/metric-glossary.vue";
 import ReportingPanel from "../components/reporting-panel.vue";
 import { useReportingQueryParams } from "../composables/useReportingQueryParams";
 import { useSalesRepCustomerOptions } from "../composables/useSalesRepCustomerOptions";
@@ -94,6 +97,10 @@ usePageHead({
 
   &__subtitle {
     @apply -mt-4 text-sm text-neutral-600;
+  }
+
+  &__glossary {
+    @apply -mt-4;
   }
 
   &__card-header {

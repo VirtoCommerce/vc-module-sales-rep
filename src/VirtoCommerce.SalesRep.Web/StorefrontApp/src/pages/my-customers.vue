@@ -4,6 +4,8 @@
       {{ t("sales_rep.my_customers.page.title") }}
     </VcTypography>
 
+    <MetricGlossary class="my-customers__glossary" page="my_customers" />
+
     <div class="my-customers__results">
       <div class="my-customers__search">
         <VcInput
@@ -228,6 +230,7 @@ import { useI18n } from "vue-i18n";
 import { formatStatCount, useModal } from "@vc-frontend/core";
 import CustomerCallAction from "../components/customer-call-action.vue";
 import CustomerCommunicationModal from "../components/customer-communication-modal.vue";
+import MetricGlossary from "../components/metric-glossary.vue";
 import SalesRepRuleAlert from "../components/sales-rep-rule-alert.vue";
 import SalesRepRuleChips from "../components/sales-rep-rule-chips.vue";
 import { useSalesRepColumnSort } from "../composables/useSalesRepColumnSort";
@@ -307,6 +310,10 @@ function changePage(newPage: number): void {
 .my-customers {
   &__title {
     @apply [word-break:break-word];
+  }
+
+  &__glossary {
+    @apply -mt-4;
   }
 
   // Own the search→table spacing (gap-4 = 1rem, matching Orders) instead of the shell's gap-y-5 (1.25rem) between page children.

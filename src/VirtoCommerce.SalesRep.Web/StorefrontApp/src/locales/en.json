@@ -543,6 +543,230 @@
       "footnote": "{from} – {to}, current month to {today}. Sales are net, by order date; cancelled orders are excluded.",
       "footnote_closed": "{from} – {to}. Sales are net, by order date; cancelled orders are excluded.",
       "footnote_upcoming": "This period hasn't started yet."
+    },
+    "metrics": {
+      "ui": {
+        "glossary_button": "What do these figures mean?",
+        "glossary_title": "What the figures mean",
+        "hint_label": "What “{title}” means",
+        "sections": {
+          "what": "What is counted",
+          "period": "Period",
+          "freshness": "How fresh",
+          "caveats": "Keep in mind",
+          "reading": "How to read it",
+          "actions": "What usually helps"
+        }
+      },
+      "entries": {
+        "general": {
+          "title": "How hub figures are counted",
+          "what": "Order, sales and top-seller figures count only the orders you placed yourself, in the current store, for the customers assigned to you, and cart figures count only your own carts. Orders that the customer’s own users or anyone else placed are not included, so the figures show your business with the customer, not everything the customer bought. Cancelled orders and order templates for recurring orders are left out of the figures on the cards, on the Reporting page, in the purchase columns of My customers and in Top sellers; order lists, the activity feed and “My last order” can still show a cancelled order.",
+          "period": "Days, weeks, months and years follow the time zone set on your device, and weeks start on Monday. A period that includes today runs to the end of today. A comparison uses the same days of the earlier period, for example the 1st to the 15th of this month against the 1st to the 15th of last month.",
+          "freshness": "Figures are refreshed each time you open or reload a page. Most order and cart figures are recalculated when one of your orders or carts changes, and by default they are never more than 5 minutes old when the page loads. Tracked customer activity has its own timing, described with each figure.",
+          "caveats": "Amounts are converted into the currency selected in the storefront unless a figure says otherwise, and orders in a currency that is not set up on the platform are left out. Cart figures include only carts in the selected currency. If a page stays open past midnight, reload it so that the periods move to the new day; the Reporting page does this by itself.",
+          "reading": "Most figures rest on a few orders, so one order can move a percentage a long way: look at the number of orders behind a percentage, not only the percentage, and treat a change as unusual only when it is outside the range you normally see. A period that has just started holds few days, and a change against the previous period can be seasonal, so the same time last year is often a better guide. After an unusually good or bad period the next one is usually closer to normal, and figures that move together do not show that one caused the other.",
+          "actions": "Wait to see whether a change holds in the next period before you act on it, and do not present a single good or bad period to a customer as a trend."
+        },
+        "new_orders": {
+          "title": "Orders in “New” status",
+          "what": "The number of orders you placed in the last 7 days that are in the New status now, with their combined order total. The line below shows how many orders you placed in the same 7 days in any status except cancelled.",
+          "period": "The last 7 days including today, from the start of the day 6 days ago to the end of today. There is no comparison with an earlier period.",
+          "caveats": "Orders still in the New status that were placed more than 7 days ago are not counted, although the title suggests all orders in that status. The status is the one an order has now, so an order placed in the last 7 days and already processed is not counted. The card looks for a status named New; if your store uses another name for new orders, the figure is always 0."
+        },
+        "orders_week": {
+          "title": "Orders placed · Week",
+          "what": "The number of orders you placed for your customers this week, with their combined order total below it.",
+          "period": "From Monday of this week to the end of today. The change compares with the same days of last week, from Monday to the same weekday.",
+          "caveats": "The percentage compares the number of orders, not their combined order total. It is hidden when you placed no orders in the same days of last week. On a Monday both weeks have only one day, so the change rests on very few orders.",
+          "reading": "The percentage compares how many orders you placed with the same days of last week, and with so few days one order can turn a rise into a fall. A fall shows that you placed fewer orders, not that your customers bought less: orders their own users place are not counted."
+        },
+        "orders_mtd": {
+          "title": "Orders placed · MTD",
+          "what": "The number of orders you placed for your customers from the 1st of this month, with their combined order total below it.",
+          "period": "From the 1st of this month to the end of today. The change compares with the same days of last month; when last month is shorter, its part ends on its last day.",
+          "caveats": "The percentage compares the number of orders, not their combined order total. It is hidden when you placed no orders in the same days of last month.",
+          "reading": "The percentage compares with the same days of last month, but early in the month both sides rest on very few orders. A fall shows that you placed fewer orders, not that your customers bought less: orders their own users place are not counted. A fall against last month can be seasonal, so check the same month last year on the Reporting page."
+        },
+        "orders_ytd": {
+          "title": "Orders placed · YTD",
+          "what": "The number of orders you placed from January 1 of this year, with their combined order total below it. On a customer’s page, only the orders you placed for that customer are counted.",
+          "period": "From January 1 to the end of today. The change compares with January 1 to the same day of last year.",
+          "caveats": "The percentage compares the number of orders, not their combined order total. It is hidden when you placed no orders in the same days of last year.",
+          "reading": "The percentage compares with the same days of last year, which takes seasons into account, but in the first weeks of the year both sides rest on very few orders. A fall shows that you placed fewer orders, not that your customers bought less: orders their own users place are not counted. An unusually strong last year makes this year look weaker even when nothing has changed.",
+          "actions": "On a customer’s page, if this year stays clearly behind last year after these checks, open the customer’s activity to see whether their users still visit and search the site, then call to ask how they order now and whether anything has changed. Create a follow-up task for what you agree."
+        },
+        "purchased_mtd": {
+          "title": "Purchased · MTD",
+          "what": "The combined order total of the orders you placed for this customer from the 1st of this month. The line below shows this amount as a share of the same total from January 1.",
+          "period": "From the 1st of this month to the end of today; the share compares it with January 1 to the end of today.",
+          "caveats": "Despite the title, the amount includes only orders you placed, not everything the customer bought. On this card the large number is an amount, while on the dashboard’s “Orders placed · MTD” card it is a number of orders. The share is rounded to a whole percent and shows 0% when there were no orders this year.",
+          "reading": "Early in the month the amount is small, and early in the year the share of the year is high, because both periods have only just started. One large order can make a month look strong, and the next month is then usually closer to normal. The amount covers only orders you placed, so a low figure does not show what the customer bought on their own."
+        },
+        "avg_order_value": {
+          "title": "Avg order value",
+          "what": "The combined order total of the orders you placed for this customer from January 1, divided by the number of those orders.",
+          "period": "From January 1 to the end of today.",
+          "caveats": "It shows 0 when you placed no orders for the customer this year. It is not the same figure as the average order value on the Reporting page, which covers the period chosen there.",
+          "reading": "With only a few orders this year, one large or small order sets the average, and an extreme value usually moves back toward normal later. The same total spread over more orders gives a lower average, so it is worth checking whether the number of orders rose at the same time.",
+          "actions": "Usually no action is needed for a change in the average alone, and it is better not to raise a lower average with the customer when it rests on a few orders."
+        },
+        "recent_orders": {
+          "title": "My recent orders",
+          "what": "The latest orders you placed for your customers, or for this customer on a customer’s page, newest first by default. “Total” is the order total as shown on the order, in the currency the order was placed in. On a customer’s page, “Items” is the number of lines in the order.",
+          "period": "All your orders, with no date limit.",
+          "caveats": "The widget shows only a few rows, 5 by default, and can be filtered by status. Cancelled orders can appear here, although the order counts on the cards leave them out. Totals are not converted, so orders in different currencies cannot be added up from this list.",
+          "reading": "A cancelled order can appear in this list, and a cancelled order is not a purchase. Problems such as cancellations tend to add up over time in a business relationship, so several recent cancellations for one customer are worth a closer look.",
+          "actions": "For a customer with recent cancellations, call and ask an open question about what went wrong, pass any product or delivery problem to the team concerned, and create a follow-up task."
+        },
+        "active_carts": {
+          "title": "Active carts",
+          "what": "The total quantity of products selected for checkout in your own main shopping cart for each customer, counting only carts in the selected currency. The line below shows the quantity in the same carts that is not selected for checkout. The bottom line shows the quantity selected for checkout on cart lines added or changed this week.",
+          "period": "The carts as they are now, with no date limit. The bottom line covers cart lines added or changed from Monday of this week to the end of today.",
+          "caveats": "The figure counts product quantities, not carts: one cart holding 3 units of a product shows 3. Carts of the customer’s own users are not included. The bottom line counts only lines that are still in the cart, is not a comparison with last week, and is shown in green even when it is 0.",
+          "reading": "These are items in carts you prepared yourself, not in your customers’ carts, so the figure shows orders you have started rather than customer interest. Items that stay in a cart for weeks, or that the customer buys regularly, often serve as a reorder list rather than a forgotten order, and items not selected for checkout are often set aside on purpose.",
+          "actions": "Before following up, check whether an order with these items has been placed since. If the cart works as a reorder list, a saved list of these items shared with the customer usually fits better than treating the cart as a lost order; if it waits for the customer’s decision, it is worth asking whether someone on their side has to approve it."
+        },
+        "my_customers": {
+          "title": "My customers",
+          "what": "The number of customers (organizations) assigned to you. The line below shows for how many of them you placed at least one order this month, and the bottom line shows how many were assigned to you this month.",
+          "period": "The number of customers is as of now. The two lines below cover the 1st of this month to the end of today.",
+          "freshness": "A new or removed assignment shows the next time the page is opened.",
+          "caveats": "“New customers” means newly assigned to you, not newly registered, and a customer who is unassigned and then assigned again counts as new again. “Ordered this month” counts only orders you placed. The bottom line is shown in green even when it is 0.",
+          "reading": "“Ordered this month” counts the customers you placed an order for, so it does not show who bought on their own, and it is naturally low early in the month. Customers order on very different cycles, so compare each one with their own usual gap between orders before you consider them overdue for their next order. A newly assigned customer has no order history with you yet, so there is nothing to compare with.",
+          "actions": "For a newly assigned customer, an introductory call or message usually fits better than treating the customer as overdue for their next order."
+        },
+        "top_sellers": {
+          "title": "Top sellers",
+          "what": "The products that sold most in the orders you placed, ranked by units by default or by revenue. “Units” is the total quantity ordered, and “Revenue” is the line price multiplied by the quantity, converted into the selected currency.",
+          "period": "From January 1 to the end of today, although the widget does not show the period.",
+          "freshness": "The list is not recalculated when an order changes, so by default it can be up to 5 minutes behind.",
+          "caveats": "Revenue comes from order lines, so it does not include shipping and can differ from order totals. Cancelled lines and cancelled orders are left out. The widget shows 5 products by default and at most 10.",
+          "reading": "With few orders, one large order can put a product at the top of the list, so a high rank does not show that many customers want it."
+        },
+        "overdue_tasks": {
+          "title": "Overdue tasks",
+          "what": "The number of tasks assigned to you that are still open and were due before today.",
+          "period": "Due before the start of today on your device; a task due today is not overdue.",
+          "caveats": "Tasks are counted for you as a person, across all customers and stores. The notice is hidden when there are no overdue tasks. It is available only when the task management module is installed.",
+          "actions": "When several tasks are overdue, it is worth starting with those for customers who recently had a problem, such as a cancelled order, or who are among your largest customers."
+        },
+        "customer_visits": {
+          "title": "Total visits",
+          "what_ga": "The number of times the customer’s users signed in to the storefront, as recorded by Google Analytics. “Last web login” is the time of the most recent sign-in, and the Logins tab and the sign-in rows list the same sign-ins.",
+          "what_platform": "The number of visits by the customer’s users: a visit is usually counted each time a signed-in user opens the site in a new browser tab, and again after signing in or switching to this customer’s account. “Last web login” is the start of the most recent visit, and the Logins tab and the sign-in rows list the same visits.",
+          "period": "“Total visits” and “Last web login” cover all recorded history. The Logins tab on the My activity page follows the period chosen there, this year by default.",
+          "freshness_ga": "New sign-ins can take up to 48 hours to appear.",
+          "freshness_platform": "New visits usually appear within seconds; open or reload the page to see them.",
+          "caveats_ga": "A return visit by a user who is still signed in is not counted, because only sign-ins are recorded. Times in the activity rows are rounded to the hour. Activity marked as a sales rep’s, or made by a rep signed in as the customer, is left out.",
+          "caveats_platform": "Despite the labels “Last web login” and “sign-in”, each one is a visit, not a sign-in; reloading a tab adds no visit, and opening a new tab usually adds one. Visits of reps currently assigned to the customer and sessions in which a rep is signed in as the customer are left out, but a rep who is no longer assigned can appear as the customer. History is kept for 395 days by default, so “Total visits” covers at most that span.",
+          "reading_ga": "More sign-ins than this customer usually makes can point to interest in buying, and a change in how often they come says more than the total. Recent sign-ins can take two days to show, and a user who stays signed in is not counted again. If sign-ins stop for a customer who used to come often, check your recent orders for them and whether their buyer contact changed before you treat it as a warning sign.",
+          "reading_platform": "A new browser tab usually counts as a visit, so compare how often this customer comes with their usual pattern rather than reading the total. More visits than usual can point to interest in buying; if visits stop for a customer who used to come often, check your recent orders for them and whether their buyer contact changed. A rep no longer assigned to the customer can appear as the customer, so check the activity rows before you read a sudden rise as interest.",
+          "actions": "Before contacting the customer, open their product views and searches to see what they looked at. When visits rise, a message about those products or a shared list of them usually helps, and it is better to ask what they need than to assume they are ready to buy. When visits stop for a regular visitor, a short call to check in and a follow-up task are worth considering."
+        },
+        "customer_searches": {
+          "title": "Searches",
+          "what": "Searches the customer’s users submitted from the storefront search box or by scanning a barcode, grouped by search term, with the number of times each term was searched. “Last search term” shows the most recent one.",
+          "period": "On a customer’s page the lists cover January 1 to the end of today and show 5 terms. On the My activity page they follow the period chosen there, this year by default. “Last search term” covers all recorded history.",
+          "freshness_ga": "New searches can take up to 48 hours to appear.",
+          "freshness_platform": "New searches usually appear within seconds; open or reload the page to see them.",
+          "caveats_ga": "The lists are built from a limited number of the most recent or most frequent records, so counts for terms searched long ago or rarely can be lower than the real number. Terms that differ only in capital letters are counted separately. Searches marked as a sales rep’s, or made by a rep signed in as the customer, are left out.",
+          "caveats_platform": "Terms are stored in lower case, so the same word typed with or without capital letters counts as one term, and a term searched twice counts twice. Searches of reps currently assigned to the customer are left out, but a rep who is no longer assigned can appear as the customer. History is kept for 395 days by default.",
+          "reading_ga": "Frequent terms show what the customer’s users look for, in their own words; the same word with different capital letters is listed separately, so add such rows together. A term searched again and again, or several similar terms close together, often means the first searches did not find what they wanted. Recent searches can take two days to show, and this page cannot show which searches returned no results.",
+          "reading_platform": "Frequent terms show what the customer’s users look for, in their own words, and every submitted search counts, so one person repeating a term raises its count. A term searched again and again, or several similar terms one after another in the activity rows, often means the first searches did not find what they wanted. This page cannot show which searches returned no results, and searches by a rep no longer assigned can appear as the customer’s.",
+          "actions": "First check whether you have already placed an order for those products, then search the catalogue yourself for the term, for the spelled-out form of any abbreviation in it, and for any part number with and without separators. If the product is there, send the customer a link or a shared list; if it is not, tell the team that manages the catalogue and offer an alternative."
+        },
+        "customer_product_views": {
+          "title": "Product views",
+          "what": "How many times the customer’s users opened the details page of each product, with the date of the latest view. “Last viewed product” is the most recently viewed one.",
+          "period": "On a customer’s page the lists cover January 1 to the end of today and show 5 products. On the My activity page they follow the period chosen there, this year by default. “Last viewed product” covers all recorded history.",
+          "freshness_ga": "New product views can take up to 48 hours to appear.",
+          "freshness_platform": "New product views usually appear within seconds; open or reload the page to see them.",
+          "caveats_ga": "The lists are built from a limited number of the most recent or most frequent records, so counts for products viewed long ago or rarely can be lower than the real number. Views marked as a sales rep’s, or made by a rep signed in as the customer, are left out.",
+          "caveats_platform": "Views of reps currently assigned to the customer are left out, but a rep who is no longer assigned can appear as the customer. History is kept for 395 days by default.",
+          "reading_ga": "A product viewed again and again, or more often than this customer usually views products, can point to interest in buying, although in business buying a view can also be research for a colleague or a tender. Recent views can take two days to show, and counts for products viewed long ago or rarely can be lower than the real number.",
+          "reading_platform": "A product viewed again and again, or more often than usual, can point to interest in buying, although in business buying a view can also be research for a colleague or a tender. Views by a rep no longer assigned to the customer can appear as the customer’s, so check the activity rows before you read a sudden rise as interest.",
+          "actions": "First check whether you have already placed an order for the viewed products. If not, a message with information on them or a shared list of them usually helps, and it is better to ask what the customer needs than to assume they are ready to buy."
+        },
+        "activity_counts": {
+          "title": "Activity tab counts",
+          "what": "The number next to each tab on the My activity page: orders you placed, customers newly assigned to you, and the customers’ searches, product views and logins in the chosen period. “All” is the sum of the numbers on the other tabs.",
+          "period": "The period chosen on the page: this month, this year (the default) or all time, each up to the end of today. On a customer’s page, only that customer is counted.",
+          "freshness_ga": "Searches, product views and logins can take up to 48 hours to appear.",
+          "freshness_platform": "Searches, product views and visits usually appear within seconds; open or reload the page to see them.",
+          "caveats_ga": "Searches, product views and sign-ins are counted one by one, while the list groups them into rows by hour, so a tab number can be higher than the number of rows. The Orders tab can include cancelled orders, which the order figures on the dashboard leave out. A dash instead of a number means the tracked activity could not be read.",
+          "caveats_platform": "The Logins tab counts visits, which usually start with a new browser tab or a sign-in, not sign-ins alone. The Orders tab can include cancelled orders, which the order figures on the dashboard leave out. A dash instead of a number means the tracked activity could not be read."
+        },
+        "customers_ytd_purchases": {
+          "title": "YTD purchases",
+          "what": "The combined order total of the orders you placed for this customer from January 1, with the number of those orders below it.",
+          "period": "From January 1 to the end of today.",
+          "caveats": "Despite the title, only orders you placed are included, not everything the customer bought. Amounts are converted into the store’s default currency, which can differ from the currency selected in the storefront.",
+          "reading": "This is what you placed for the customer this year, not everything they bought, and with few orders one order changes it a lot. Compare it with “Last year”, which covers the same days of last year. Sorted by this column, the list shows which customers account for most of your business, and a concern at one of them matters more than at a small one.",
+          "actions": "When time is short, call first the customers with the largest amounts here that also give a reason for concern, such as an unusually long gap since your last order or a recent cancellation, and create a follow-up task for each."
+        },
+        "customers_last_year": {
+          "title": "Last year",
+          "what": "The combined order total of the orders you placed for this customer last year, up to the same day as today.",
+          "period": "From January 1 of last year to the end of the same day last year, not the whole of last year.",
+          "caveats": "The title suggests the whole year, but the amount stops at today’s date last year so that it compares with “YTD purchases”. Only orders you placed are included, converted into the store’s default currency.",
+          "reading": "Compared with “YTD purchases”, it shows whether your business with this customer is ahead of or behind the same point last year, which takes seasons into account. With few orders, one order can make the gap look large, and an unusually strong last year makes this year look weaker. Being behind shows that you placed less, not that the customer bought less: orders their own users place are not counted.",
+          "actions": "If this year stays clearly behind last year after these checks, open the customer’s activity to see whether their users still visit and search the site, then call to ask how they order now and whether anything has changed, and create a follow-up task."
+        },
+        "customers_last_order": {
+          "title": "My last order",
+          "what": "The date and number of the most recent order you placed for this customer.",
+          "period": "All your orders, with no date limit.",
+          "caveats": "Orders placed by the customer’s own users or by anyone else are not shown here. The order shown can be a cancelled one, which the purchase columns leave out.",
+          "reading": "This is the last order you placed, not the customer’s last purchase: they may have ordered since on their own. Judge the gap against how often you usually order for this customer: the same gap matters more for a customer you usually order for often than for one you order for rarely, and with only one or two past orders there is no pattern yet. A cancelled order can show here, so check its status.",
+          "actions": "First open the customer’s activity to see whether their users still visit and search the site. If the gap is long for this customer, call or message them and offer to prepare an order with their usual items. You can also send them a saved list, a catalogue or a price list. Create a follow-up task. A coupon, if coupons are available, belongs only at a later stage, after other contact."
+        },
+        "reporting_sales": {
+          "title": "Sales",
+          "what": "The combined order total of the orders you placed for all your customers, or for the customer picked at the top of the page, in the chosen period. The chart shows the same amount for each month.",
+          "period": "The chosen period: this year (the default), the last 6 or 12 months including the current month, or one quarter of this year. The current month runs to the end of today, and months that have not started yet are not counted.",
+          "caveats": "Only orders you placed are included, and cancelled orders are left out. Large amounts are shortened and rounded, for example 1.2K. The chart subtitle averages only the months that have ended.",
+          "reading": "Sales here are what you placed, so a fall shows less business through you, not necessarily less buying by the customer. Compare a month with the same month last year rather than the month before, because a change against the month before can be seasonal, and expect an unusually strong month to be followed by a more normal one. One large order can make a single month stand out.",
+          "actions": "Pick a single customer at the top of the page to see whether a change comes from one customer or from many. If one of your largest customers is clearly behind last year, check their activity on the site and your last order date, then call to ask whether anything has changed."
+        },
+        "reporting_orders": {
+          "title": "Orders",
+          "what": "The number of orders you placed for all your customers, or for the customer picked at the top of the page, in the chosen period.",
+          "period": "The period chosen on the page, with the current month up to the end of today.",
+          "caveats": "Only orders you placed are counted, and cancelled orders are left out.",
+          "reading": "With few orders a month, one order more or less moves the change against last year a lot, so look at the order numbers, not only the percentage. It is worth reading it with Sales and Average order value, because fewer but larger orders can leave sales unchanged. A fall over several months says more than one month, but it shows fewer orders through you, not necessarily less buying by the customer."
+        },
+        "reporting_aov": {
+          "title": "Average order value",
+          "what": "Sales in the chosen period divided by the number of orders in it. The chart shows the same calculation for each month.",
+          "period": "The period chosen on the page, with the current month up to the end of today.",
+          "caveats": "The period figure divides total sales by total orders, not the average of the monthly values, so a month with many orders weighs more. It is not the same figure as “Avg order value” on a customer’s page, which always covers this year. A dash means there were no orders.",
+          "reading": "With few orders in a month, one large or small order sets the average, and an extreme month is usually followed by a more normal one. It is worth checking whether the number of orders rose at the same time, because the same sales spread over more orders give a lower average.",
+          "actions": "Usually no action is needed for a change in the average alone, and it is better not to raise it with a customer when it rests on a few orders."
+        },
+        "reporting_month_to_date": {
+          "title": "Current month to date",
+          "what": "Sales from the orders you placed from the 1st of the current month to the end of today, with a projection for the whole month. The bar shows how much of the month has passed.",
+          "period": "From the 1st of the current month to the end of today. The card appears only when the chosen period includes the current month.",
+          "caveats": "The projection assumes sales continue at the same daily rate: sales so far, divided by the days passed, multiplied by the days in the month. Early in the month it rests on very few days and can be far off. Today counts as a full day passed, so the projection tends to be low early in the day.",
+          "reading": "The projection assumes the rest of the month goes like the days so far, so early in the month it rests on very few orders and one large order can push it far up or down. Weekends and holidays still ahead are not taken into account, so treat it as a rough guide until most of the month has passed."
+        },
+        "reporting_vs_last_year": {
+          "title": "Change vs last year",
+          "what": "The percentage change of a Reporting figure against the same months of last year. The chart tooltips also show the change against the previous month.",
+          "period": "On the cards, last year’s current month is cut to as many days as have passed this month, today included. In the Monthly sales chart and in the table, the current month’s projection is compared with the whole of the same month last year, and in that chart also with the previous month. The Average order value chart compares the current month to date, without a projection.",
+          "caveats": "Last year’s part of the current month is estimated as a share of that whole month by days, not taken from the orders placed up to that day. The cards and the chart can therefore show different changes for the current month. No change is shown when there are no sales last year to compare with.",
+          "reading": "Comparing with the same months of last year takes seasons into account; a comparison with the previous month does not. For the current month the change rests on a projection or an estimate, so it is a rough guide until the month ends. With few orders, a large percentage can come from a single order, and an unusually strong month last year makes this year look weaker.",
+          "actions": "Where this year follows last year’s pattern, no action is needed. Where a customer is clearly behind last year and one large order last year does not explain it, check their activity on the site and your last order date, then call to ask whether anything has changed."
+        },
+        "coupon_uses": {
+          "title": "Coupon uses left",
+          "what": "For each coupon available in the store, how many more times it can be used out of its limit, counting the uses by all customers. “Unlimited” means the coupon has no use limit.",
+          "period": "As of now; expired and used-up coupons are not listed.",
+          "caveats": "The coupons and their use counts are the same for every customer and do not belong to the customer whose page you are on. Coupons reserved for a particular customer are not listed. The list is shown only when the marketing module is installed.",
+          "actions": "Lead with help that does not lower the price, such as preparing an order, sharing a list or sending a catalogue, and keep a coupon for a later step, because frequent discounts can make customers more sensitive to price over time. Before you offer one, check whether the customer has negotiated prices, because a coupon could take the price below what you agreed."
+        }
+      }
     }
   }
 }

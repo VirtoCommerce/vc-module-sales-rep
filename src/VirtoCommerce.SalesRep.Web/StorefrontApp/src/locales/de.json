@@ -543,6 +543,230 @@
       "footnote": "{from} – {to}, laufender Monat bis {today}. Umsatz netto nach Bestelldatum; stornierte Bestellungen sind ausgeschlossen.",
       "footnote_closed": "{from} – {to}. Umsatz netto nach Bestelldatum; stornierte Bestellungen sind ausgeschlossen.",
       "footnote_upcoming": "Dieser Zeitraum hat noch nicht begonnen."
+    },
+    "metrics": {
+      "ui": {
+        "glossary_button": "Was bedeuten diese Zahlen?",
+        "glossary_title": "Was die Zahlen bedeuten",
+        "hint_label": "Was „{title}“ bedeutet",
+        "sections": {
+          "what": "Was gezählt wird",
+          "period": "Zeitraum",
+          "freshness": "Wie aktuell",
+          "caveats": "Zu beachten",
+          "reading": "So lesen Sie die Zahl",
+          "actions": "Was meist hilft"
+        }
+      },
+      "entries": {
+        "general": {
+          "title": "Wie die Zahlen im Hub gezählt werden",
+          "what": "Zahlen zu Bestellungen, Umsatz und Top-Sellern zählen nur die Bestellungen, die Sie selbst im aktuellen Shop für die Ihnen zugewiesenen Kunden aufgegeben haben, und Warenkorbzahlen zählen nur Ihre eigenen Warenkörbe. Bestellungen, die die Nutzenden des Kunden selbst oder andere Personen aufgegeben haben, sind nicht enthalten. Die Zahlen zeigen also Ihr Geschäft mit dem Kunden, nicht alles, was der Kunde gekauft hat. Stornierte Bestellungen und Bestellvorlagen für wiederkehrende Bestellungen sind in keiner Anzahl und keiner Summe enthalten.",
+          "period": "Tage, Wochen, Monate und Jahre richten sich nach der Zeitzone, die auf Ihrem Gerät eingestellt ist, und Wochen beginnen am Montag. Ein Zeitraum, der den heutigen Tag enthält, reicht bis zum Ende des heutigen Tages. Ein Vergleich verwendet dieselben Tage des früheren Zeitraums, zum Beispiel den 1. bis 15. dieses Monats gegenüber dem 1. bis 15. des Vormonats.",
+          "freshness": "Die Zahlen werden jedes Mal aktualisiert, wenn Sie eine Seite öffnen oder neu laden. Die meisten Bestell- und Warenkorbzahlen werden neu berechnet, wenn sich eine Ihrer Bestellungen oder einer Ihrer Warenkörbe ändert, und sind beim Laden der Seite standardmäßig nie älter als 5 Minuten. Für erfasste Kundenaktivität gelten eigene Zeiten, die bei der jeweiligen Zahl beschrieben sind.",
+          "caveats": "Beträge werden in die im Shop ausgewählte Währung umgerechnet, sofern bei einer Zahl nichts anderes steht. Bestellungen in einer Währung, die auf der Plattform nicht eingerichtet ist, werden nicht berücksichtigt. Warenkorbzahlen enthalten nur Warenkörbe in der ausgewählten Währung. Wenn eine Seite über Mitternacht hinaus geöffnet bleibt, laden Sie sie neu, damit die Zeiträume auf den neuen Tag wechseln; die Seite „Berichte“ macht das von selbst.",
+          "reading": "Die meisten Zahlen beruhen auf wenigen Bestellungen, daher kann schon eine Bestellung einen Prozentwert stark verändern. Achten Sie nicht nur auf den Prozentwert, sondern auch auf die Zahl der Bestellungen, auf der er beruht, und sehen Sie eine Veränderung nur dann als ungewöhnlich an, wenn sie außerhalb des Bereichs liegt, den Sie normalerweise sehen. Ein gerade begonnener Zeitraum umfasst nur wenige Tage, und eine Veränderung gegenüber dem vorherigen Zeitraum kann saisonal bedingt sein; derselbe Zeitraum im Vorjahr ist daher oft der bessere Anhaltspunkt. Nach einem ungewöhnlich guten oder schlechten Zeitraum liegt der nächste meist näher am Normalwert, und wenn sich Zahlen gemeinsam bewegen, zeigt das nicht, dass die eine die andere verursacht hat.",
+          "actions": "Warten Sie ab, ob sich eine Veränderung im nächsten Zeitraum bestätigt, bevor Sie handeln, und stellen Sie einen einzelnen guten oder schlechten Zeitraum einem Kunden gegenüber nicht als Trend dar."
+        },
+        "new_orders": {
+          "title": "Bestellungen im Status „New“",
+          "what": "Die Anzahl der Bestellungen, die Sie in den letzten 7 Tagen aufgegeben haben und die jetzt den Status „New“ haben, mit ihrem Gesamtbetrag. Die Zeile darunter zeigt, wie viele Bestellungen Sie in denselben 7 Tagen aufgegeben haben, in jedem Status außer storniert.",
+          "period": "Die letzten 7 Tage einschließlich heute, vom Beginn des Tages vor 6 Tagen bis zum Ende des heutigen Tages. Es gibt keinen Vergleich mit einem früheren Zeitraum.",
+          "caveats": "Bestellungen, die noch den Status „New“ haben, aber vor mehr als 7 Tagen aufgegeben wurden, werden nicht gezählt, obwohl der Titel alle Bestellungen in diesem Status vermuten lässt. Es zählt der Status, den eine Bestellung jetzt hat; eine Bestellung, die in den letzten 7 Tagen aufgegeben und bereits bearbeitet wurde, wird also nicht gezählt. Die Karte sucht nach einem Status mit dem Namen „New“; wenn Ihr Shop für neue Bestellungen einen anderen Namen verwendet, ist die Zahl immer 0."
+        },
+        "orders_week": {
+          "title": "Bestellungen diese Woche",
+          "what": "Die Anzahl der Bestellungen, die Sie diese Woche für Ihre Kunden aufgegeben haben, darunter ihr Gesamtbetrag.",
+          "period": "Von Montag dieser Woche bis zum Ende des heutigen Tages. Die Veränderung vergleicht mit denselben Tagen der Vorwoche, von Montag bis zum gleichen Wochentag.",
+          "caveats": "Der Prozentwert vergleicht die Anzahl der Bestellungen, nicht deren Gesamtbetrag. Er wird ausgeblendet, wenn Sie an denselben Tagen der Vorwoche keine Bestellungen aufgegeben haben. An einem Montag umfassen beide Wochen nur einen Tag, daher beruht die Veränderung auf sehr wenigen Bestellungen.",
+          "reading": "Der Prozentwert vergleicht, wie viele Bestellungen Sie aufgegeben haben, mit denselben Tagen der Vorwoche, und bei so wenigen Tagen kann schon eine Bestellung aus einem Anstieg einen Rückgang machen. Ein Rückgang zeigt, dass Sie weniger Bestellungen aufgegeben haben, nicht dass Ihre Kunden weniger gekauft haben: Bestellungen, die Nutzende Ihrer Kunden selbst aufgeben, werden nicht gezählt."
+        },
+        "orders_mtd": {
+          "title": "Bestellungen seit Monatsbeginn",
+          "what": "Die Anzahl der Bestellungen, die Sie seit dem 1. dieses Monats für Ihre Kunden aufgegeben haben, darunter ihr Gesamtbetrag.",
+          "period": "Vom 1. dieses Monats bis zum Ende des heutigen Tages. Die Veränderung vergleicht mit denselben Tagen des Vormonats; ist der Vormonat kürzer, endet sein Teil an seinem letzten Tag.",
+          "caveats": "Der Prozentwert vergleicht die Anzahl der Bestellungen, nicht deren Gesamtbetrag. Er wird ausgeblendet, wenn Sie an denselben Tagen des Vormonats keine Bestellungen aufgegeben haben.",
+          "reading": "Der Prozentwert vergleicht mit denselben Tagen des Vormonats, aber zu Monatsbeginn beruhen beide Seiten auf sehr wenigen Bestellungen. Ein Rückgang zeigt, dass Sie weniger Bestellungen aufgegeben haben, nicht dass Ihre Kunden weniger gekauft haben: Bestellungen, die Nutzende Ihrer Kunden selbst aufgeben, werden nicht gezählt. Ein Rückgang gegenüber dem Vormonat kann saisonal bedingt sein; prüfen Sie daher auf der Seite „Berichte“ denselben Monat im Vorjahr."
+        },
+        "orders_ytd": {
+          "title": "Bestellungen seit Jahresbeginn",
+          "what": "Die Anzahl der Bestellungen, die Sie seit dem 1. Januar dieses Jahres aufgegeben haben, darunter ihr Gesamtbetrag. Auf der Seite eines Kunden werden nur die Bestellungen gezählt, die Sie für diesen Kunden aufgegeben haben.",
+          "period": "Vom 1. Januar bis zum Ende des heutigen Tages. Die Veränderung vergleicht mit dem Zeitraum vom 1. Januar bis zum gleichen Tag des Vorjahres.",
+          "caveats": "Der Prozentwert vergleicht die Anzahl der Bestellungen, nicht deren Gesamtbetrag. Er wird ausgeblendet, wenn Sie an denselben Tagen des Vorjahres keine Bestellungen aufgegeben haben.",
+          "reading": "Der Prozentwert vergleicht mit denselben Tagen des Vorjahres und berücksichtigt damit saisonale Schwankungen, aber in den ersten Wochen des Jahres beruhen beide Seiten auf sehr wenigen Bestellungen. Ein Rückgang zeigt, dass Sie weniger Bestellungen aufgegeben haben, nicht dass Ihre Kunden weniger gekauft haben: Bestellungen, die Nutzende Ihrer Kunden selbst aufgeben, werden nicht gezählt. Ein ungewöhnlich starkes Vorjahr lässt dieses Jahr schwächer aussehen, auch wenn sich nichts verändert hat.",
+          "actions": "Wenn dieses Jahr auf der Seite eines Kunden nach diesen Prüfungen deutlich hinter dem Vorjahr zurückliegt, öffnen Sie die Aktivität des Kunden und sehen Sie nach, ob die Nutzenden des Kunden den Shop noch besuchen und dort suchen. Rufen Sie dann an und fragen Sie, wie dort jetzt bestellt wird und ob sich etwas geändert hat. Legen Sie für das Vereinbarte eine Follow-up-Aufgabe an."
+        },
+        "purchased_mtd": {
+          "title": "Umsatz seit Monatsbeginn",
+          "what": "Der Gesamtbetrag der Bestellungen, die Sie seit dem 1. dieses Monats für diesen Kunden aufgegeben haben. Die Zeile darunter zeigt diesen Betrag als Anteil am entsprechenden Gesamtbetrag seit dem 1. Januar.",
+          "period": "Vom 1. dieses Monats bis zum Ende des heutigen Tages; der Anteil vergleicht ihn mit dem Zeitraum vom 1. Januar bis zum Ende des heutigen Tages.",
+          "caveats": "Anders als der Titel vermuten lässt, enthält der Betrag nur Bestellungen, die Sie aufgegeben haben, nicht alles, was der Kunde gekauft hat. Auf dieser Karte ist die große Zahl ein Betrag, auf der Dashboard-Karte „Bestellungen seit Monatsbeginn“ dagegen eine Anzahl von Bestellungen. Der Anteil wird auf ganze Prozent gerundet und zeigt 0 %, wenn es in diesem Jahr keine Bestellungen gab.",
+          "reading": "Zu Monatsbeginn ist der Betrag klein und zu Jahresbeginn der Anteil am Jahr hoch, weil beide Zeiträume gerade erst begonnen haben. Eine große Bestellung kann einen Monat stark aussehen lassen; der nächste Monat liegt dann meist näher am Normalwert. Der Betrag umfasst nur Bestellungen, die Sie aufgegeben haben; ein niedriger Wert zeigt also nicht, was der Kunde selbst gekauft hat."
+        },
+        "avg_order_value": {
+          "title": "Durchschn. Bestellwert",
+          "what": "Der Gesamtbetrag der Bestellungen, die Sie seit dem 1. Januar für diesen Kunden aufgegeben haben, geteilt durch die Anzahl dieser Bestellungen.",
+          "period": "Vom 1. Januar bis zum Ende des heutigen Tages.",
+          "caveats": "Der Wert ist 0, wenn Sie in diesem Jahr keine Bestellungen für den Kunden aufgegeben haben. Er ist nicht dieselbe Zahl wie der durchschnittliche Bestellwert auf der Seite „Berichte“, der den dort gewählten Zeitraum abdeckt.",
+          "reading": "Bei nur wenigen Bestellungen in diesem Jahr bestimmt eine einzige große oder kleine Bestellung den Durchschnitt, und ein Extremwert bewegt sich später meist wieder in Richtung Normalwert. Derselbe Gesamtbetrag, verteilt auf mehr Bestellungen, ergibt einen niedrigeren Durchschnitt; es lohnt sich daher zu prüfen, ob die Anzahl der Bestellungen gleichzeitig gestiegen ist.",
+          "actions": "Bei einer Veränderung nur des Durchschnitts ist meist nichts zu tun, und einen niedrigeren Durchschnitt sprechen Sie beim Kunden besser nicht an, wenn er auf wenigen Bestellungen beruht."
+        },
+        "recent_orders": {
+          "title": "Meine aktuellen Bestellungen",
+          "what": "Die neuesten Bestellungen, die Sie für Ihre Kunden oder, auf der Seite eines Kunden, für diesen Kunden aufgegeben haben, standardmäßig die neueste zuerst. „Gesamt“ ist der Bestellbetrag, wie er auf der Bestellung steht, in der Währung, in der die Bestellung aufgegeben wurde. Auf der Seite eines Kunden ist „Artikel“ die Anzahl der Positionen in der Bestellung.",
+          "period": "Alle Ihre Bestellungen, ohne zeitliche Begrenzung.",
+          "caveats": "Das Widget zeigt nur wenige Zeilen, standardmäßig 5, und lässt sich nach Status filtern. Stornierte Bestellungen können hier erscheinen, obwohl die Bestellzahlen auf den Karten sie nicht berücksichtigen. Die Beträge werden nicht umgerechnet, daher lassen sich Bestellungen in verschiedenen Währungen aus dieser Liste nicht zusammenrechnen.",
+          "reading": "Eine stornierte Bestellung kann in dieser Liste erscheinen, und eine stornierte Bestellung ist kein Kauf. Probleme wie Stornierungen summieren sich in einer Geschäftsbeziehung mit der Zeit; mehrere aktuelle Stornierungen bei einem Kunden verdienen daher einen genaueren Blick.",
+          "actions": "Rufen Sie bei einem Kunden mit aktuellen Stornierungen an und fragen Sie offen, was schiefgelaufen ist. Geben Sie Produkt- oder Lieferprobleme an das zuständige Team weiter und legen Sie eine Follow-up-Aufgabe an."
+        },
+        "active_carts": {
+          "title": "Aktive Warenkörbe",
+          "what": "Die Gesamtmenge der Produkte, die in Ihrem eigenen Hauptwarenkorb für jeden Kunden zur Kasse ausgewählt sind, wobei nur Warenkörbe in der ausgewählten Währung gezählt werden. Die Zeile darunter zeigt die Menge in denselben Warenkörben, die nicht zur Kasse ausgewählt ist. Die unterste Zeile zeigt die Menge auf Warenkorbpositionen, die diese Woche hinzugefügt oder geändert wurden.",
+          "period": "Die Warenkörbe in ihrem aktuellen Zustand, ohne zeitliche Begrenzung. Die unterste Zeile umfasst Warenkorbpositionen, die von Montag dieser Woche bis zum Ende des heutigen Tages hinzugefügt oder geändert wurden.",
+          "caveats": "Die Zahl zählt Produktmengen, nicht Warenkörbe: Ein Warenkorb mit 3 Einheiten eines Produkts zeigt 3. Warenkörbe der Nutzenden des Kunden sind nicht enthalten. Die unterste Zeile zählt nur Positionen, die noch im Warenkorb liegen, ist kein Vergleich mit der Vorwoche und wird auch bei 0 grün angezeigt.",
+          "reading": "Das sind Artikel in Warenkörben, die Sie selbst vorbereitet haben, nicht in den Warenkörben Ihrer Kunden. Die Zahl zeigt also Bestellungen, die Sie begonnen haben, und nicht das Interesse der Kunden. Artikel, die wochenlang im Warenkorb liegen oder die der Kunde regelmäßig kauft, dienen oft eher als Nachbestellliste denn als vergessene Bestellung, und Artikel, die nicht zur Kasse ausgewählt sind, wurden oft bewusst zurückgestellt.",
+          "actions": "Prüfen Sie vor dem Nachfassen, ob inzwischen eine Bestellung mit diesen Artikeln aufgegeben wurde. Dient der Warenkorb als Nachbestellliste, passt eine gespeicherte Liste dieser Artikel, die Sie für den Kunden freigeben, meist besser, als den Warenkorb wie eine verlorene Bestellung zu behandeln. Wartet er auf eine Entscheidung des Kunden, lohnt sich die Frage, ob jemand auf Kundenseite ihn genehmigen muss."
+        },
+        "my_customers": {
+          "title": "Meine Kunden",
+          "what": "Die Anzahl der Kunden (Organisationen), die Ihnen zugewiesen sind. Die Zeile darunter zeigt, für wie viele davon Sie in diesem Monat mindestens eine Bestellung aufgegeben haben, und die unterste Zeile, wie viele Ihnen in diesem Monat zugewiesen wurden.",
+          "period": "Die Anzahl der Kunden entspricht dem aktuellen Stand. Die beiden Zeilen darunter umfassen den Zeitraum vom 1. dieses Monats bis zum Ende des heutigen Tages.",
+          "freshness": "Eine neue oder entfernte Zuweisung erscheint beim nächsten Öffnen der Seite.",
+          "caveats": "Mit „neue Kunden“ sind Kunden gemeint, die Ihnen neu zugewiesen wurden, nicht neu registrierte Kunden, und ein Kunde, dessen Zuweisung aufgehoben und der dann erneut zugewiesen wird, zählt wieder als neu. Die Angabe „in diesem Monat bestellt“ zählt nur Bestellungen, die Sie aufgegeben haben. Die unterste Zeile wird auch bei 0 grün angezeigt.",
+          "reading": "Die Angabe „in diesem Monat bestellt“ zählt die Kunden, für die Sie eine Bestellung aufgegeben haben. Sie zeigt also nicht, wer selbst gekauft hat, und ist zu Monatsbeginn naturgemäß niedrig. Kunden bestellen in sehr unterschiedlichen Rhythmen; vergleichen Sie daher jeden Kunden mit dem üblichen Abstand zwischen dessen eigenen Bestellungen, bevor Sie bei einem Kunden die nächste Bestellung als überfällig ansehen. Ein neu zugewiesener Kunde hat noch keine Bestellhistorie mit Ihnen, es gibt also nichts zu vergleichen.",
+          "actions": "Bei einem neu zugewiesenen Kunden passt ein Anruf oder eine Nachricht zum Kennenlernen meist besser, als die nächste Bestellung des Kunden als überfällig zu behandeln."
+        },
+        "top_sellers": {
+          "title": "Top-Seller",
+          "what": "Die Produkte, die sich in den von Ihnen aufgegebenen Bestellungen am meisten verkauft haben, standardmäßig nach Einheiten sortiert oder nach Umsatz. „Einheiten“ ist die insgesamt bestellte Menge, und „Umsatz“ ist der Positionspreis multipliziert mit der Menge, umgerechnet in die ausgewählte Währung.",
+          "period": "Vom 1. Januar bis zum Ende des heutigen Tages, auch wenn das Widget den Zeitraum nicht anzeigt.",
+          "freshness": "Die Liste wird nicht neu berechnet, wenn sich eine Bestellung ändert, und kann daher standardmäßig bis zu 5 Minuten hinterherhinken.",
+          "caveats": "Der Umsatz stammt aus den Bestellpositionen, enthält also keine Versandkosten und kann von den Bestellbeträgen abweichen. Stornierte Positionen und stornierte Bestellungen werden nicht berücksichtigt. Das Widget zeigt standardmäßig 5 Produkte und höchstens 10.",
+          "reading": "Bei wenigen Bestellungen kann eine große Bestellung ein Produkt an die Spitze der Liste bringen; ein hoher Rang zeigt also nicht, dass viele Kunden das Produkt wollen."
+        },
+        "overdue_tasks": {
+          "title": "Überfällige Aufgaben",
+          "what": "Die Anzahl der Ihnen zugewiesenen Aufgaben, die noch offen sind und vor heute fällig waren.",
+          "period": "Fällig vor Beginn des heutigen Tages auf Ihrem Gerät; eine heute fällige Aufgabe ist nicht überfällig.",
+          "caveats": "Aufgaben werden für Sie persönlich gezählt, über alle Kunden und Shops hinweg. Der Hinweis wird ausgeblendet, wenn keine Aufgaben überfällig sind. Er ist nur verfügbar, wenn das Modul für die Aufgabenverwaltung installiert ist.",
+          "actions": "Wenn mehrere Aufgaben überfällig sind, lohnt es sich, mit den Aufgaben für Kunden zu beginnen, bei denen es kürzlich ein Problem gab, etwa eine stornierte Bestellung, oder die zu Ihren größten Kunden gehören."
+        },
+        "customer_visits": {
+          "title": "Besuche insgesamt",
+          "what_ga": "Die Anzahl der Anmeldungen von Nutzenden des Kunden im Shop, wie von Google Analytics erfasst. „Letzte Web-Anmeldung“ ist der Zeitpunkt der letzten Anmeldung, und der Tab „Anmeldungen“ sowie die Zeilen mit Anmeldungen listen dieselben Anmeldungen auf.",
+          "what_platform": "Die Anzahl der Besuche von Nutzenden des Kunden: Ein Besuch wird jedes Mal gezählt, wenn eine angemeldete Person den Shop in einem neuen Browser-Tab öffnet, und erneut nach einer Anmeldung oder einem Wechsel zum Konto dieses Kunden. „Letzte Web-Anmeldung“ ist der Beginn des letzten Besuchs, und der Tab „Anmeldungen“ sowie die Zeilen mit Anmeldungen listen dieselben Besuche auf.",
+          "period": "„Besuche insgesamt“ und „Letzte Web-Anmeldung“ umfassen den gesamten erfassten Verlauf. Der Tab „Anmeldungen“ auf der Seite „Aktivität“ folgt dem dort gewählten Zeitraum, standardmäßig dieses Jahr.",
+          "freshness_ga": "Neue Anmeldungen können bis zu 48 Stunden brauchen, bis sie erscheinen.",
+          "freshness_platform": "Neue Besuche erscheinen meist innerhalb von Sekunden; öffnen Sie die Seite oder laden Sie sie neu, um sie zu sehen.",
+          "caveats_ga": "Ein erneuter Besuch einer Person, die noch angemeldet ist, wird nicht gezählt, weil nur Anmeldungen erfasst werden. Die Zeiten in den Aktivitätszeilen sind auf die Stunde gerundet. Aktivität, die als Aktivität von Vertriebsmitarbeitenden markiert ist oder von Vertriebsmitarbeitenden stammt, die im Namen des Kunden angemeldet sind, wird nicht berücksichtigt.",
+          "caveats_platform": "Trotz der Bezeichnungen „Letzte Web-Anmeldung“ und „Anmeldung“ ist jeder Eintrag ein Besuch, keine Anmeldung; das Neuladen eines Tabs ergibt keinen neuen Besuch, das Öffnen eines neuen Tabs schon. Besuche von Vertriebsmitarbeitenden, die dem Kunden aktuell zugewiesen sind, und Sitzungen, in denen Vertriebsmitarbeitende im Namen des Kunden angemeldet sind, werden nicht berücksichtigt; Vertriebsmitarbeitende, die nicht mehr zugewiesen sind, können jedoch als der Kunde erscheinen. Der Verlauf wird standardmäßig 395 Tage aufbewahrt, daher umfasst „Besuche insgesamt“ höchstens diesen Zeitraum.",
+          "reading_ga": "Mehr Anmeldungen, als bei diesem Kunden üblich sind, können auf Kaufinteresse hindeuten, und eine Veränderung darin, wie oft der Kunde in den Shop kommt, sagt mehr als die Gesamtzahl. Neue Anmeldungen können zwei Tage brauchen, bis sie erscheinen, und eine Person, die angemeldet bleibt, wird nicht erneut gezählt. Wenn die Anmeldungen bei einem Kunden aufhören, der früher oft kam, prüfen Sie Ihre letzten Bestellungen für diesen Kunden und ob sich die Ansprechperson für den Einkauf geändert hat, bevor Sie das als Warnsignal werten.",
+          "reading_platform": "Jeder neue Browser-Tab zählt als Besuch; vergleichen Sie daher, wie oft dieser Kunde kommt, mit dessen üblichem Muster, statt die Gesamtzahl zu lesen. Mehr Besuche als üblich können auf Kaufinteresse hindeuten; wenn die Besuche bei einem Kunden aufhören, der früher oft kam, prüfen Sie Ihre letzten Bestellungen für diesen Kunden und ob sich die Ansprechperson für den Einkauf geändert hat. Vertriebsmitarbeitende, die dem Kunden nicht mehr zugewiesen sind, können als der Kunde erscheinen; prüfen Sie daher die Aktivitätszeilen, bevor Sie einen plötzlichen Anstieg als Interesse deuten.",
+          "actions": "Öffnen Sie vor der Kontaktaufnahme die Produktansichten und Suchanfragen des Kunden, um zu sehen, was angesehen wurde. Wenn die Besuche zunehmen, hilft meist eine Nachricht zu diesen Produkten oder eine freigegebene Liste davon, und es ist besser zu fragen, was gebraucht wird, als von Kaufbereitschaft auszugehen. Wenn bei einem Kunden, der regelmäßig kam, die Besuche aufhören, sind ein kurzer Anruf, um nachzufragen, wie es läuft, und eine Follow-up-Aufgabe eine Überlegung wert."
+        },
+        "customer_searches": {
+          "title": "Suchanfragen",
+          "what": "Suchanfragen, die Nutzende des Kunden über das Suchfeld des Shops oder durch Scannen eines Barcodes abgeschickt haben, gruppiert nach Suchbegriff, mit der Anzahl, wie oft jeder Begriff gesucht wurde. „Letzter Suchbegriff“ zeigt den neuesten.",
+          "period": "Auf der Seite eines Kunden umfassen die Listen den Zeitraum vom 1. Januar bis zum Ende des heutigen Tages und zeigen 5 Begriffe. Auf der Seite „Aktivität“ folgen sie dem dort gewählten Zeitraum, standardmäßig dieses Jahr. „Letzter Suchbegriff“ umfasst den gesamten erfassten Verlauf.",
+          "freshness_ga": "Neue Suchanfragen können bis zu 48 Stunden brauchen, bis sie erscheinen.",
+          "freshness_platform": "Neue Suchanfragen erscheinen meist innerhalb von Sekunden; öffnen Sie die Seite oder laden Sie sie neu, um sie zu sehen.",
+          "caveats_ga": "Die Listen werden aus einer begrenzten Zahl der neuesten oder häufigsten Einträge erstellt; die Zahlen für Begriffe, die vor langer Zeit oder selten gesucht wurden, können daher niedriger sein als in Wirklichkeit. Begriffe, die sich nur in der Groß- und Kleinschreibung unterscheiden, werden getrennt gezählt. Suchanfragen, die als Suchanfragen von Vertriebsmitarbeitenden markiert sind oder von Vertriebsmitarbeitenden stammen, die im Namen des Kunden angemeldet sind, werden nicht berücksichtigt.",
+          "caveats_platform": "Begriffe werden in Kleinbuchstaben gespeichert; dasselbe Wort mit oder ohne Großbuchstaben zählt also als ein Begriff, und ein zweimal gesuchter Begriff zählt zweimal. Suchanfragen von Vertriebsmitarbeitenden, die dem Kunden aktuell zugewiesen sind, werden nicht berücksichtigt; Vertriebsmitarbeitende, die nicht mehr zugewiesen sind, können jedoch als der Kunde erscheinen. Der Verlauf wird standardmäßig 395 Tage aufbewahrt.",
+          "reading_ga": "Häufige Begriffe zeigen in ihren eigenen Worten, wonach die Nutzenden des Kunden suchen; dasselbe Wort mit unterschiedlicher Groß- und Kleinschreibung erscheint in getrennten Zeilen, zählen Sie solche Zeilen also zusammen. Ein Begriff, der immer wieder gesucht wird, oder mehrere ähnliche Begriffe kurz hintereinander bedeuten oft, dass die ersten Suchen nicht das Gewünschte gefunden haben. Neue Suchanfragen können zwei Tage brauchen, bis sie erscheinen, und diese Seite kann nicht zeigen, welche Suchanfragen keine Ergebnisse geliefert haben.",
+          "reading_platform": "Häufige Begriffe zeigen in ihren eigenen Worten, wonach die Nutzenden des Kunden suchen, und jede abgeschickte Suche zählt; wiederholt eine Person einen Begriff, steigt also dessen Zahl. Ein Begriff, der immer wieder gesucht wird, oder mehrere ähnliche Begriffe direkt nacheinander in den Aktivitätszeilen bedeuten oft, dass die ersten Suchen nicht das Gewünschte gefunden haben. Diese Seite kann nicht zeigen, welche Suchanfragen keine Ergebnisse geliefert haben, und Suchanfragen von Vertriebsmitarbeitenden, die nicht mehr zugewiesen sind, können als Suchanfragen des Kunden erscheinen.",
+          "actions": "Prüfen Sie zuerst, ob Sie für diese Produkte bereits eine Bestellung aufgegeben haben, und suchen Sie dann selbst im Katalog nach dem Begriff, nach der ausgeschriebenen Form darin enthaltener Abkürzungen und nach einer eventuellen Artikelnummer mit und ohne Trennzeichen. Ist das Produkt vorhanden, senden Sie dem Kunden einen Link oder eine freigegebene Liste; ist es nicht vorhanden, informieren Sie das Team, das den Katalog pflegt, und bieten Sie eine Alternative an."
+        },
+        "customer_product_views": {
+          "title": "Produktansichten",
+          "what": "Wie oft die Nutzenden des Kunden die Detailseite jedes Produkts geöffnet haben, mit dem Datum des letzten Aufrufs. „Zuletzt angesehenes Produkt“ ist das zuletzt aufgerufene Produkt.",
+          "period": "Auf der Seite eines Kunden umfassen die Listen den Zeitraum vom 1. Januar bis zum Ende des heutigen Tages und zeigen 5 Produkte. Auf der Seite „Aktivität“ folgen sie dem dort gewählten Zeitraum, standardmäßig dieses Jahr. „Zuletzt angesehenes Produkt“ umfasst den gesamten erfassten Verlauf.",
+          "freshness_ga": "Neue Produktansichten können bis zu 48 Stunden brauchen, bis sie erscheinen.",
+          "freshness_platform": "Neue Produktansichten erscheinen meist innerhalb von Sekunden; öffnen Sie die Seite oder laden Sie sie neu, um sie zu sehen.",
+          "caveats_ga": "Die Listen werden aus einer begrenzten Zahl der neuesten oder häufigsten Einträge erstellt; die Zahlen für Produkte, die vor langer Zeit oder selten angesehen wurden, können daher niedriger sein als in Wirklichkeit. Aufrufe, die als Aufrufe von Vertriebsmitarbeitenden markiert sind oder von Vertriebsmitarbeitenden stammen, die im Namen des Kunden angemeldet sind, werden nicht berücksichtigt.",
+          "caveats_platform": "Aufrufe von Vertriebsmitarbeitenden, die dem Kunden aktuell zugewiesen sind, werden nicht berücksichtigt; Vertriebsmitarbeitende, die nicht mehr zugewiesen sind, können jedoch als der Kunde erscheinen. Der Verlauf wird standardmäßig 395 Tage aufbewahrt.",
+          "reading_ga": "Ein Produkt, das immer wieder angesehen wird oder häufiger, als dieser Kunde üblicherweise Produkte ansieht, kann auf Kaufinteresse hindeuten, auch wenn ein Aufruf im geschäftlichen Einkauf ebenso eine Recherche für eine andere Person im Unternehmen oder für eine Ausschreibung sein kann. Neue Aufrufe können zwei Tage brauchen, bis sie erscheinen, und die Zahlen für Produkte, die vor langer Zeit oder selten angesehen wurden, können niedriger sein als in Wirklichkeit.",
+          "reading_platform": "Ein Produkt, das immer wieder oder häufiger als üblich angesehen wird, kann auf Kaufinteresse hindeuten, auch wenn ein Aufruf im geschäftlichen Einkauf ebenso eine Recherche für eine andere Person im Unternehmen oder für eine Ausschreibung sein kann. Aufrufe von Vertriebsmitarbeitenden, die dem Kunden nicht mehr zugewiesen sind, können als Aufrufe des Kunden erscheinen; prüfen Sie daher die Aktivitätszeilen, bevor Sie einen plötzlichen Anstieg als Interesse deuten.",
+          "actions": "Prüfen Sie zuerst, ob Sie für die angesehenen Produkte bereits eine Bestellung aufgegeben haben. Falls nicht, hilft meist eine Nachricht mit Informationen zu diesen Produkten oder eine freigegebene Liste davon, und es ist besser zu fragen, was der Kunde braucht, als von Kaufbereitschaft auszugehen."
+        },
+        "activity_counts": {
+          "title": "Zahlen auf den Aktivitäts-Tabs",
+          "what": "Die Zahl neben jedem Tab auf der Seite „Aktivität“: Bestellungen, die Sie aufgegeben haben, Kunden, die Ihnen neu zugewiesen wurden, sowie die Suchanfragen, Produktansichten und Anmeldungen der Kunden im gewählten Zeitraum. „Alle“ ist die Summe der Zahlen auf den anderen Tabs.",
+          "period": "Der auf der Seite gewählte Zeitraum: dieser Monat, dieses Jahr (Standard) oder der gesamte Zeitraum, jeweils bis zum Ende des heutigen Tages. Auf der Seite eines Kunden wird nur dieser Kunde gezählt.",
+          "freshness_ga": "Suchanfragen, Produktansichten und Anmeldungen können bis zu 48 Stunden brauchen, bis sie erscheinen.",
+          "freshness_platform": "Suchanfragen, Produktansichten und Besuche erscheinen meist innerhalb von Sekunden; öffnen Sie die Seite oder laden Sie sie neu, um sie zu sehen.",
+          "caveats_ga": "Suchanfragen, Produktansichten und Anmeldungen werden einzeln gezählt, während die Liste sie stundenweise zu Zeilen zusammenfasst; die Zahl auf einem Tab kann daher höher sein als die Anzahl der Zeilen. Der Tab „Bestellungen“ kann stornierte Bestellungen enthalten, die die Bestellzahlen im Dashboard nicht berücksichtigen. Ein Strich statt einer Zahl bedeutet, dass die erfasste Aktivität nicht gelesen werden konnte.",
+          "caveats_platform": "Der Tab „Anmeldungen“ zählt Besuche, die mit jedem neuen Browser-Tab oder jeder Anmeldung beginnen, nicht nur Anmeldungen. Der Tab „Bestellungen“ kann stornierte Bestellungen enthalten, die die Bestellzahlen im Dashboard nicht berücksichtigen. Ein Strich statt einer Zahl bedeutet, dass die erfasste Aktivität nicht gelesen werden konnte."
+        },
+        "customers_ytd_purchases": {
+          "title": "Jahresumsatz",
+          "what": "Der Gesamtbetrag der Bestellungen, die Sie seit dem 1. Januar für diesen Kunden aufgegeben haben, darunter die Anzahl dieser Bestellungen.",
+          "period": "Vom 1. Januar bis zum Ende des heutigen Tages.",
+          "caveats": "Anders als der Titel vermuten lässt, sind nur Bestellungen enthalten, die Sie aufgegeben haben, nicht alles, was der Kunde gekauft hat. Die Beträge werden in die Standardwährung des Shops umgerechnet, die von der im Shop ausgewählten Währung abweichen kann.",
+          "reading": "Das sind die Bestellungen, die Sie in diesem Jahr für den Kunden aufgegeben haben, nicht alles, was der Kunde gekauft hat, und bei wenigen Bestellungen verändert schon eine Bestellung den Wert stark. Vergleichen Sie ihn mit „Letztes Jahr“, das dieselben Tage des Vorjahres umfasst. Nach dieser Spalte sortiert zeigt die Liste, auf welche Kunden der größte Teil Ihres Geschäfts entfällt, und ein Grund zur Sorge bei einem davon wiegt schwerer als bei einem kleinen Kunden.",
+          "actions": "Wenn die Zeit knapp ist, rufen Sie zuerst die Kunden mit den höchsten Beträgen in dieser Spalte an, bei denen es zudem einen Grund zur Sorge gibt, etwa einen ungewöhnlich langen Abstand seit Ihrer letzten Bestellung oder eine kürzliche Stornierung, und legen Sie für jeden eine Follow-up-Aufgabe an."
+        },
+        "customers_last_year": {
+          "title": "Letztes Jahr",
+          "what": "Der Gesamtbetrag der Bestellungen, die Sie im letzten Jahr für diesen Kunden aufgegeben haben, bis zum selben Kalendertag wie heute.",
+          "period": "Vom 1. Januar des Vorjahres bis zum Ende desselben Tages im Vorjahr, nicht das gesamte Vorjahr.",
+          "caveats": "Der Titel lässt das ganze Jahr vermuten, aber der Betrag endet beim heutigen Datum im Vorjahr, damit er mit „Jahresumsatz“ vergleichbar ist. Es sind nur Bestellungen enthalten, die Sie aufgegeben haben, umgerechnet in die Standardwährung des Shops.",
+          "reading": "Im Vergleich mit „Jahresumsatz“ zeigt der Wert, ob Ihr Geschäft mit diesem Kunden vor oder hinter dem gleichen Zeitpunkt des Vorjahres liegt; saisonale Schwankungen sind damit berücksichtigt. Bei wenigen Bestellungen kann eine Bestellung den Abstand groß erscheinen lassen, und ein ungewöhnlich starkes Vorjahr lässt dieses Jahr schwächer aussehen. Ein Rückstand zeigt, dass Sie für den Kunden weniger bestellt haben, nicht dass der Kunde weniger gekauft hat: Bestellungen, die Nutzende des Kunden selbst aufgeben, werden nicht gezählt.",
+          "actions": "Wenn dieses Jahr nach diesen Prüfungen deutlich hinter dem Vorjahr zurückliegt, öffnen Sie die Aktivität des Kunden und sehen Sie nach, ob die Nutzenden des Kunden den Shop noch besuchen und dort suchen. Rufen Sie dann an, fragen Sie, wie dort jetzt bestellt wird und ob sich etwas geändert hat, und legen Sie eine Follow-up-Aufgabe an."
+        },
+        "customers_last_order": {
+          "title": "Meine letzte Bestellung",
+          "what": "Datum und Nummer der letzten Bestellung, die Sie für diesen Kunden aufgegeben haben.",
+          "period": "Alle Ihre Bestellungen, ohne zeitliche Begrenzung.",
+          "caveats": "Bestellungen, die die Nutzenden des Kunden selbst oder andere Personen aufgegeben haben, werden hier nicht angezeigt. Die angezeigte Bestellung kann storniert sein; die Umsatzspalten berücksichtigen stornierte Bestellungen nicht.",
+          "reading": "Das ist die letzte Bestellung, die Sie aufgegeben haben, nicht der letzte Kauf des Kunden: Der Kunde hat seitdem möglicherweise selbst bestellt. Beurteilen Sie den Abstand danach, wie oft Sie für diesen Kunden üblicherweise bestellen: Derselbe Abstand wiegt bei einem Kunden, für den Sie üblicherweise oft bestellen, schwerer als bei einem, für den Sie selten bestellen, und bei nur einer oder zwei früheren Bestellungen gibt es noch kein Muster. Hier kann eine stornierte Bestellung erscheinen; prüfen Sie daher ihren Status.",
+          "actions": "Öffnen Sie zuerst die Aktivität des Kunden und sehen Sie nach, ob die Nutzenden des Kunden den Shop noch besuchen und dort suchen. Ist der Abstand für diesen Kunden lang, rufen Sie an oder schreiben Sie eine Nachricht und bieten Sie an, eine Bestellung mit den üblichen Artikeln vorzubereiten. Sie können dem Kunden auch eine gespeicherte Liste, einen Katalog oder eine Preisliste senden. Legen Sie eine Follow-up-Aufgabe an. Ein Gutschein, falls Gutscheine verfügbar sind, gehört erst in eine spätere Phase, nach anderen Kontakten."
+        },
+        "reporting_sales": {
+          "title": "Umsatz",
+          "what": "Der Gesamtbetrag der Bestellungen, die Sie im gewählten Zeitraum für alle Ihre Kunden oder für den oben auf der Seite ausgewählten Kunden aufgegeben haben. Das Diagramm zeigt denselben Betrag für jeden Monat.",
+          "period": "Der gewählte Zeitraum: dieses Jahr (Standard), die letzten 6 oder 12 Monate einschließlich des laufenden Monats oder ein Quartal dieses Jahres. Der laufende Monat reicht bis zum Ende des heutigen Tages, und Monate, die noch nicht begonnen haben, werden nicht gezählt.",
+          "caveats": "Es sind nur Bestellungen enthalten, die Sie aufgegeben haben, und stornierte Bestellungen werden nicht berücksichtigt. Große Beträge werden gekürzt und gerundet, zum Beispiel 1,2K. Der Untertitel des Diagramms bildet den Durchschnitt nur aus den abgeschlossenen Monaten.",
+          "reading": "Der Umsatz hier stammt aus den Bestellungen, die Sie aufgegeben haben; ein Rückgang zeigt also weniger Geschäft über Sie, nicht unbedingt, dass der Kunde weniger kauft. Vergleichen Sie einen Monat lieber mit demselben Monat im Vorjahr als mit dem Vormonat, denn eine Veränderung gegenüber dem Vormonat kann saisonal bedingt sein, und rechnen Sie damit, dass auf einen ungewöhnlich starken Monat ein normalerer folgt. Eine große Bestellung kann einen einzelnen Monat herausstechen lassen.",
+          "actions": "Wählen Sie oben auf der Seite einen einzelnen Kunden aus, um zu sehen, ob eine Veränderung von einem Kunden oder von vielen kommt. Liegt einer Ihrer größten Kunden deutlich hinter dem Vorjahr, prüfen Sie dessen Aktivität im Shop und das Datum Ihrer letzten Bestellung und rufen Sie dann an, um zu fragen, ob sich etwas geändert hat."
+        },
+        "reporting_orders": {
+          "title": "Bestellungen",
+          "what": "Die Anzahl der Bestellungen, die Sie im gewählten Zeitraum für alle Ihre Kunden oder für den oben auf der Seite ausgewählten Kunden aufgegeben haben.",
+          "period": "Der auf der Seite gewählte Zeitraum, wobei der laufende Monat bis zum Ende des heutigen Tages reicht.",
+          "caveats": "Es werden nur Bestellungen gezählt, die Sie aufgegeben haben, und stornierte Bestellungen werden nicht berücksichtigt.",
+          "reading": "Bei wenigen Bestellungen pro Monat verändert schon eine Bestellung mehr oder weniger die Veränderung gegenüber dem Vorjahr stark; achten Sie daher auf die Anzahl der Bestellungen, nicht nur auf den Prozentwert. Es lohnt sich, die Zahl zusammen mit „Umsatz“ und „Durchschnittlicher Bestellwert“ zu lesen, denn weniger, aber größere Bestellungen können den Umsatz unverändert lassen. Ein Rückgang über mehrere Monate sagt mehr als ein einzelner Monat, zeigt aber weniger Bestellungen über Sie, nicht unbedingt, dass der Kunde weniger kauft."
+        },
+        "reporting_aov": {
+          "title": "Durchschnittlicher Bestellwert",
+          "what": "Der Umsatz im gewählten Zeitraum geteilt durch die Anzahl der Bestellungen in diesem Zeitraum. Das Diagramm zeigt dieselbe Berechnung für jeden Monat.",
+          "period": "Der auf der Seite gewählte Zeitraum, wobei der laufende Monat bis zum Ende des heutigen Tages reicht.",
+          "caveats": "Der Wert für den Zeitraum teilt den Gesamtumsatz durch die Gesamtzahl der Bestellungen und ist nicht der Durchschnitt der Monatswerte; ein Monat mit vielen Bestellungen fällt daher stärker ins Gewicht. Er ist nicht dieselbe Zahl wie „Durchschn. Bestellwert“ auf der Seite eines Kunden, der immer dieses Jahr abdeckt. Ein Strich bedeutet, dass es keine Bestellungen gab.",
+          "reading": "Bei wenigen Bestellungen in einem Monat bestimmt eine einzige große oder kleine Bestellung den Durchschnitt, und auf einen extremen Monat folgt meist ein normalerer. Es lohnt sich zu prüfen, ob die Anzahl der Bestellungen gleichzeitig gestiegen ist, denn derselbe Umsatz, verteilt auf mehr Bestellungen, ergibt einen niedrigeren Durchschnitt.",
+          "actions": "Bei einer Veränderung nur des Durchschnitts ist meist nichts zu tun, und Sie sprechen sie bei einem Kunden besser nicht an, wenn sie auf wenigen Bestellungen beruht."
+        },
+        "reporting_month_to_date": {
+          "title": "Laufender Monat bis heute",
+          "what": "Der Umsatz aus den Bestellungen, die Sie vom 1. des laufenden Monats bis zum Ende des heutigen Tages aufgegeben haben, mit einer Prognose für den ganzen Monat. Der Balken zeigt, wie viel vom Monat vergangen ist.",
+          "period": "Vom 1. des laufenden Monats bis zum Ende des heutigen Tages. Die Karte erscheint nur, wenn der gewählte Zeitraum den laufenden Monat enthält.",
+          "caveats": "Die Prognose geht davon aus, dass der Umsatz im gleichen Tagestempo weitergeht: bisheriger Umsatz geteilt durch die vergangenen Tage, multipliziert mit den Tagen des Monats. Zu Monatsbeginn beruht sie auf sehr wenigen Tagen und kann weit danebenliegen. Der heutige Tag zählt als voller vergangener Tag, daher fällt die Prognose früh am Tag tendenziell zu niedrig aus.",
+          "reading": "Die Prognose geht davon aus, dass der Rest des Monats so verläuft wie die bisherigen Tage. Zu Monatsbeginn beruht sie daher auf sehr wenigen Bestellungen, und eine große Bestellung kann sie weit nach oben oder unten treiben. Noch bevorstehende Wochenenden und Feiertage werden nicht berücksichtigt; nehmen Sie die Prognose daher nur als groben Anhaltspunkt, bis der größte Teil des Monats vergangen ist."
+        },
+        "reporting_vs_last_year": {
+          "title": "Veränderung ggü. Vorjahr",
+          "what": "Die prozentuale Veränderung einer Kennzahl auf der Seite „Berichte“ gegenüber denselben Monaten des Vorjahres. Die Tooltips im Diagramm zeigen außerdem die Veränderung gegenüber dem Vormonat.",
+          "period": "Auf den Karten wird der laufende Monat des Vorjahres auf so viele Tage gekürzt, wie in diesem Monat vergangen sind, den heutigen Tag eingeschlossen. Die Veränderung, die in den Diagrammen über jedem Monat angezeigt wird, und die Veränderung in der Tabelle vergleichen die Prognose für den laufenden Monat mit dem gesamten gleichen Monat des Vorjahres. Auch die Veränderung gegenüber dem Vormonat verwendet die Prognose für den laufenden Monat.",
+          "caveats": "Der Vorjahresteil des laufenden Monats wird als Anteil am gesamten Monat nach Tagen geschätzt und nicht aus den bis zu diesem Tag aufgegebenen Bestellungen ermittelt. Karten und Diagramm können daher für den laufenden Monat unterschiedliche Veränderungen zeigen. Wenn es im Vorjahr keinen Umsatz zum Vergleich gibt, wird keine Veränderung angezeigt.",
+          "reading": "Der Vergleich mit denselben Monaten des Vorjahres berücksichtigt saisonale Schwankungen, ein Vergleich mit dem Vormonat nicht. Für den laufenden Monat beruht die Veränderung auf einer Prognose oder einer Schätzung und ist daher bis zum Monatsende nur ein grober Anhaltspunkt. Bei wenigen Bestellungen kann ein hoher Prozentwert von einer einzigen Bestellung stammen, und ein ungewöhnlich starker Monat im Vorjahr lässt dieses Jahr schwächer aussehen.",
+          "actions": "Wo dieses Jahr dem Muster des Vorjahres folgt, ist nichts zu tun. Wo ein Kunde deutlich hinter dem Vorjahr zurückliegt und eine einzelne große Bestellung im Vorjahr das nicht erklärt, prüfen Sie dessen Aktivität im Shop und das Datum Ihrer letzten Bestellung und rufen Sie dann an, um zu fragen, ob sich etwas geändert hat."
+        },
+        "coupon_uses": {
+          "title": "Verbleibende Gutscheineinlösungen",
+          "what": "Für jeden im Shop verfügbaren Gutschein, wie oft er im Rahmen seines Limits noch eingelöst werden kann, wobei die Einlösungen aller Kunden mitzählen. „Unbegrenzt“ bedeutet, dass der Gutschein kein Einlösungslimit hat.",
+          "period": "Aktueller Stand; abgelaufene und aufgebrauchte Gutscheine werden nicht aufgeführt.",
+          "caveats": "Die Gutscheine und ihre Einlösungszahlen sind für alle Kunden gleich und gehören nicht zu dem Kunden, dessen Seite Sie gerade ansehen. Gutscheine, die für einen bestimmten Kunden reserviert sind, werden nicht aufgeführt. Die Liste wird nur angezeigt, wenn das Marketing-Modul installiert ist.",
+          "actions": "Beginnen Sie mit Unterstützung, die den Preis nicht senkt, etwa eine Bestellung vorbereiten, eine Liste freigeben oder einen Katalog senden, und heben Sie einen Gutschein für einen späteren Schritt auf, denn häufige Rabatte können Kunden mit der Zeit preisempfindlicher machen. Prüfen Sie, bevor Sie einen Gutschein anbieten, ob der Kunde ausgehandelte Preise hat, denn ein Gutschein könnte den Preis unter das Vereinbarte senken."
+        }
+      }
     }
   }
 }

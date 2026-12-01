@@ -102,6 +102,17 @@ describe("ReportingPanel", () => {
     });
   });
 
+  it("explains each KPI tile with its own dictionary entry", () => {
+    const tiles = mountPanel().findAllComponents({ name: "ReportingKpiTile" });
+
+    expect(tiles.map((tile) => tile.props("metric"))).toEqual([
+      "reporting_sales",
+      "reporting_orders",
+      "reporting_aov",
+      "reporting_month_to_date",
+    ]);
+  });
+
   it("shows both charts loading while a new period loads", () => {
     state.loading.value = true;
 

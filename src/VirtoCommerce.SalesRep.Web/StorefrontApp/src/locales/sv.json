@@ -543,6 +543,230 @@
       "footnote": "{from} – {to}, innevarande månad till och med {today}. Försäljningen redovisas netto, per orderdatum; annullerade order ingår inte.",
       "footnote_closed": "{from} – {to}. Försäljningen redovisas netto, per orderdatum; annullerade order ingår inte.",
       "footnote_upcoming": "Den här perioden har inte börjat än."
+    },
+    "metrics": {
+      "ui": {
+        "glossary_button": "Vad betyder de här siffrorna?",
+        "glossary_title": "Vad siffrorna betyder",
+        "hint_label": "Vad ”{title}” betyder",
+        "sections": {
+          "what": "Vad som räknas",
+          "period": "Tidsperiod",
+          "freshness": "Hur aktuellt",
+          "caveats": "Tänk på",
+          "reading": "Så läser du siffran",
+          "actions": "Vad som brukar hjälpa"
+        }
+      },
+      "entries": {
+        "general": {
+          "title": "Så räknas siffrorna i hubben",
+          "what": "Siffror för order, försäljning och bästsäljare räknar bara de order som du själv har lagt, i den aktuella butiken, för de kunder som är tilldelade dig. Kundvagnssiffror räknar bara dina egna kundvagnar. Order som kundens egna användare eller någon annan har lagt ingår inte, så siffrorna visar dina affärer med kunden, inte allt som kunden har köpt. Annullerade order och ordermallar för återkommande order utelämnas från alla antal och summor.",
+          "period": "Dagar, veckor, månader och år följer tidszonen som är inställd på din enhet, och veckor börjar på måndag. En period som innefattar i dag sträcker sig till slutet av i dag. En jämförelse använder samma dagar i den tidigare perioden, till exempel den 1–15 denna månad jämfört med den 1–15 förra månaden.",
+          "freshness": "Siffrorna uppdateras varje gång du öppnar eller laddar om en sida. De flesta order- och kundvagnssiffror räknas om när någon av dina order eller kundvagnar ändras, och som standard är de aldrig mer än 5 minuter gamla när sidan laddas. Spårad kundaktivitet uppdateras i sin egen takt, som beskrivs vid varje siffra.",
+          "caveats": "Belopp räknas om till den valuta som är vald i webbutiken om inte en siffra anger något annat, och order i en valuta som inte är konfigurerad på plattformen utelämnas. Kundvagnssiffror omfattar bara kundvagnar i den valda valutan. Om en sida är öppen efter midnatt behöver du ladda om den så att perioderna flyttas till den nya dagen; sidan ”Rapporter” gör det automatiskt.",
+          "reading": "De flesta siffror bygger på ett fåtal order, så en enda order kan flytta en procentsats långt. Titta därför inte bara på procentsatsen utan också på antalet order bakom den, och betrakta en förändring som ovanlig bara när den ligger utanför det intervall du normalt ser. En period som just har börjat innehåller få dagar, och en förändring mot föregående period kan vara säsongsbetingad, så samma tid förra året är ofta en bättre vägledning. Efter en ovanligt bra eller dålig period brukar nästa ligga närmare det normala, och siffror som rör sig tillsammans visar inte att den ena orsakade den andra.",
+          "actions": "Vänta och se om en förändring håller i sig under nästa period innan du agerar på den, och presentera inte en enskild bra eller dålig period för en kund som en trend."
+        },
+        "new_orders": {
+          "title": "Order med status ”New”",
+          "what": "Antalet order som du har lagt de senaste 7 dagarna och som nu har statusen ”New”, med deras sammanlagda ordersumma. Raden under visar hur många order du har lagt under samma 7 dagar med valfri status utom annullerad.",
+          "period": "De senaste 7 dagarna inklusive i dag, från början av dagen för 6 dagar sedan till slutet av i dag. Det finns ingen jämförelse med en tidigare period.",
+          "caveats": "Order som fortfarande har statusen ”New” men lades för mer än 7 dagar sedan räknas inte, även om rubriken antyder alla order med den statusen. Det är orderns nuvarande status som gäller, så en order som lades under de senaste 7 dagarna och redan har behandlats räknas inte. Kortet letar efter en status med namnet ”New”; om din butik använder ett annat namn för nya order är siffran alltid 0."
+        },
+        "orders_week": {
+          "title": "Order denna vecka",
+          "what": "Antalet order som du har lagt för dina kunder den här veckan, med deras sammanlagda ordersumma under.",
+          "period": "Från måndag den här veckan till slutet av i dag. Förändringen jämförs med samma dagar förra veckan, från måndag till samma veckodag.",
+          "caveats": "Procentsatsen jämför antalet order, inte deras sammanlagda ordersumma. Den döljs när du inte lade några order under samma dagar förra veckan. På en måndag har båda veckorna bara en dag, så förändringen bygger på mycket få order.",
+          "reading": "Procentsatsen jämför hur många order du har lagt med samma dagar förra veckan, och med så få dagar kan en enda order vända en ökning till en minskning. En minskning visar att du har lagt färre order, inte att dina kunder har köpt mindre: order som kundernas egna användare lägger räknas inte."
+        },
+        "orders_mtd": {
+          "title": "Order hittills denna månad",
+          "what": "Antalet order som du har lagt för dina kunder sedan den 1:a denna månad, med deras sammanlagda ordersumma under.",
+          "period": "Från den 1:a denna månad till slutet av i dag. Förändringen jämförs med samma dagar förra månaden; när förra månaden är kortare slutar dess del på dess sista dag.",
+          "caveats": "Procentsatsen jämför antalet order, inte deras sammanlagda ordersumma. Den döljs när du inte lade några order under samma dagar förra månaden.",
+          "reading": "Procentsatsen jämförs med samma dagar förra månaden, men tidigt i månaden bygger båda sidor på mycket få order. En minskning visar att du har lagt färre order, inte att dina kunder har köpt mindre: order som kundernas egna användare lägger räknas inte. En minskning mot förra månaden kan vara säsongsbetingad, så kontrollera samma månad förra året på sidan ”Rapporter”."
+        },
+        "orders_ytd": {
+          "title": "Order hittills i år",
+          "what": "Antalet order som du har lagt sedan den 1 januari i år, med deras sammanlagda ordersumma under. På en kunds sida räknas bara de order som du har lagt för den kunden.",
+          "period": "Från den 1 januari till slutet av i dag. Förändringen jämförs med perioden från den 1 januari till samma dag förra året.",
+          "caveats": "Procentsatsen jämför antalet order, inte deras sammanlagda ordersumma. Den döljs när du inte lade några order under samma dagar förra året.",
+          "reading": "Procentsatsen jämförs med samma dagar förra året, vilket tar hänsyn till säsonger, men under årets första veckor bygger båda sidor på mycket få order. En minskning visar att du har lagt färre order, inte att dina kunder har köpt mindre: order som kundernas egna användare lägger räknas inte. Ett ovanligt starkt förra år får i år att se svagare ut även när ingenting har förändrats.",
+          "actions": "Om i år fortfarande ligger klart under förra året på en kunds sida när du har gjort de här kontrollerna, öppna kundens aktivitet för att se om kundens användare fortfarande besöker webbplatsen och söker där. Ring sedan och fråga hur de beställer nu och om något har förändrats. Skapa en uppföljningsuppgift för det ni kommer överens om."
+        },
+        "purchased_mtd": {
+          "title": "Köp hittills denna månad",
+          "what": "Den sammanlagda ordersumman för de order som du har lagt för den här kunden sedan den 1:a denna månad. Raden under visar beloppet som en andel av samma summa sedan den 1 januari.",
+          "period": "Från den 1:a denna månad till slutet av i dag; andelen jämför beloppet med perioden från den 1 januari till slutet av i dag.",
+          "caveats": "Trots rubriken omfattar beloppet bara order som du har lagt, inte allt som kunden har köpt. På det här kortet är den stora siffran ett belopp, medan den på instrumentpanelens kort ”Order hittills denna månad” är ett antal order. Andelen avrundas till hela procent och visar 0 % när det inte har funnits några order i år.",
+          "reading": "Tidigt i månaden är beloppet litet, och tidigt på året är andelen av året hög, eftersom båda perioderna nyss har börjat. En enda stor order kan få en månad att se stark ut, och nästa månad brukar då ligga närmare det normala. Beloppet omfattar bara order som du har lagt, så en låg siffra visar inte vad kunden har köpt på egen hand."
+        },
+        "avg_order_value": {
+          "title": "Genomsnittligt ordervärde",
+          "what": "Den sammanlagda ordersumman för de order som du har lagt för den här kunden sedan den 1 januari, delad med antalet sådana order.",
+          "period": "Från den 1 januari till slutet av i dag.",
+          "caveats": "Den visar 0 när du inte har lagt några order för kunden i år. Det är inte samma siffra som det genomsnittliga ordervärdet på sidan ”Rapporter”, som omfattar den period som har valts där.",
+          "reading": "Med bara några få order i år avgör en enda stor eller liten order genomsnittet, och ett extremvärde brukar senare gå tillbaka mot det normala. Samma summa fördelad på fler order ger ett lägre genomsnitt, så det är värt att kontrollera om antalet order ökade samtidigt.",
+          "actions": "Oftast behövs ingen åtgärd när bara genomsnittet förändras, och det är bättre att inte ta upp ett lägre genomsnitt med kunden när det bygger på några få order."
+        },
+        "recent_orders": {
+          "title": "Mina senaste ordrar",
+          "what": "De senaste order som du har lagt för dina kunder, eller för den här kunden på en kunds sida, som standard med den nyaste först. ”Totalt” är ordersumman så som den visas på ordern, i den valuta som ordern lades i. På en kunds sida är ”Artiklar” antalet rader i ordern.",
+          "period": "Alla dina order, utan datumgräns.",
+          "caveats": "Widgeten visar bara några rader, 5 som standard, och kan filtreras på status. Annullerade order kan visas här, även om orderantalen på korten utelämnar dem. Summorna räknas inte om, så order i olika valutor kan inte läggas ihop utifrån den här listan.",
+          "reading": "En annullerad order kan visas i den här listan, och en annullerad order är inget köp. Problem som annulleringar brukar samlas över tid i en affärsrelation, så flera nya annulleringar för en och samma kund är värda en närmare titt.",
+          "actions": "Om en kund har nya annulleringar, ring och ställ en öppen fråga om vad som gick fel. Skicka vidare eventuella produkt- eller leveransproblem till berört team och skapa en uppföljningsuppgift."
+        },
+        "active_carts": {
+          "title": "Aktiva kundvagnar",
+          "what": "Den totala kvantiteten produkter som är valda för kassan i din egen huvudkundvagn för varje kund, där bara kundvagnar i den valda valutan räknas. Raden under visar den kvantitet i samma kundvagnar som inte är vald för kassan. Den nedersta raden visar kvantiteten på kundvagnsrader som har lagts till eller ändrats den här veckan.",
+          "period": "Kundvagnarna som de ser ut nu, utan datumgräns. Den nedersta raden omfattar kundvagnsrader som har lagts till eller ändrats från måndag den här veckan till slutet av i dag.",
+          "caveats": "Siffran räknar produktkvantiteter, inte kundvagnar: en kundvagn med 3 enheter av en produkt visar 3. Kundvagnar som tillhör kundens egna användare ingår inte. Den nedersta raden räknar bara rader som fortfarande finns i kundvagnen, är ingen jämförelse med förra veckan och visas i grönt även när den är 0.",
+          "reading": "Det här är artiklar i kundvagnar som du själv har förberett, inte i dina kunders kundvagnar, så siffran visar order som du har påbörjat snarare än kundintresse. Artiklar som ligger kvar i en kundvagn i veckor, eller som kunden köper regelbundet, fungerar ofta som en lista för återbeställning snarare än som en bortglömd order. Artiklar som inte är valda för kassan har ofta lagts åt sidan med avsikt.",
+          "actions": "Innan du följer upp, kontrollera om en order med de här artiklarna har lagts sedan dess. Om kundvagnen fungerar som en lista för återbeställning passar det oftast bättre att spara artiklarna i en lista och dela den med kunden än att behandla kundvagnen som en förlorad order. Om kundvagnen väntar på kundens beslut är det värt att fråga om någon hos kunden måste godkänna den."
+        },
+        "my_customers": {
+          "title": "Mina kunder",
+          "what": "Antalet kunder (organisationer) som är tilldelade dig. Raden under visar för hur många av dem du har lagt minst en order den här månaden, och den nedersta raden visar hur många som har tilldelats dig den här månaden.",
+          "period": "Antalet kunder gäller just nu. De två raderna under omfattar perioden från den 1:a denna månad till slutet av i dag.",
+          "freshness": "En ny eller borttagen tilldelning syns nästa gång sidan öppnas.",
+          "caveats": "Raden ”nya kunder” betyder kunder som nyligen har tilldelats dig, inte nyregistrerade kunder. En kund vars tilldelning tas bort och som sedan tilldelas igen räknas som ny igen. Raden ”beställde denna månad” räknar bara order som du har lagt. Den nedersta raden visas i grönt även när den är 0.",
+          "reading": "Raden ”beställde denna månad” räknar de kunder som du har lagt en order för, så den visar inte vilka som har köpt på egen hand, och den är naturligt låg tidigt i månaden. Kunder beställer i mycket olika takt, så jämför varje kund med kundens eget vanliga intervall mellan order innan du anser att kunden är sen med nästa order. En nyligen tilldelad kund har ingen orderhistorik med dig än, så det finns inget att jämföra med.",
+          "actions": "För en nyligen tilldelad kund passar ett introduktionssamtal eller ett introduktionsmeddelande oftast bättre än att behandla kunden som sen med nästa order."
+        },
+        "top_sellers": {
+          "title": "Topp säljare",
+          "what": "De produkter som har sålt mest i de order som du har lagt, rangordnade efter enheter som standard eller efter intäkter. ”Enheter” är den totala beställda kvantiteten, och ”Intäkter” är radpriset multiplicerat med kvantiteten, omräknat till den valda valutan.",
+          "period": "Från den 1 januari till slutet av i dag, även om widgeten inte visar perioden.",
+          "freshness": "Listan räknas inte om när en order ändras, så som standard kan den ligga upp till 5 minuter efter.",
+          "caveats": "Intäkterna kommer från orderrader, så de omfattar inte frakt och kan skilja sig från ordersummorna. Annullerade rader och annullerade order utelämnas. Widgeten visar 5 produkter som standard och högst 10.",
+          "reading": "Med få order kan en enda stor order placera en produkt överst i listan, så en hög placering visar inte att många kunder vill ha den."
+        },
+        "overdue_tasks": {
+          "title": "Försenade uppgifter",
+          "what": "Antalet uppgifter som är tilldelade dig, som fortfarande är öppna och som förföll före i dag.",
+          "period": "Förfallodatum före början av i dag enligt din enhet; en uppgift som förfaller i dag är inte försenad.",
+          "caveats": "Uppgifter räknas för dig som person, för alla kunder och butiker. Meddelandet döljs när det inte finns några försenade uppgifter. Det är bara tillgängligt när modulen för uppgiftshantering är installerad.",
+          "actions": "När flera uppgifter är försenade är det värt att börja med dem som gäller kunder som nyligen har haft ett problem, till exempel en annullerad order, eller som hör till dina största kunder."
+        },
+        "customer_visits": {
+          "title": "Totalt antal besök",
+          "what_ga": "Antalet gånger som kundens användare har loggat in i webbutiken, enligt Google Analytics. ”Senaste webbinloggning” är tidpunkten för den senaste inloggningen, och fliken ”Inloggningar” och inloggningsraderna listar samma inloggningar.",
+          "what_platform": "Antalet besök från kundens användare. Ett besök räknas varje gång en inloggad användare öppnar webbplatsen i en ny webbläsarflik, och igen efter inloggning eller byte till den här kundens konto. ”Senaste webbinloggning” är början på det senaste besöket, och fliken ”Inloggningar” och inloggningsraderna listar samma besök.",
+          "period": "”Totalt antal besök” och ”Senaste webbinloggning” omfattar hela den registrerade historiken. Fliken ”Inloggningar” på sidan ”Aktivitet” följer den period som har valts där, i år som standard.",
+          "freshness_ga": "Det kan ta upp till 48 timmar innan nya inloggningar visas.",
+          "freshness_platform": "Nya besök visas oftast inom några sekunder; öppna eller ladda om sidan för att se dem.",
+          "caveats_ga": "Ett återbesök av en användare som fortfarande är inloggad räknas inte, eftersom bara inloggningar registreras. Tiderna i aktivitetsraderna avrundas till timmen. Aktivitet som är markerad som en säljares, eller som har gjorts av en säljare som är inloggad som kunden, utelämnas.",
+          "caveats_platform": "Trots etiketterna ”Senaste webbinloggning” och ”inloggning” är var och en ett besök, inte en inloggning. Att ladda om en flik lägger inte till något besök, men att öppna en ny flik gör det. Besök från säljare som för närvarande är tilldelade kunden och sessioner där en säljare är inloggad som kunden utelämnas, men en säljare som inte längre är tilldelad kunden kan visas som kunden. Historiken sparas i 395 dagar som standard, så ”Totalt antal besök” omfattar högst den tiden.",
+          "reading_ga": "Fler inloggningar än den här kunden brukar ha kan tyda på köpintresse, och en förändring i hur ofta kunden kommer säger mer än totalen. Det kan ta två dagar innan nya inloggningar visas, och en användare som förblir inloggad räknas inte igen. Om inloggningarna upphör för en kund som brukade komma ofta, kontrollera dina senaste order för kunden och om kundens inköpskontakt har bytts ut innan du ser det som ett varningstecken.",
+          "reading_platform": "Varje ny webbläsarflik räknas som ett besök, så jämför hur ofta den här kunden kommer med kundens vanliga mönster i stället för att läsa totalen. Fler besök än vanligt kan tyda på köpintresse. Om besöken upphör för en kund som brukade komma ofta, kontrollera dina senaste order för kunden och om kundens inköpskontakt har bytts ut. En säljare som inte längre är tilldelad kunden kan visas som kunden, så kontrollera aktivitetsraderna innan du tolkar en plötslig ökning som intresse.",
+          "actions": "Innan du kontaktar kunden, öppna kundens produktvisningar och sökningar för att se vad användarna tittade på. När besöken ökar brukar ett meddelande om de produkterna eller en delad lista med dem hjälpa, och det är bättre att fråga vad kunden behöver än att anta att kunden är redo att köpa. När besöken upphör för en regelbunden besökare kan ett kort samtal för att höra hur det går och en uppföljningsuppgift vara värda att överväga."
+        },
+        "customer_searches": {
+          "title": "Sökningar",
+          "what": "Sökningar som kundens användare har gjort i webbutikens sökruta eller genom att skanna en streckkod, grupperade efter sökterm, med antalet gånger varje term har sökts. ”Senaste sökterm” visar den senaste termen.",
+          "period": "På en kunds sida omfattar listorna perioden från den 1 januari till slutet av i dag och visar 5 termer. På sidan ”Aktivitet” följer de den period som har valts där, i år som standard. ”Senaste sökterm” omfattar hela den registrerade historiken.",
+          "freshness_ga": "Det kan ta upp till 48 timmar innan nya sökningar visas.",
+          "freshness_platform": "Nya sökningar visas oftast inom några sekunder; öppna eller ladda om sidan för att se dem.",
+          "caveats_ga": "Listorna bygger på ett begränsat antal av de senaste eller vanligaste posterna, så antalen för termer som söktes för länge sedan eller sällan kan vara lägre än det verkliga antalet. Termer som bara skiljer sig åt i versaler räknas separat. Sökningar som är markerade som en säljares, eller som har gjorts av en säljare som är inloggad som kunden, utelämnas.",
+          "caveats_platform": "Termer sparas med gemener, så samma ord skrivet med eller utan versaler räknas som en term, och en term som söks två gånger räknas två gånger. Sökningar från säljare som för närvarande är tilldelade kunden utelämnas, men en säljare som inte längre är tilldelad kunden kan visas som kunden. Historiken sparas i 395 dagar som standard.",
+          "reading_ga": "Vanliga termer visar vad kundens användare letar efter, med deras egna ord. Samma ord med olika versaler listas separat, så lägg ihop sådana rader. En term som söks om och om igen, eller flera liknande termer tätt efter varandra, betyder ofta att de första sökningarna inte hittade det som användarna ville ha. Det kan ta två dagar innan nya sökningar visas, och den här sidan kan inte visa vilka sökningar som inte gav några resultat.",
+          "reading_platform": "Vanliga termer visar vad kundens användare letar efter, med deras egna ord. Varje skickad sökning räknas, så en person som upprepar en term höjer dess antal. En term som söks om och om igen, eller flera liknande termer efter varandra i aktivitetsraderna, betyder ofta att de första sökningarna inte hittade det som användarna ville ha. Den här sidan kan inte visa vilka sökningar som inte gav några resultat, och sökningar från en säljare som inte längre är tilldelad kunden kan visas som kundens.",
+          "actions": "Kontrollera först om du redan har lagt en order för de produkterna. Sök sedan själv i katalogen efter termen, efter den fullständiga formen av eventuella förkortningar i den och efter eventuellt artikelnummer med och utan avgränsare. Om produkten finns där, skicka kunden en länk eller en delad lista; om den inte finns, meddela teamet som ansvarar för katalogen och erbjud ett alternativ."
+        },
+        "customer_product_views": {
+          "title": "Produktvisningar",
+          "what": "Hur många gånger kundens användare har öppnat detaljsidan för varje produkt, med datumet för den senaste visningen. ”Senast visade produkt” är den produkt som visades senast.",
+          "period": "På en kunds sida omfattar listorna perioden från den 1 januari till slutet av i dag och visar 5 produkter. På sidan ”Aktivitet” följer de den period som har valts där, i år som standard. ”Senast visade produkt” omfattar hela den registrerade historiken.",
+          "freshness_ga": "Det kan ta upp till 48 timmar innan nya produktvisningar visas.",
+          "freshness_platform": "Nya produktvisningar visas oftast inom några sekunder; öppna eller ladda om sidan för att se dem.",
+          "caveats_ga": "Listorna bygger på ett begränsat antal av de senaste eller vanligaste posterna, så antalen för produkter som visades för länge sedan eller sällan kan vara lägre än det verkliga antalet. Visningar som är markerade som en säljares, eller som har gjorts av en säljare som är inloggad som kunden, utelämnas.",
+          "caveats_platform": "Visningar från säljare som för närvarande är tilldelade kunden utelämnas, men en säljare som inte längre är tilldelad kunden kan visas som kunden. Historiken sparas i 395 dagar som standard.",
+          "reading_ga": "En produkt som visas om och om igen, eller oftare än den här kunden brukar visa produkter, kan tyda på köpintresse. Vid företagsinköp kan en visning dock också vara efterforskningar åt en kollega eller inför en upphandling. Det kan ta två dagar innan nya visningar visas, och antalen för produkter som visades för länge sedan eller sällan kan vara lägre än det verkliga antalet.",
+          "reading_platform": "En produkt som visas om och om igen, eller oftare än vanligt, kan tyda på köpintresse. Vid företagsinköp kan en visning dock också vara efterforskningar åt en kollega eller inför en upphandling. Visningar från en säljare som inte längre är tilldelad kunden kan visas som kundens, så kontrollera aktivitetsraderna innan du tolkar en plötslig ökning som intresse.",
+          "actions": "Kontrollera först om du redan har lagt en order för de visade produkterna. Om inte brukar ett meddelande med information om dem eller en delad lista med dem hjälpa, och det är bättre att fråga vad kunden behöver än att anta att kunden är redo att köpa."
+        },
+        "activity_counts": {
+          "title": "Antal på aktivitetsflikarna",
+          "what": "Siffran bredvid varje flik på sidan ”Aktivitet”: order som du har lagt, kunder som nyligen har tilldelats dig samt kundernas sökningar, produktvisningar och inloggningar under den valda perioden. ”Alla” är summan av siffrorna på de andra flikarna.",
+          "period": "Den period som har valts på sidan: denna månad, i år (standard) eller hela perioden, i samtliga fall till slutet av i dag. På en kunds sida räknas bara den kunden.",
+          "freshness_ga": "Det kan ta upp till 48 timmar innan sökningar, produktvisningar och inloggningar visas.",
+          "freshness_platform": "Sökningar, produktvisningar och besök visas oftast inom några sekunder; öppna eller ladda om sidan för att se dem.",
+          "caveats_ga": "Sökningar, produktvisningar och inloggningar räknas en och en, medan listan grupperar dem i rader per timme, så siffran på en flik kan vara högre än antalet rader. Fliken ”Beställningar” kan innehålla annullerade order, som ordersiffrorna på instrumentpanelen utelämnar. Ett streck i stället för en siffra betyder att den spårade aktiviteten inte kunde läsas.",
+          "caveats_platform": "Fliken ”Inloggningar” räknar besök, som börjar med varje ny webbläsarflik eller inloggning, inte bara inloggningar. Fliken ”Beställningar” kan innehålla annullerade order, som ordersiffrorna på instrumentpanelen utelämnar. Ett streck i stället för en siffra betyder att den spårade aktiviteten inte kunde läsas."
+        },
+        "customers_ytd_purchases": {
+          "title": "Köp hittills",
+          "what": "Den sammanlagda ordersumman för de order som du har lagt för den här kunden sedan den 1 januari, med antalet sådana order under.",
+          "period": "Från den 1 januari till slutet av i dag.",
+          "caveats": "Trots rubriken ingår bara order som du har lagt, inte allt som kunden har köpt. Beloppen räknas om till butikens standardvaluta, som kan skilja sig från den valuta som är vald i webbutiken.",
+          "reading": "Det här är summan av de order som du har lagt för kunden i år, inte allt som kunden har köpt, och med få order ändrar en enda order den mycket. Jämför med ”Förra året”, som omfattar samma dagar förra året. Sorterad efter den här kolumnen visar listan vilka kunder som står för större delen av dina affärer, och ett orosmoment hos en av dem väger tyngre än hos en liten kund.",
+          "actions": "När tiden är knapp, ring först de kunder som har de största beloppen här och som också ger anledning till oro, till exempel ett ovanligt långt uppehåll sedan din senaste order eller en ny annullering. Skapa en uppföljningsuppgift för var och en."
+        },
+        "customers_last_year": {
+          "title": "Förra året",
+          "what": "Den sammanlagda ordersumman för de order som du lade för den här kunden förra året, fram till samma dag som i dag.",
+          "period": "Från den 1 januari förra året till slutet av samma dag förra året, inte hela förra året.",
+          "caveats": "Rubriken antyder hela året, men beloppet slutar vid dagens datum förra året så att det kan jämföras med ”Köp hittills”. Bara order som du har lagt ingår, omräknade till butikens standardvaluta.",
+          "reading": "Jämfört med ”Köp hittills” visar beloppet om dina affärer med den här kunden ligger före eller efter samma tidpunkt förra året, vilket tar hänsyn till säsonger. Med få order kan en enda order få skillnaden att se stor ut, och ett ovanligt starkt förra år får i år att se svagare ut. Att ligga efter visar att du har lagt order för mindre, inte att kunden har köpt mindre: order som kundens egna användare lägger räknas inte.",
+          "actions": "Om i år fortfarande ligger klart under förra året när du har gjort de här kontrollerna, öppna kundens aktivitet för att se om kundens användare fortfarande besöker webbplatsen och söker där. Ring sedan och fråga hur de beställer nu och om något har förändrats, och skapa en uppföljningsuppgift."
+        },
+        "customers_last_order": {
+          "title": "Min senaste order",
+          "what": "Datum och nummer för den senaste order som du har lagt för den här kunden.",
+          "period": "Alla dina order, utan datumgräns.",
+          "caveats": "Order som kundens egna användare eller någon annan har lagt visas inte här. Den order som visas kan vara annullerad, och annullerade order utelämnas i köpkolumnerna.",
+          "reading": "Det här är den senaste order som du har lagt, inte kundens senaste köp: kunden kan ha beställt på egen hand sedan dess. Bedöm uppehållet utifrån hur ofta du brukar lägga order för den här kunden. Samma uppehåll betyder mer för en kund som du brukar lägga order för ofta än för en som du lägger order för sällan, och med bara en eller två tidigare order finns det inget mönster än. En annullerad order kan visas här, så kontrollera dess status.",
+          "actions": "Öppna först kundens aktivitet för att se om kundens användare fortfarande besöker webbplatsen och söker där. Om uppehållet är långt för den här kunden, ring eller skicka ett meddelande och erbjud dig att förbereda en order med kundens vanliga artiklar. Du kan också skicka kunden en sparad lista, en katalog eller en prislista. Skapa en uppföljningsuppgift. En kupong, om kuponger finns, hör hemma först i ett senare skede, efter annan kontakt."
+        },
+        "reporting_sales": {
+          "title": "Försäljning",
+          "what": "Den sammanlagda ordersumman för de order som du har lagt för alla dina kunder, eller för den kund som har valts högst upp på sidan, under den valda perioden. Diagrammet visar samma belopp för varje månad.",
+          "period": "Den valda perioden: innevarande år (standard), de senaste 6 eller 12 månaderna inklusive innevarande månad, eller ett kvartal i år. Innevarande månad räknas till slutet av i dag, och månader som inte har börjat än räknas inte.",
+          "caveats": "Bara order som du har lagt ingår, och annullerade order utelämnas. Stora belopp förkortas och avrundas, till exempel 1,2 tn. Diagrammets underrubrik beräknar genomsnittet bara för avslutade månader.",
+          "reading": "Försäljningen här är det som du har lagt, så en minskning visar mindre affärer via dig, inte nödvändigtvis att kunden köper mindre. Jämför en månad med samma månad förra året snarare än med månaden före, eftersom en förändring mot månaden före kan vara säsongsbetingad. Räkna med att en ovanligt stark månad följs av en mer normal. En enda stor order kan få en enskild månad att sticka ut.",
+          "actions": "Välj en enskild kund högst upp på sidan för att se om en förändring kommer från en kund eller från många. Om en av dina största kunder ligger klart under förra året, kontrollera kundens aktivitet på webbplatsen och datumet för din senaste order. Ring sedan och fråga om något har förändrats."
+        },
+        "reporting_orders": {
+          "title": "Order",
+          "what": "Antalet order som du har lagt för alla dina kunder, eller för den kund som har valts högst upp på sidan, under den valda perioden.",
+          "period": "Den period som har valts på sidan, med innevarande månad till slutet av i dag.",
+          "caveats": "Bara order som du har lagt räknas, och annullerade order utelämnas.",
+          "reading": "Med få order per månad flyttar en order mer eller mindre förändringen mot förra året mycket, så titta på antalet order, inte bara på procentsatsen. Det är värt att läsa siffran tillsammans med ”Försäljning” och ”Genomsnittligt ordervärde”, eftersom färre men större order kan lämna försäljningen oförändrad. En minskning under flera månader säger mer än en enda månad, men den visar färre order via dig, inte nödvändigtvis att kunden köper mindre."
+        },
+        "reporting_aov": {
+          "title": "Genomsnittligt ordervärde",
+          "what": "Försäljningen under den valda perioden delad med antalet order under perioden. Diagrammet visar samma beräkning för varje månad.",
+          "period": "Den period som har valts på sidan, med innevarande månad till slutet av i dag.",
+          "caveats": "Periodens siffra delar den totala försäljningen med det totala antalet order och är inte ett genomsnitt av månadsvärdena, så en månad med många order väger tyngre. Det är inte samma siffra som ”Genomsnittligt ordervärde” på en kunds sida, som alltid omfattar i år. Ett streck betyder att det inte fanns några order.",
+          "reading": "Med få order under en månad avgör en enda stor eller liten order genomsnittet, och en extrem månad följs oftast av en mer normal. Det är värt att kontrollera om antalet order ökade samtidigt, eftersom samma försäljning fördelad på fler order ger ett lägre genomsnitt.",
+          "actions": "Oftast behövs ingen åtgärd när bara genomsnittet förändras, och det är bättre att inte ta upp det med en kund när det bygger på några få order."
+        },
+        "reporting_month_to_date": {
+          "title": "Innevarande månad hittills",
+          "what": "Försäljningen från de order som du har lagt från den 1:a innevarande månad till slutet av i dag, med en prognos för hela månaden. Stapeln visar hur stor del av månaden som har gått.",
+          "period": "Från den 1:a innevarande månad till slutet av i dag. Kortet visas bara när den valda perioden innefattar innevarande månad.",
+          "caveats": "Prognosen förutsätter att försäljningen fortsätter i samma takt per dag: försäljningen hittills delas med antalet dagar som har gått och multipliceras med antalet dagar i månaden. Tidigt i månaden bygger den på mycket få dagar och kan slå långt fel. I dag räknas som en hel dag som har gått, så prognosen brukar bli för låg tidigt på dagen.",
+          "reading": "Prognosen förutsätter att resten av månaden går som dagarna hittills, så tidigt i månaden bygger den på mycket få order och en enda stor order kan driva den långt upp eller ner. Veckoslut och helgdagar som återstår tas inte med i beräkningen, så se prognosen som en grov vägledning tills större delen av månaden har gått."
+        },
+        "reporting_vs_last_year": {
+          "title": "Förändring vs förra året",
+          "what": "Den procentuella förändringen för en siffra på sidan ”Rapporter” jämfört med samma månader förra året. Diagrammets verktygstips visar också förändringen mot föregående månad.",
+          "period": "På korten begränsas samma månad förra året till lika många dagar som har gått hittills denna månad, i dag inräknat. Förändringen som visas ovanför varje månad i diagrammen och förändringen i tabellen jämför innevarande månads prognos med hela samma månad förra året. Förändringen mot föregående månad använder också innevarande månads prognos.",
+          "caveats": "Förra årets del av innevarande månad uppskattas som en andel av hela den månaden utifrån antalet dagar och hämtas inte från de order som lades fram till den dagen. Korten och diagrammet kan därför visa olika förändringar för innevarande månad. Ingen förändring visas när det inte finns någon försäljning förra året att jämföra med.",
+          "reading": "En jämförelse med samma månader förra året tar hänsyn till säsonger, men en jämförelse med föregående månad gör det inte. För innevarande månad bygger förändringen på en prognos eller en uppskattning, så den är en grov vägledning tills månaden är slut. Med få order kan en stor procentsats komma från en enda order, och en ovanligt stark månad förra året får i år att se svagare ut.",
+          "actions": "Där i år följer förra årets mönster behövs ingen åtgärd. Där en kund ligger klart under förra året och en enda stor order förra året inte förklarar det, kontrollera kundens aktivitet på webbplatsen och datumet för din senaste order. Ring sedan och fråga om något har förändrats."
+        },
+        "coupon_uses": {
+          "title": "Återstående kuponganvändningar",
+          "what": "För varje kupong som finns i butiken: hur många gånger till den kan användas inom sin gräns, med alla kunders användningar inräknade. ”Obegränsad” betyder att kupongen inte har någon användningsgräns.",
+          "period": "Just nu; utgångna och förbrukade kuponger listas inte.",
+          "caveats": "Kupongerna och deras användningsantal är desamma för alla kunder och tillhör inte den kund vars sida du är på. Kuponger som är reserverade för en viss kund listas inte. Listan visas bara när marknadsföringsmodulen är installerad.",
+          "actions": "Börja med hjälp som inte sänker priset, till exempel att förbereda en order, dela en lista eller skicka en katalog, och spara kupongen till ett senare steg, eftersom täta rabatter med tiden kan göra kunder mer priskänsliga. Innan du erbjuder en kupong, kontrollera om kunden har förhandlade priser, eftersom en kupong skulle kunna sänka priset under det ni har avtalat."
+        }
+      }
     }
   }
 }
