@@ -4,12 +4,16 @@ import { SalesRepCustomerActivitySummaryDocument } from "../api/graphql/types";
 import { HUB_FETCH_POLICY } from "../constants";
 import { useSalesRepHubQuery } from "./useSalesRepHubQuery";
 import type { SalesRepCustomerActivitySummaryType } from "../types";
+import type { WatchQueryFetchPolicy } from "@apollo/client/core";
 import type { MaybeRefOrGetter } from "vue";
 
 // An unauthorized organizationId nulls the whole field; unavailable analytics is `isAnalyticsAvailable: false`
 // with the GA fields null/0 and `createdOn` (DB data) intact — never an error.
 // Lifetime: no period, so visitsCount counts every visit.
-export function useSalesRepCustomerActivitySummary(organizationId: MaybeRefOrGetter<string>) {
+export function useSalesRepCustomerActivitySummary(
+  organizationId: MaybeRefOrGetter<string>,
+  fetchPolicy: WatchQueryFetchPolicy = HUB_FETCH_POLICY,
+) {
   const variables = computed(() => ({
     organizationId: toValue(organizationId),
     // storeId scopes the analytics data and resolves lastViewedProduct's tracked code.
@@ -18,7 +22,7 @@ export function useSalesRepCustomerActivitySummary(organizationId: MaybeRefOrGet
   }));
 
   const { result, loading, error, onError } = useSalesRepHubQuery(SalesRepCustomerActivitySummaryDocument, variables, {
-    fetchPolicy: HUB_FETCH_POLICY,
+    fetchPolicy,
   });
 
   onError((err) => {

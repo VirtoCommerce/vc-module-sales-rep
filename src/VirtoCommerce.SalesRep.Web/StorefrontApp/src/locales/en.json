@@ -561,7 +561,7 @@
       "entries": {
         "general": {
           "title": "How hub figures are counted",
-          "what": "Order, sales and top-seller figures count only the orders you placed yourself, in the current store, for the customers assigned to you, and cart figures count only your own carts. Orders that the customer’s own users or anyone else placed are not included, so the figures show your business with the customer, not everything the customer bought. Cancelled orders and order templates for recurring orders are left out of all counts and totals.",
+          "what": "Order, sales and top-seller figures count only the orders you placed yourself, in the current store, for the customers assigned to you, and cart figures count only your own carts. Orders that the customer’s own users or anyone else placed are not included, so the figures show your business with the customer, not everything the customer bought. Cancelled orders and order templates for recurring orders are left out of the figures on the cards, on the Reporting page, in the purchase columns of My customers and in Top sellers; order lists, the activity feed and “My last order” can still show a cancelled order.",
           "period": "Days, weeks, months and years follow the time zone set on your device, and weeks start on Monday. A period that includes today runs to the end of today. A comparison uses the same days of the earlier period, for example the 1st to the 15th of this month against the 1st to the 15th of last month.",
           "freshness": "Figures are refreshed each time you open or reload a page. Most order and cart figures are recalculated when one of your orders or carts changes, and by default they are never more than 5 minutes old when the page loads. Tracked customer activity has its own timing, described with each figure.",
           "caveats": "Amounts are converted into the currency selected in the storefront unless a figure says otherwise, and orders in a currency that is not set up on the platform are left out. Cart figures include only carts in the selected currency. If a page stays open past midnight, reload it so that the periods move to the new day; the Reporting page does this by itself.",
@@ -621,7 +621,7 @@
         },
         "active_carts": {
           "title": "Active carts",
-          "what": "The total quantity of products selected for checkout in your own main shopping cart for each customer, counting only carts in the selected currency. The line below shows the quantity in the same carts that is not selected for checkout. The bottom line shows the quantity on cart lines added or changed this week.",
+          "what": "The total quantity of products selected for checkout in your own main shopping cart for each customer, counting only carts in the selected currency. The line below shows the quantity in the same carts that is not selected for checkout. The bottom line shows the quantity selected for checkout on cart lines added or changed this week.",
           "period": "The carts as they are now, with no date limit. The bottom line covers cart lines added or changed from Monday of this week to the end of today.",
           "caveats": "The figure counts product quantities, not carts: one cart holding 3 units of a product shows 3. Carts of the customer’s own users are not included. The bottom line counts only lines that are still in the cart, is not a comparison with last week, and is shown in green even when it is 0.",
           "reading": "These are items in carts you prepared yourself, not in your customers’ carts, so the figure shows orders you have started rather than customer interest. Items that stay in a cart for weeks, or that the customer buys regularly, often serve as a reorder list rather than a forgotten order, and items not selected for checkout are often set aside on purpose.",
@@ -654,20 +654,20 @@
         "customer_visits": {
           "title": "Total visits",
           "what_ga": "The number of times the customer’s users signed in to the storefront, as recorded by Google Analytics. “Last web login” is the time of the most recent sign-in, and the Logins tab and the sign-in rows list the same sign-ins.",
-          "what_platform": "The number of visits by the customer’s users: a visit is counted each time a signed-in user opens the site in a new browser tab, and again after signing in or switching to this customer’s account. “Last web login” is the start of the most recent visit, and the Logins tab and the sign-in rows list the same visits.",
-          "period": "“Total visits” and “Last web login” cover all recorded history. The Logins tab on the Activity page follows the period chosen there, this year by default.",
+          "what_platform": "The number of visits by the customer’s users: a visit is usually counted each time a signed-in user opens the site in a new browser tab, and again after signing in or switching to this customer’s account. “Last web login” is the start of the most recent visit, and the Logins tab and the sign-in rows list the same visits.",
+          "period": "“Total visits” and “Last web login” cover all recorded history. The Logins tab on the My activity page follows the period chosen there, this year by default.",
           "freshness_ga": "New sign-ins can take up to 48 hours to appear.",
           "freshness_platform": "New visits usually appear within seconds; open or reload the page to see them.",
           "caveats_ga": "A return visit by a user who is still signed in is not counted, because only sign-ins are recorded. Times in the activity rows are rounded to the hour. Activity marked as a sales rep’s, or made by a rep signed in as the customer, is left out.",
-          "caveats_platform": "Despite the labels “Last web login” and “sign-in”, each one is a visit, not a sign-in; reloading a tab adds no visit, but opening a new tab does. Visits of reps currently assigned to the customer and sessions in which a rep is signed in as the customer are left out, but a rep who is no longer assigned can appear as the customer. History is kept for 395 days by default, so “Total visits” covers at most that span.",
+          "caveats_platform": "Despite the labels “Last web login” and “sign-in”, each one is a visit, not a sign-in; reloading a tab adds no visit, and opening a new tab usually adds one. Visits of reps currently assigned to the customer and sessions in which a rep is signed in as the customer are left out, but a rep who is no longer assigned can appear as the customer. History is kept for 395 days by default, so “Total visits” covers at most that span.",
           "reading_ga": "More sign-ins than this customer usually makes can point to interest in buying, and a change in how often they come says more than the total. Recent sign-ins can take two days to show, and a user who stays signed in is not counted again. If sign-ins stop for a customer who used to come often, check your recent orders for them and whether their buyer contact changed before you treat it as a warning sign.",
-          "reading_platform": "Each new browser tab counts as a visit, so compare how often this customer comes with their usual pattern rather than reading the total. More visits than usual can point to interest in buying; if visits stop for a customer who used to come often, check your recent orders for them and whether their buyer contact changed. A rep no longer assigned to the customer can appear as the customer, so check the activity rows before you read a sudden rise as interest.",
+          "reading_platform": "A new browser tab usually counts as a visit, so compare how often this customer comes with their usual pattern rather than reading the total. More visits than usual can point to interest in buying; if visits stop for a customer who used to come often, check your recent orders for them and whether their buyer contact changed. A rep no longer assigned to the customer can appear as the customer, so check the activity rows before you read a sudden rise as interest.",
           "actions": "Before contacting the customer, open their product views and searches to see what they looked at. When visits rise, a message about those products or a shared list of them usually helps, and it is better to ask what they need than to assume they are ready to buy. When visits stop for a regular visitor, a short call to check in and a follow-up task are worth considering."
         },
         "customer_searches": {
           "title": "Searches",
           "what": "Searches the customer’s users submitted from the storefront search box or by scanning a barcode, grouped by search term, with the number of times each term was searched. “Last search term” shows the most recent one.",
-          "period": "On a customer’s page the lists cover January 1 to the end of today and show 5 terms. On the Activity page they follow the period chosen there, this year by default. “Last search term” covers all recorded history.",
+          "period": "On a customer’s page the lists cover January 1 to the end of today and show 5 terms. On the My activity page they follow the period chosen there, this year by default. “Last search term” covers all recorded history.",
           "freshness_ga": "New searches can take up to 48 hours to appear.",
           "freshness_platform": "New searches usually appear within seconds; open or reload the page to see them.",
           "caveats_ga": "The lists are built from a limited number of the most recent or most frequent records, so counts for terms searched long ago or rarely can be lower than the real number. Terms that differ only in capital letters are counted separately. Searches marked as a sales rep’s, or made by a rep signed in as the customer, are left out.",
@@ -679,7 +679,7 @@
         "customer_product_views": {
           "title": "Product views",
           "what": "How many times the customer’s users opened the details page of each product, with the date of the latest view. “Last viewed product” is the most recently viewed one.",
-          "period": "On a customer’s page the lists cover January 1 to the end of today and show 5 products. On the Activity page they follow the period chosen there, this year by default. “Last viewed product” covers all recorded history.",
+          "period": "On a customer’s page the lists cover January 1 to the end of today and show 5 products. On the My activity page they follow the period chosen there, this year by default. “Last viewed product” covers all recorded history.",
           "freshness_ga": "New product views can take up to 48 hours to appear.",
           "freshness_platform": "New product views usually appear within seconds; open or reload the page to see them.",
           "caveats_ga": "The lists are built from a limited number of the most recent or most frequent records, so counts for products viewed long ago or rarely can be lower than the real number. Views marked as a sales rep’s, or made by a rep signed in as the customer, are left out.",
@@ -690,12 +690,12 @@
         },
         "activity_counts": {
           "title": "Activity tab counts",
-          "what": "The number next to each tab on the Activity page: orders you placed, customers newly assigned to you, and the customers’ searches, product views and logins in the chosen period. “All” is the sum of the numbers on the other tabs.",
+          "what": "The number next to each tab on the My activity page: orders you placed, customers newly assigned to you, and the customers’ searches, product views and logins in the chosen period. “All” is the sum of the numbers on the other tabs.",
           "period": "The period chosen on the page: this month, this year (the default) or all time, each up to the end of today. On a customer’s page, only that customer is counted.",
           "freshness_ga": "Searches, product views and logins can take up to 48 hours to appear.",
           "freshness_platform": "Searches, product views and visits usually appear within seconds; open or reload the page to see them.",
           "caveats_ga": "Searches, product views and sign-ins are counted one by one, while the list groups them into rows by hour, so a tab number can be higher than the number of rows. The Orders tab can include cancelled orders, which the order figures on the dashboard leave out. A dash instead of a number means the tracked activity could not be read.",
-          "caveats_platform": "The Logins tab counts visits, which start with each new browser tab or sign-in, not sign-ins alone. The Orders tab can include cancelled orders, which the order figures on the dashboard leave out. A dash instead of a number means the tracked activity could not be read."
+          "caveats_platform": "The Logins tab counts visits, which usually start with a new browser tab or a sign-in, not sign-ins alone. The Orders tab can include cancelled orders, which the order figures on the dashboard leave out. A dash instead of a number means the tracked activity could not be read."
         },
         "customers_ytd_purchases": {
           "title": "YTD purchases",
@@ -754,7 +754,7 @@
         "reporting_vs_last_year": {
           "title": "Change vs last year",
           "what": "The percentage change of a Reporting figure against the same months of last year. The chart tooltips also show the change against the previous month.",
-          "period": "On the cards, last year’s current month is cut to as many days as have passed this month, today included. The change shown above each month in the charts and the change in the table compare the current month’s projection with the whole of the same month last year. The change against the previous month also uses the current month’s projection.",
+          "period": "On the cards, last year’s current month is cut to as many days as have passed this month, today included. In the Monthly sales chart and in the table, the current month’s projection is compared with the whole of the same month last year, and in that chart also with the previous month. The Average order value chart compares the current month to date, without a projection.",
           "caveats": "Last year’s part of the current month is estimated as a share of that whole month by days, not taken from the orders placed up to that day. The cards and the chart can therefore show different changes for the current month. No change is shown when there are no sales last year to compare with.",
           "reading": "Comparing with the same months of last year takes seasons into account; a comparison with the previous month does not. For the current month the change rests on a projection or an estimate, so it is a rough guide until the month ends. With few orders, a large percentage can come from a single order, and an unusually strong month last year makes this year look weaker.",
           "actions": "Where this year follows last year’s pattern, no action is needed. Where a customer is clearly behind last year and one large order last year does not explain it, check their activity on the site and your last order date, then call to ask whether anything has changed."

@@ -31,6 +31,13 @@ export const METRIC_ENTRY_IDS = [
 
 export type MetricEntryIdType = (typeof METRIC_ENTRY_IDS)[number];
 
+/** The figures read from tracked customer activity (Google Analytics or the platform's own store). */
+export const TRACKED_METRIC_ENTRIES: readonly MetricEntryIdType[] = [
+  "customer_visits",
+  "customer_searches",
+  "customer_product_views",
+];
+
 export const METRIC_SECTION_FIELDS = ["what", "period", "freshness", "caveats", "reading", "actions"] as const;
 
 export type MetricSectionFieldType = (typeof METRIC_SECTION_FIELDS)[number];
@@ -76,6 +83,9 @@ export const METRIC_PAGES = {
     { entry: "recent_orders", block: "orders" },
     { entry: "top_sellers", block: "top_sellers" },
     { entry: "overdue_tasks", block: TASKS_BLOCK_ID },
+    { entry: "customer_searches", block: "my_activity", tracked: true },
+    { entry: "customer_product_views", block: "my_activity", tracked: true },
+    { entry: "customer_visits", block: "my_activity", tracked: true },
   ],
   customer_profile: [
     { entry: "general" },

@@ -1,6 +1,13 @@
 <template>
   <div v-if="entries.length" class="metric-glossary">
-    <VcButton size="xs" variant="ghost" color="secondary" prepend-icon="circle-help" @click="open">
+    <VcButton
+      size="xs"
+      variant="ghost"
+      color="secondary"
+      prepend-icon="circle-help"
+      aria-haspopup="dialog"
+      @click="open"
+    >
       {{ t("sales_rep.metrics.ui.glossary_button") }}
     </VcButton>
   </div>
@@ -19,7 +26,7 @@ interface IProps {
   page: MetricPageType;
   layout?: Pick<LayoutVisibilityType, "visibleIn">;
   /** Figures the page shows only in some states, currently hidden. */
-  hidden?: readonly MetricEntryIdType[];
+  hiddenEntries?: readonly MetricEntryIdType[];
 }
 
 const props = defineProps<IProps>();
@@ -29,7 +36,7 @@ const { openModal } = useModal();
 
 const page = toRef(props, "page");
 const layout = toRef(props, "layout");
-const hidden = toRef(props, "hidden");
+const hiddenEntries = toRef(props, "hiddenEntries");
 const source = metricSource();
 
 const visibleBlocks = computed(() => {
@@ -41,7 +48,7 @@ const visibleBlocks = computed(() => {
 
 const entries = computed(() =>
   pageMetricEntries(page.value, { visibleBlocks: visibleBlocks.value, source })
-    .filter((id) => !hidden.value?.includes(id))
+    .filter((id) => !hiddenEntries.value?.includes(id))
     .map((id) => resolveMetricEntry(id, source, { t, te }))
     .filter((item): item is MetricEntryType => item !== undefined),
 );

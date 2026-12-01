@@ -34,9 +34,9 @@ export function isSalesRepTasksEnabled(): boolean {
   return isSalesRepUser() && useModuleSettings(TASK_MANAGEMENT_MODULE_ID).hasModuleSettings.value;
 }
 
-// Whether the store reads its tracked activity from the platform's own analytics store. The backend makes the same
-// choice from the same two settings and falls back to Google Analytics when that store does not collect, so both
-// must hold here too.
+// Whether the store reads its tracked activity from the platform's own analytics store, as far as the storefront can
+// tell: the backend also needs that store to be available for the store (a PostgreSQL platform, a store id) and
+// otherwise reads Google Analytics, so this can say "platform" while the figures come from Google Analytics.
 export function isTrackedActivityFromPlatform(): boolean {
   return (
     useModuleSettings(MODULE_ID).getSettingValue(TRACKED_ACTIVITY_SOURCE_KEY) === TRACKED_ACTIVITY_SOURCE_PLATFORM &&

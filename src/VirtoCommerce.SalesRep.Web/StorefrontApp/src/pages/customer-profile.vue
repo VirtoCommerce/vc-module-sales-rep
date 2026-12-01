@@ -35,7 +35,12 @@
         <!-- Only fields the backend returns; the design's account # / "Assigned to" have no source yet. -->
         <p v-if="meta" class="customer-profile__meta">{{ meta }}</p>
 
-        <MetricGlossary class="customer-profile__glossary" page="customer_profile" :layout="layout" />
+        <MetricGlossary
+          class="customer-profile__glossary"
+          page="customer_profile"
+          :layout="layout"
+          :hidden-entries="hiddenEntries"
+        />
       </div>
 
       <!-- Below xl the page is one column, so the edit button moves to the very end instead. -->
@@ -56,8 +61,10 @@ import { useI18n } from "vue-i18n";
 import { LayoutSurface, ROUTES, useBreadcrumbs, useLayout, usePageHead } from "@vc-frontend/core";
 import MetricGlossary from "../components/metric-glossary.vue";
 import { useSalesRepCustomer } from "../composables/useSalesRepCustomer";
+import { useSalesRepCustomerActivitySummary } from "../composables/useSalesRepCustomerActivitySummary";
 import { useSalesRepCustomerWidgets } from "../composables/useSalesRepCustomerWidgets";
 import { CUSTOMER_PROFILE_LAYOUT_SCOPE, DASHBOARD_ROUTE_NAME, MY_CUSTOMERS_ROUTE_NAME } from "../constants";
+import { TRACKED_METRIC_ENTRIES } from "../metric-dictionary";
 
 interface IProps {
   organizationId: string;
@@ -85,6 +92,11 @@ const { cards } = useSalesRepCustomerWidgets(
   () => props.organizationId,
 );
 const blockProps = computed(() => ({ organizationId: props.organizationId }));
+// cache-only: the activity widget fetches the summary; without analytics it shows no tracked rows to explain.
+const { summary: activitySummary } = useSalesRepCustomerActivitySummary(() => props.organizationId, "cache-only");
+const hiddenEntries = computed(() =>
+  activitySummary.value?.isAnalyticsAvailable === false ? TRACKED_METRIC_ENTRIES : [],
+);
 
 const myCustomersRouteName = MY_CUSTOMERS_ROUTE_NAME;
 

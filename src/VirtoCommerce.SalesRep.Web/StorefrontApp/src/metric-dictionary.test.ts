@@ -177,6 +177,19 @@ describe("pageMetricEntries", () => {
     ]);
   });
 
+  it("explains the dashboard's activity widget with the tracked figures it shows, while a source exists", () => {
+    const visibleBlocks = new Set(["my_activity"]);
+
+    expect(pageMetricEntries("dashboard", { visibleBlocks, source: "ga" })).toEqual([
+      "general",
+      "customer_searches",
+      "customer_product_views",
+      "customer_visits",
+    ]);
+    expect(pageMetricEntries("dashboard", { visibleBlocks })).toEqual(["general"]);
+    expect(pageMetricEntries("dashboard", { visibleBlocks: new Set(), source: "platform" })).toEqual(["general"]);
+  });
+
   it("leaves out the tracked figures without a tracked-activity source", () => {
     expect(pageMetricEntries("activities", { source: "platform" })).toEqual([
       "general",

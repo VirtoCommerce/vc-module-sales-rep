@@ -20,7 +20,7 @@ vi.mock("@vc-frontend/core", async (importOriginal) => ({
 
 type OpenedModalType = {
   component: Component;
-  props: { entry: MetricEntryType };
+  props: { entry: MetricEntryType; label: string };
   triggerElement?: HTMLElement;
 };
 
@@ -71,6 +71,7 @@ function mountOpened(opened: OpenedModalType) {
           props: ["title"],
           template: '<div role="dialog" :aria-label="title"><h2 class="header">{{ title }}</h2><slot /></div>',
         },
+        VcTypography: { props: ["tag", "variant"], template: '<component :is="tag"><slot /></component>' },
       },
     },
   });
@@ -99,8 +100,8 @@ describe("MetricHint", () => {
 
     expect(lastLogin.get("button").attributes("aria-label")).toBe("What “Last web login” means");
     expect(visits.get("button").attributes("aria-label")).toBe("What “Total visits” means");
-    expect((await open(lastLogin)).props.entry.title).toBe("Total visits");
-    expect((await open(visits)).props.entry.title).toBe("Total visits");
+    expect((await open(lastLogin)).props).toMatchObject({ entry: { title: "Total visits" }, label: "Last web login" });
+    expect((await open(visits)).props).toMatchObject({ entry: { title: "Total visits" }, label: "Total visits" });
   });
 
   it("opens the entry in a modal through the host's stack, which hands focus back to the button", async () => {
@@ -140,17 +141,26 @@ describe("MetricHint", () => {
 });
 
 describe("MetricEntryModal", () => {
-  it("is named by the entry, shows its title once, then each section under its heading", async () => {
-    const opened = await open(
-      mountHint("orders_ytd", {
-        orders_ytd: { title: "Orders placed · YTD", reading: "Compare with last year.", what: "Every order." },
-      }),
-    );
-    const dialog = mountOpened(opened);
+  const ytd = {
+    orders_ytd: { title: "Orders placed · YTD", reading: "Compare with last year.", what: "Every order." },
+  };
+
+  it("is named by the row it was opened from, then shows each section under its heading", async () => {
+    const dialog = mountOpened(await open(mountHint("orders_ytd", ytd, "Orders placed · YTD")));
 
     expect(dialog.get('[role="dialog"]').attributes("aria-label")).toBe("Orders placed · YTD");
     expect(dialog.findAll(".header").map((header) => header.text())).toEqual(["Orders placed · YTD"]);
+    // The row reads as the entry, so the entry title would only repeat the dialog's.
+    expect(dialog.find("h3").exists()).toBe(false);
     expect(dialog.findAll("dt").map((heading) => heading.text())).toEqual(["What is counted", "How to read it"]);
     expect(dialog.findAll("dd").map((text) => text.text())).toEqual(["Every order.", "Compare with last year."]);
+  });
+
+  it("names the entry under the row's label when the two read differently", async () => {
+    const entries = { customer_visits: { title: "Total visits", what: "Sign-ins." } };
+    const dialog = mountOpened(await open(mountHint("customer_visits", entries, "Last web login")));
+
+    expect(dialog.get('[role="dialog"]').attributes("aria-label")).toBe("Last web login");
+    expect(dialog.get("h3").text()).toBe("Total visits");
   });
 });

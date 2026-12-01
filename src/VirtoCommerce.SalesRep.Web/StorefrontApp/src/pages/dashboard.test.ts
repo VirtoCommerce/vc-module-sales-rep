@@ -1,11 +1,11 @@
-import { mount } from "@vue/test-utils";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ApolloClient, ApolloLink, InMemoryCache, Observable } from "@apollo/client/core";
+import { provideApolloClient } from "@vue/apollo-composable";
+import { enableAutoUnmount, mount } from "@vue/test-utils";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { nextTick } from "vue";
+import { SalesRepOverdueTaskCountDocument } from "../api/graphql/types";
+import { startOfLocalDayIso } from "../tasks";
 import Dashboard from "./dashboard.vue";
-
-const state = await vi.hoisted(async () => {
-  const { ref } = await import("vue");
-  return { overdueCount: ref(0), overdueFetchPolicy: vi.fn() };
-});
 
 vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
 vi.mock("@vc-frontend/core", async (importOriginal) => ({
@@ -16,12 +16,28 @@ vi.mock("../composables/useSalesRepDashboardWidgets", async () => {
   const { ref } = await import("vue");
   return { useSalesRepDashboardWidgets: () => ({ cards: ref([]) }) };
 });
-vi.mock("../composables/useSalesRepOverdueTaskCount", () => ({
-  useSalesRepOverdueTaskCount: (fetchPolicy?: string) => {
-    state.overdueFetchPolicy(fetchPolicy);
-    return { overdueCount: state.overdueCount };
-  },
-}));
+
+// Any request the page makes on its own lands here: the tasks widget is the only one that fetches the count.
+const requests = vi.fn();
+// No deduplication: a request left pending by one test must not absorb the next one's.
+const client = new ApolloClient({
+  cache: new InMemoryCache(),
+  queryDeduplication: false,
+  link: new ApolloLink((operation) => {
+    requests(operation.operationName);
+    return new Observable(() => {});
+  }),
+});
+provideApolloClient(client);
+enableAutoUnmount(afterEach);
+
+function writeOverdueCount(totalCount: number): void {
+  client.writeQuery({
+    query: SalesRepOverdueTaskCountDocument,
+    variables: { today: startOfLocalDayIso() },
+    data: { overdue: { totalCount } },
+  });
+}
 
 function mountPage() {
   return mount(Dashboard, {
@@ -29,34 +45,46 @@ function mountPage() {
       stubs: {
         VcTypography: true,
         LayoutSurface: true,
-        MetricGlossary: { name: "MetricGlossary", props: ["page", "layout", "hidden"], template: "<div />" },
+        MetricGlossary: { name: "MetricGlossary", props: ["page", "layout", "hiddenEntries"], template: "<div />" },
       },
     },
   });
 }
 
-beforeEach(() => {
-  state.overdueCount.value = 0;
-  state.overdueFetchPolicy.mockClear();
+async function settle(): Promise<void> {
+  await nextTick();
+  await new Promise((resolve) => setTimeout(resolve));
+  await nextTick();
+}
+
+beforeEach(async () => {
+  requests.mockClear();
+  await client.clearStore();
 });
 
 describe("Dashboard glossary", () => {
-  // The tasks widget hides its overdue notice at zero, so the glossary must not explain it then.
-  it("lists the overdue tasks only while the tasks widget shows its notice", async () => {
+  it("lists the overdue tasks only while the tasks widget has an overdue count to show", async () => {
     const wrapper = mountPage();
-    const glossary = () => wrapper.getComponent({ name: "MetricGlossary" });
+    const hiddenEntries = () => wrapper.getComponent({ name: "MetricGlossary" }).props("hiddenEntries");
 
-    expect(glossary().props("hidden")).toEqual(["overdue_tasks"]);
+    await settle();
+    expect(hiddenEntries()).toEqual(["overdue_tasks"]);
 
-    state.overdueCount.value = 3;
-    await wrapper.vm.$nextTick();
+    writeOverdueCount(3);
+    await settle();
+    expect(hiddenEntries()).toEqual([]);
 
-    expect(glossary().props("hidden")).toEqual([]);
+    writeOverdueCount(0);
+    await settle();
+    expect(hiddenEntries()).toEqual(["overdue_tasks"]);
   });
 
-  it("reads the count the tasks widget fetched, without a request of its own", () => {
-    mountPage();
+  it("follows the count the tasks widget fetched, without a request of its own", async () => {
+    writeOverdueCount(2);
+    const wrapper = mountPage();
+    await settle();
 
-    expect(state.overdueFetchPolicy).toHaveBeenCalledWith("cache-only");
+    expect(wrapper.getComponent({ name: "MetricGlossary" }).props("hiddenEntries")).toEqual([]);
+    expect(requests).not.toHaveBeenCalled();
   });
 });

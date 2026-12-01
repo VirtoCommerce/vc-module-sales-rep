@@ -2,7 +2,9 @@
   <VcModal :title="t('sales_rep.metrics.ui.glossary_title')" class="metric-glossary-modal" is-mobile-fullscreen>
     <div class="metric-glossary-modal__entries">
       <section v-for="item in entries" :key="item.id" class="metric-glossary-modal__entry">
-        <h3 class="metric-glossary-modal__entry-title">{{ item.title }}</h3>
+        <VcTypography tag="h3" variant="h6" class="metric-glossary-modal__entry-title">
+          {{ item.title }}
+        </VcTypography>
 
         <MetricSections :sections="item.sections" />
       </section>
@@ -32,7 +34,7 @@ const { t } = useI18n();
   }
 
   &__entry-title {
-    @apply mb-2 text-base font-bold text-neutral-950;
+    @apply mb-2;
   }
 }
 </style>

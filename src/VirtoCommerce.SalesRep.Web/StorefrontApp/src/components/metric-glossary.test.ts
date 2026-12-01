@@ -55,7 +55,7 @@ function mountGlossary(
   props: {
     page: MetricPageType;
     layout?: { visibleIn: (region: string) => readonly string[] };
-    hidden?: MetricEntryIdType[];
+    hiddenEntries?: MetricEntryIdType[];
   },
   entries: Record<string, Record<string, string>> = ENTRIES,
 ) {
@@ -68,6 +68,7 @@ function mountGlossary(
           name: "VcButton",
           props: ["color", "variant"],
           emits: ["click"],
+          // The real button passes the attributes it does not declare (aria-haspopup) on to the native button.
           template: '<button type="button" @click="$emit(\'click\', $event)"><slot /></button>',
         },
       },
@@ -96,6 +97,8 @@ function mountOpened(opened: OpenedModalType) {
           props: ["title"],
           template: '<div role="dialog" :aria-label="title"><h2>{{ title }}</h2><slot /></div>',
         },
+        // The kit's typography renders the tag it is given.
+        VcTypography: { props: ["tag", "variant"], template: '<component :is="tag"><slot /></component>' },
       },
     },
   });
@@ -120,6 +123,10 @@ describe("MetricGlossary", () => {
     expect(opened.triggerElement).toBe(wrapper.get("button").element);
   });
 
+  it("announces that the button opens a dialog", () => {
+    expect(mountGlossary({ page: "dashboard" }).get("button").attributes("aria-haspopup")).toBe("dialog");
+  });
+
   // The ghost button in the primary colour measured 2.02:1 in light mode.
   it("draws the button in a colour that keeps the text readable", () => {
     const button = mountGlossary({ page: "dashboard" }).getComponent({ name: "VcButton" });
@@ -131,7 +138,14 @@ describe("MetricGlossary", () => {
     const opened = await open(mountGlossary({ page: "dashboard" }));
 
     // Entries without texts in the messages (orders_week, top_sellers, ...) are skipped, not shown as raw keys.
-    expect(titlesOf(opened)).toEqual(["General", "New orders", "My customers", "Recent orders", "Overdue tasks"]);
+    expect(titlesOf(opened)).toEqual([
+      "General",
+      "New orders",
+      "My customers",
+      "Recent orders",
+      "Overdue tasks",
+      "Searches",
+    ]);
   });
 
   it("leaves out the figures of blocks the rep has hidden, and follows the layout as it changes", async () => {
@@ -150,11 +164,17 @@ describe("MetricGlossary", () => {
   });
 
   it("leaves out the figures the page has hidden for now, and lists them again once shown", async () => {
-    const wrapper = mountGlossary({ page: "dashboard", hidden: ["overdue_tasks"] });
+    const wrapper = mountGlossary({ page: "dashboard", hiddenEntries: ["overdue_tasks"] });
 
-    expect(titlesOf(await open(wrapper))).toEqual(["General", "New orders", "My customers", "Recent orders"]);
+    expect(titlesOf(await open(wrapper))).toEqual([
+      "General",
+      "New orders",
+      "My customers",
+      "Recent orders",
+      "Searches",
+    ]);
 
-    await wrapper.setProps({ hidden: [] });
+    await wrapper.setProps({ hiddenEntries: [] });
 
     expect(titlesOf(await open(wrapper))).toContain("Overdue tasks");
   });
@@ -189,6 +209,7 @@ describe("MetricGlossaryModal", () => {
       "My customers",
       "Recent orders",
       "Overdue tasks",
+      "Searches",
     ]);
 
     const newOrders = dialog.findAll("section")[1];

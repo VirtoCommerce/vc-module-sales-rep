@@ -8,7 +8,7 @@
       class="sales-rep-dashboard__glossary"
       page="dashboard"
       :layout="layout"
-      :hidden="overdueCount ? [] : HIDDEN_WITHOUT_OVERDUE"
+      :hidden-entries="overdueCount ? [] : HIDDEN_WITHOUT_OVERDUE"
     />
 
     <LayoutSurface :layout="layout" :cards="cards" />

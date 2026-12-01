@@ -32,6 +32,7 @@ const { t, te } = useI18n();
 const { openModal } = useModal();
 
 const entry = toRef(props, "entry");
+const label = toRef(props, "label");
 const source = metricSource();
 
 const resolved = computed(() => resolveMetricEntry(entry.value, source, { t, te }));
@@ -43,8 +44,7 @@ function open(event: MouseEvent): void {
 
   openModal({
     component: MetricEntryModal,
-    props: { entry: resolved.value },
-    // Safari does not focus a clicked button, so the host would hand focus back to the page body.
+    props: { entry: resolved.value, label: label.value },
     triggerElement: event.currentTarget as HTMLElement,
   });
 }
