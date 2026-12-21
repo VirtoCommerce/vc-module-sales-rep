@@ -13,6 +13,7 @@ using VirtoCommerce.Platform.Core.Common;
 using VirtoCommerce.Platform.Core.Security;
 using VirtoCommerce.SalesRep.Core.Models;
 using VirtoCommerce.SalesRep.Tests.ComponentTests.Infrastructure;
+using VirtoCommerce.SalesRep.Tests.Infrastructure;
 using Xunit;
 
 namespace VirtoCommerce.SalesRep.Tests.ComponentTests;
@@ -563,6 +564,96 @@ public class SalesRepComponentTests
         await using var sdb = ctx.NewSecurityDbContext();
         var user = await sdb.Set<ApplicationUser>().SingleAsync(x => x.MemberId == rep.Id, TestContext.Current.CancellationToken);
         (user.LockoutEnd == null || user.LockoutEnd <= DateTimeOffset.UtcNow).Should().BeTrue("unblock must clear the lockout");
+    }
+
+    [Fact]
+    public async Task Block_TerminatesAccountSessions()
+    {
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("sessions-block@test.com")));
+
+        await ctx.Controller.Block(rep.Id);
+
+        ctx.GetRequiredService<RecordingUserSessionsService>().TerminatedUserIds.Should().Equal(rep.UserId);
+    }
+
+    [Fact]
+    public async Task Unblock_KeepsAccountSessions()
+    {
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("sessions-unblock@test.com")));
+        await ctx.Controller.Block(rep.Id);
+        var sessions = ctx.GetRequiredService<RecordingUserSessionsService>();
+        sessions.TerminatedUserIds.Clear();
+
+        await ctx.Controller.Unblock(rep.Id);
+
+        sessions.TerminatedUserIds.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task Block_ExpiredLockoutEnd_TerminatesAccountSessions()
+    {
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("sessions-expired@test.com")));
+        await using (var sdb = ctx.NewSecurityDbContext())
+        {
+            var user = await sdb.Set<ApplicationUser>().SingleAsync(x => x.MemberId == rep.Id, TestContext.Current.CancellationToken);
+            user.LockoutEnd = DateTimeOffset.UtcNow.AddDays(-1);
+            await sdb.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        await ctx.Controller.Block(rep.Id);
+
+        ctx.GetRequiredService<RecordingUserSessionsService>().TerminatedUserIds.Should().Equal(rep.UserId);
+    }
+
+    [Fact]
+    public async Task Block_SessionsNotTerminated_ThrowsAndKeepsAccountLocked()
+    {
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("sessions-failed@test.com")));
+        ctx.GetRequiredService<RecordingUserSessionsService>().FailTermination = true;
+
+        var act = () => ctx.Controller.Block(rep.Id);
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*sessions could not be terminated*");
+        SalesRepTestContext.Unwrap(await ctx.Controller.Get(rep.Id)).IsLocked.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task Unblock_ResetsFailedPasswordCount()
+    {
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("failed-count@test.com")));
+        await ctx.Controller.Block(rep.Id);
+        await using (var sdb = ctx.NewSecurityDbContext())
+        {
+            var user = await sdb.Set<ApplicationUser>().SingleAsync(x => x.MemberId == rep.Id, TestContext.Current.CancellationToken);
+            user.AccessFailedCount = 3;
+            await sdb.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        await ctx.Controller.Unblock(rep.Id);
+
+        await using var checkDb = ctx.NewSecurityDbContext();
+        var unblocked = await checkDb.Set<ApplicationUser>().SingleAsync(x => x.MemberId == rep.Id, TestContext.Current.CancellationToken);
+        unblocked.AccessFailedCount.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task Update_BlockedRepStaysBlocked_TerminatesAccountSessionsAgain()
+    {
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("sessions-update@test.com")));
+        await ctx.Controller.Block(rep.Id);
+        var sessions = ctx.GetRequiredService<RecordingUserSessionsService>();
+        sessions.TerminatedUserIds.Clear();
+        var edit = SalesRepTestContext.Unwrap(await ctx.Controller.Get(rep.Id));
+
+        await ctx.Controller.Update(edit);
+
+        sessions.TerminatedUserIds.Should().Equal(rep.UserId);
     }
 
     [Fact]

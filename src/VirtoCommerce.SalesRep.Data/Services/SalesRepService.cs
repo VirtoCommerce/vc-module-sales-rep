@@ -391,11 +391,13 @@ public class SalesRepService : ISalesRepService
 
         ThrowIfFailed(await userManager.SetLockoutEnabledAsync(user, true));
 
-        if (salesRep.IsLocked != IsLocked(user))
+        if (salesRep.IsLocked)
         {
-            ThrowIfFailed(salesRep.IsLocked
-                ? await _userLockoutService.LockAsync(user)
-                : await _userLockoutService.UnlockAsync(user));
+            ThrowIfFailed(await _userLockoutService.LockAsync(user));
+        }
+        else if (IsLocked(user))
+        {
+            ThrowIfFailed(await _userLockoutService.UnlockAsync(user));
         }
 
         if (!string.IsNullOrEmpty(salesRep.Password))

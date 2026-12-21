@@ -199,14 +199,13 @@ internal static partial class PlatformModules
         services.AddScoped<ITwoFactorSignInService, TwoFactorSignInService>();
 
         services.AddScoped<ISignInMethodService, SignInMethodService>();
-        services.AddScoped<IUserSessionsService, NoOpUserSessionsService>();
+        services.AddSingleton<RecordingUserSessionsService>();
+        services.AddScoped<IUserSessionsService>(provider => provider.GetRequiredService<RecordingUserSessionsService>());
         services.AddScoped<IUserLockoutService, UserLockoutService>();
         services.AddScoped<ISignInMethodProvider, PasswordSignInMethodProvider>();
         services.AddScoped<ISignInMethodProvider, ExternalSignInMethodProvider>();
 
-        // Startup's factory for the account sessions service, which X-Profile's password commands take. The service
-        // itself revokes OpenIddict tokens, and the token server is not hosted (TestTokenService): no path here signs
-        // anyone out of their sessions.
+        // Startup's factory for the account sessions service, which X-Profile's password commands take.
         services.AddSingleton<Func<(IUserSessionsService SessionService, IServiceScope Scope)>>(provider => () =>
         {
             var scope = provider.CreateScope();
