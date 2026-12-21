@@ -199,6 +199,8 @@ internal static partial class PlatformModules
         services.AddScoped<ITwoFactorSignInService, TwoFactorSignInService>();
 
         services.AddScoped<ISignInMethodService, SignInMethodService>();
+        services.AddScoped<IUserSessionsService, NoOpUserSessionsService>();
+        services.AddScoped<IUserLockoutService, UserLockoutService>();
         services.AddScoped<ISignInMethodProvider, PasswordSignInMethodProvider>();
         services.AddScoped<ISignInMethodProvider, ExternalSignInMethodProvider>();
 

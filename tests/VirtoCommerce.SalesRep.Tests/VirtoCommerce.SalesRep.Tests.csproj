@@ -39,9 +39,9 @@
     <PackageReference Include="VirtoCommerce.NotificationsModule.LiquidRenderer" Version="3.1018.0" />
     <PackageReference Include="VirtoCommerce.OrdersModule.Data" Version="3.1018.0" />
     <PackageReference Include="VirtoCommerce.PaymentModule.Data" Version="3.1010.0" />
-    <PackageReference Include="VirtoCommerce.Platform.Caching" Version="3.1097.0" />
-    <PackageReference Include="VirtoCommerce.Platform.DistributedLock" Version="3.1097.0" />
-    <PackageReference Include="VirtoCommerce.Platform.Modules" Version="3.1097.0" />
+    <PackageReference Include="VirtoCommerce.Platform.Caching" Version="3.1117.0-alpha.13510-vcst-7374-explicit-session-revoke" />
+    <PackageReference Include="VirtoCommerce.Platform.DistributedLock" Version="3.1117.0-alpha.13510-vcst-7374-explicit-session-revoke" />
+    <PackageReference Include="VirtoCommerce.Platform.Modules" Version="3.1117.0-alpha.13510-vcst-7374-explicit-session-revoke" />
     <PackageReference Include="VirtoCommerce.PricingModule.Data" Version="3.1008.0" />
     <PackageReference Include="VirtoCommerce.ProfileExperienceApiModule.Data" Version="3.1025.0" />
     <PackageReference Include="VirtoCommerce.PushMessages.Data" Version="3.1009.0" />
