@@ -39,9 +39,9 @@
     <PackageReference Include="VirtoCommerce.NotificationsModule.LiquidRenderer" Version="3.1018.0" />
     <PackageReference Include="VirtoCommerce.OrdersModule.Data" Version="3.1018.0" />
     <PackageReference Include="VirtoCommerce.PaymentModule.Data" Version="3.1010.0" />
-    <PackageReference Include="VirtoCommerce.Platform.Caching" Version="3.1097.0" />
-    <PackageReference Include="VirtoCommerce.Platform.DistributedLock" Version="3.1097.0" />
-    <PackageReference Include="VirtoCommerce.Platform.Modules" Version="3.1097.0" />
+    <PackageReference Include="VirtoCommerce.Platform.Caching" Version="3.1120.0" />
+    <PackageReference Include="VirtoCommerce.Platform.DistributedLock" Version="3.1120.0" />
+    <PackageReference Include="VirtoCommerce.Platform.Modules" Version="3.1120.0" />
     <PackageReference Include="VirtoCommerce.PricingModule.Data" Version="3.1008.0" />
     <PackageReference Include="VirtoCommerce.ProfileExperienceApiModule.Data" Version="3.1025.0" />
     <PackageReference Include="VirtoCommerce.PushMessages.Data" Version="3.1009.0" />
@@ -67,6 +67,8 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <!-- Transitive override: ContentModule.Data 3.1008 pulls YamlDotNet 16.3.0 (GHSA-r5w3-c3gf-w53h, fixed in 18.1.2). -->
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
   <ItemGroup>
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-pgww-w46g-26qg" />

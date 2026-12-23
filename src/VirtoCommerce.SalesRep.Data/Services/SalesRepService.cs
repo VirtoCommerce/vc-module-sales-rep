@@ -20,6 +20,8 @@ namespace VirtoCommerce.SalesRep.Data.Services;
 
 public class SalesRepService : ISalesRepService
 {
+    private static readonly DateTimeOffset _permanentLockoutMinEnd = DateTimeOffset.MaxValue.AddDays(-1);
+
     private readonly IMemberService _memberService;
     private readonly IUserSearchService _userSearchService;
     private readonly IOrganizationMembershipService _membershipService;
@@ -27,6 +29,7 @@ public class SalesRepService : ISalesRepService
     private readonly ISalesRepRoleResolver _roleResolver;
     private readonly IStoreService _storeService;
     private readonly Func<UserManager<ApplicationUser>> _userManagerFactory;
+    private readonly IUserLockoutService _userLockoutService;
     private readonly AbstractValidator<SalesRepDetails> _validator;
     private readonly ILogger<SalesRepService> _logger;
 
@@ -38,6 +41,7 @@ public class SalesRepService : ISalesRepService
         ISalesRepRoleResolver roleResolver,
         IStoreService storeService,
         Func<UserManager<ApplicationUser>> userManagerFactory,
+        IUserLockoutService userLockoutService,
         AbstractValidator<SalesRepDetails> validator,
         ILogger<SalesRepService> logger)
     {
@@ -48,6 +52,7 @@ public class SalesRepService : ISalesRepService
         _roleResolver = roleResolver;
         _storeService = storeService;
         _userManagerFactory = userManagerFactory;
+        _userLockoutService = userLockoutService;
         _validator = validator;
         _logger = logger;
     }
@@ -275,14 +280,24 @@ public class SalesRepService : ISalesRepService
         await _memberService.DeleteAsync(ids.ToArray());
     }
 
-    public virtual Task BlockAsync(string id)
+    public virtual async Task BlockAsync(string id)
     {
-        return SetLockoutAsync(id, DateTimeOffset.MaxValue);
+        using var userManager = _userManagerFactory();
+        var user = await GetTrackedUserAsync(userManager, id)
+            ?? throw new InvalidOperationException($"No account found for Sales Rep '{id}'.");
+
+        ThrowIfFailed(await userManager.SetLockoutEnabledAsync(user, true));
+        ThrowIfFailed(await _userLockoutService.LockAsync(user));
     }
 
-    public virtual Task UnblockAsync(string id)
+    public virtual async Task UnblockAsync(string id)
     {
-        return SetLockoutAsync(id, null);
+        using var userManager = _userManagerFactory();
+        var user = await GetTrackedUserAsync(userManager, id)
+            ?? throw new InvalidOperationException($"No account found for Sales Rep '{id}'.");
+
+        ThrowIfFailed(await userManager.SetLockoutEnabledAsync(user, true));
+        ThrowIfFailed(await _userLockoutService.UnlockAsync(user));
     }
 
     public virtual async Task SetPasswordAsync(string id, string newPassword)
@@ -305,14 +320,6 @@ public class SalesRepService : ISalesRepService
                 return role;
             })
             .ToList();
-    }
-
-    protected virtual async Task SetLockoutAsync(string id, DateTimeOffset? lockoutEnd)
-    {
-        using var userManager = _userManagerFactory();
-        var user = await GetTrackedUserAsync(userManager, id)
-            ?? throw new InvalidOperationException($"No account found for Sales Rep '{id}'.");
-        await ApplyLockoutAsync(userManager, user, lockoutEnd);
     }
 
     protected static async Task ApplyLockoutAsync(UserManager<ApplicationUser> userManager, ApplicationUser user, DateTimeOffset? lockoutEnd)
@@ -384,7 +391,19 @@ public class SalesRepService : ISalesRepService
 
         ThrowIfFailed(await userManager.UpdateAsync(user));
 
-        await ApplyLockoutAsync(userManager, user, salesRep.IsLocked ? DateTimeOffset.MaxValue : null);
+        ThrowIfFailed(await userManager.SetLockoutEnabledAsync(user, true));
+
+        if (salesRep.IsLocked)
+        {
+            if (!IsLockedTemporarily(user))
+            {
+                ThrowIfFailed(await _userLockoutService.LockAsync(user));
+            }
+        }
+        else if (IsLocked(user))
+        {
+            ThrowIfFailed(await _userLockoutService.UnlockAsync(user));
+        }
 
         if (!string.IsNullOrEmpty(salesRep.Password))
         {
@@ -593,6 +612,11 @@ public class SalesRepService : ISalesRepService
     protected static bool IsLocked(ApplicationUser user)
     {
         return user?.LockoutEnd != null && user.LockoutEnd > DateTimeOffset.UtcNow;
+    }
+
+    private static bool IsLockedTemporarily(ApplicationUser user)
+    {
+        return IsLocked(user) && user.LockoutEnd < _permanentLockoutMinEnd;
     }
 
     protected static void ThrowIfFailed(IdentityResult result)
