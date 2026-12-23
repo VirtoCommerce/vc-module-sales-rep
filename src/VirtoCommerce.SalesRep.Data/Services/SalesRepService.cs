@@ -20,6 +20,8 @@ namespace VirtoCommerce.SalesRep.Data.Services;
 
 public class SalesRepService : ISalesRepService
 {
+    private static readonly DateTimeOffset _permanentLockoutMinEnd = DateTimeOffset.MaxValue.AddDays(-1);
+
     private readonly IMemberService _memberService;
     private readonly IUserSearchService _userSearchService;
     private readonly IOrganizationMembershipService _membershipService;
@@ -393,7 +395,10 @@ public class SalesRepService : ISalesRepService
 
         if (salesRep.IsLocked)
         {
-            ThrowIfFailed(await _userLockoutService.LockAsync(user));
+            if (!IsLockedTemporarily(user))
+            {
+                ThrowIfFailed(await _userLockoutService.LockAsync(user));
+            }
         }
         else if (IsLocked(user))
         {
@@ -607,6 +612,11 @@ public class SalesRepService : ISalesRepService
     protected static bool IsLocked(ApplicationUser user)
     {
         return user?.LockoutEnd != null && user.LockoutEnd > DateTimeOffset.UtcNow;
+    }
+
+    private static bool IsLockedTemporarily(ApplicationUser user)
+    {
+        return IsLocked(user) && user.LockoutEnd < _permanentLockoutMinEnd;
     }
 
     protected static void ThrowIfFailed(IdentityResult result)

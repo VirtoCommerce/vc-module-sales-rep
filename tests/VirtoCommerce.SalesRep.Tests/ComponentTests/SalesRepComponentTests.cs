@@ -700,6 +700,33 @@ public class SalesRepComponentTests
     }
 
     [Fact]
+    public async Task Update_WithIsLockedTrue_KeepsTemporaryLockout()
+    {
+        // Arrange
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("temporary-lock@test.com")));
+        var temporaryLockoutEnd = DateTimeOffset.UtcNow.AddMinutes(15);
+        await using (var sdb = ctx.NewSecurityDbContext())
+        {
+            var user = await sdb.Set<ApplicationUser>().SingleAsync(x => x.MemberId == rep.Id, TestContext.Current.CancellationToken);
+            user.LockoutEnd = temporaryLockoutEnd;
+            await sdb.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        var edit = SalesRepTestContext.Unwrap(await ctx.Controller.Get(rep.Id));
+        edit.IsLocked.Should().BeTrue("precondition: the account is locked temporarily");
+
+        // Act
+        SalesRepTestContext.Unwrap(await ctx.Controller.Update(edit));
+
+        // Assert
+        await using var db = ctx.NewSecurityDbContext();
+        var locked = await db.Set<ApplicationUser>().SingleAsync(x => x.MemberId == rep.Id, TestContext.Current.CancellationToken);
+        locked.LockoutEnd.Should().BeCloseTo(temporaryLockoutEnd, TimeSpan.FromSeconds(1));
+        ctx.GetRequiredService<RecordingUserSessionsService>().TerminatedUserIds.Should().NotContain(rep.UserId);
+    }
+
+    [Fact]
     public async Task Update_NonExistentId_ReturnsBadRequestWithNotFoundMessage()
     {
         using var ctx = SalesRepTestContext.Create();

@@ -17,14 +17,19 @@ internal sealed class RecordingUserSessionsService : IUserSessionsService
 
     public Task TerminateAllUserSessions(string userId)
     {
+        TerminatedUserIds.Enqueue(userId);
+
+        return Task.CompletedTask;
+    }
+
+    public Task TerminateAllUserSessionsOrThrow(string userId)
+    {
         if (FailTermination)
         {
             throw new InvalidOperationException("The token server is not available.");
         }
 
-        TerminatedUserIds.Enqueue(userId);
-
-        return Task.CompletedTask;
+        return TerminateAllUserSessions(userId);
     }
 
     public Task TerminateUserSessions(TerminateUserSessionsRequest request) => Task.CompletedTask;
