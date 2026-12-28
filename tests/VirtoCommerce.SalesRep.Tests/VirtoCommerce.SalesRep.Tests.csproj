@@ -5,6 +5,7 @@
     <SonarQubeTestProject>true</SonarQubeTestProject>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="VirtoCommerce.Platform.Security" Version="3.1120.0" />
     <PackageReference Include="coverlet.collector" Version="10.0.1">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
@@ -23,8 +24,8 @@
     <PackageReference Include="VirtoCommerce.AssetsModule.Data" Version="3.1010.0" />
     <PackageReference Include="VirtoCommerce.CartModule.Data" Version="3.1014.0" />
     <PackageReference Include="VirtoCommerce.CatalogModule.Data" Version="3.1048.0" />
-    <PackageReference Include="VirtoCommerce.ContentModule.Data" Version="3.1008.0" />
-    <PackageReference Include="VirtoCommerce.ContentModule.FileSystem" Version="3.1008.0" />
+    <PackageReference Include="VirtoCommerce.ContentModule.Data" Version="3.1014.0" />
+    <PackageReference Include="VirtoCommerce.ContentModule.FileSystem" Version="3.1014.0" />
     <PackageReference Include="VirtoCommerce.CoreModule.Data" Version="3.1012.0" />
     <PackageReference Include="VirtoCommerce.CustomerModule.Data" Version="3.1033.0" />
     <PackageReference Include="VirtoCommerce.FileExperienceApi.Data" Version="3.1009.0" />
@@ -67,8 +68,6 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="xunit.v3" Version="3.2.2" />
-    <!-- Transitive override: ContentModule.Data 3.1008 pulls YamlDotNet 16.3.0 (GHSA-r5w3-c3gf-w53h, fixed in 18.1.2). -->
-    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
   <ItemGroup>
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-pgww-w46g-26qg" />
