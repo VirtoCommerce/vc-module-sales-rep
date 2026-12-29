@@ -34,6 +34,8 @@
          resolver); only its report client, which calls Google, gives way to the stand-in (TestAnalytics). -->
     <PackageReference Include="VirtoCommerce.GoogleEcommerceAnalyticsModule.Data" Version="4.1006.0" />
     <PackageReference Include="VirtoCommerce.InventoryModule.Data" Version="3.1010.0" />
+    <!-- Transitive override: VirtoCommerce.LuceneSearchModule.Data brings Lucene.Net.Analysis.Common 4.8.0-beta00017, which is vulnerable -->
+    <PackageReference Include="Lucene.Net.Analysis.Common" Version="4.8.0-beta00018" />
     <PackageReference Include="VirtoCommerce.LuceneSearchModule.Data" Version="3.1002.0" />
     <PackageReference Include="VirtoCommerce.MarketingModule.Data" Version="3.1009.0" />
     <PackageReference Include="VirtoCommerce.NotificationsModule.Data" Version="3.1018.0" />
