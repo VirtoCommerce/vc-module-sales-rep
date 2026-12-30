@@ -5,7 +5,7 @@
     <SonarQubeTestProject>true</SonarQubeTestProject>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="VirtoCommerce.Platform.Security" Version="3.1113.0" />
+    <PackageReference Include="VirtoCommerce.Platform.Security" Version="3.1120.0" />
     <PackageReference Include="coverlet.collector" Version="10.0.1">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
@@ -40,9 +40,9 @@
     <PackageReference Include="VirtoCommerce.NotificationsModule.LiquidRenderer" Version="3.1018.0" />
     <PackageReference Include="VirtoCommerce.OrdersModule.Data" Version="3.1018.0" />
     <PackageReference Include="VirtoCommerce.PaymentModule.Data" Version="3.1010.0" />
-    <PackageReference Include="VirtoCommerce.Platform.Caching" Version="3.1113.0" />
-    <PackageReference Include="VirtoCommerce.Platform.DistributedLock" Version="3.1113.0" />
-    <PackageReference Include="VirtoCommerce.Platform.Modules" Version="3.1113.0" />
+    <PackageReference Include="VirtoCommerce.Platform.Caching" Version="3.1120.0" />
+    <PackageReference Include="VirtoCommerce.Platform.DistributedLock" Version="3.1120.0" />
+    <PackageReference Include="VirtoCommerce.Platform.Modules" Version="3.1120.0" />
     <PackageReference Include="VirtoCommerce.PricingModule.Data" Version="3.1008.0" />
     <PackageReference Include="VirtoCommerce.ProfileExperienceApiModule.Data" Version="3.1025.0" />
     <PackageReference Include="VirtoCommerce.PushMessages.Data" Version="3.1009.0" />
@@ -71,6 +71,8 @@
   </ItemGroup>
   <ItemGroup>
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-pgww-w46g-26qg" />
+    <!-- Remove when VirtoCommerce.LuceneSearchModule.Data references Lucene.Net.Analysis.Common 4.8.0-beta00018 or later. -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-m739-f9cm-66x2" />
   </ItemGroup>
   <ItemGroup>
     <!-- The platform's country lists, which it ships in its own content root (Platform.Web 3.1091.0), not on NuGet. -->

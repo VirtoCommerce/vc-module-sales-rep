@@ -13,6 +13,7 @@ using VirtoCommerce.Platform.Core.Common;
 using VirtoCommerce.Platform.Core.Security;
 using VirtoCommerce.SalesRep.Core.Models;
 using VirtoCommerce.SalesRep.Tests.ComponentTests.Infrastructure;
+using VirtoCommerce.SalesRep.Tests.Infrastructure;
 using Xunit;
 
 namespace VirtoCommerce.SalesRep.Tests.ComponentTests;
@@ -566,6 +567,96 @@ public class SalesRepComponentTests
     }
 
     [Fact]
+    public async Task Block_TerminatesAccountSessions()
+    {
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("sessions-block@test.com")));
+
+        await ctx.Controller.Block(rep.Id);
+
+        ctx.GetRequiredService<RecordingUserSessionsService>().TerminatedUserIds.Should().Equal(rep.UserId);
+    }
+
+    [Fact]
+    public async Task Unblock_KeepsAccountSessions()
+    {
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("sessions-unblock@test.com")));
+        await ctx.Controller.Block(rep.Id);
+        var sessions = ctx.GetRequiredService<RecordingUserSessionsService>();
+        sessions.TerminatedUserIds.Clear();
+
+        await ctx.Controller.Unblock(rep.Id);
+
+        sessions.TerminatedUserIds.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task Block_ExpiredLockoutEnd_TerminatesAccountSessions()
+    {
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("sessions-expired@test.com")));
+        await using (var sdb = ctx.NewSecurityDbContext())
+        {
+            var user = await sdb.Set<ApplicationUser>().SingleAsync(x => x.MemberId == rep.Id, TestContext.Current.CancellationToken);
+            user.LockoutEnd = DateTimeOffset.UtcNow.AddDays(-1);
+            await sdb.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        await ctx.Controller.Block(rep.Id);
+
+        ctx.GetRequiredService<RecordingUserSessionsService>().TerminatedUserIds.Should().Equal(rep.UserId);
+    }
+
+    [Fact]
+    public async Task Block_SessionsNotTerminated_ThrowsAndKeepsAccountLocked()
+    {
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("sessions-failed@test.com")));
+        ctx.GetRequiredService<RecordingUserSessionsService>().FailTermination = true;
+
+        var act = () => ctx.Controller.Block(rep.Id);
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*sessions could not be terminated*");
+        SalesRepTestContext.Unwrap(await ctx.Controller.Get(rep.Id)).IsLocked.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task Unblock_ResetsFailedPasswordCount()
+    {
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("failed-count@test.com")));
+        await ctx.Controller.Block(rep.Id);
+        await using (var sdb = ctx.NewSecurityDbContext())
+        {
+            var user = await sdb.Set<ApplicationUser>().SingleAsync(x => x.MemberId == rep.Id, TestContext.Current.CancellationToken);
+            user.AccessFailedCount = 3;
+            await sdb.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        await ctx.Controller.Unblock(rep.Id);
+
+        await using var checkDb = ctx.NewSecurityDbContext();
+        var unblocked = await checkDb.Set<ApplicationUser>().SingleAsync(x => x.MemberId == rep.Id, TestContext.Current.CancellationToken);
+        unblocked.AccessFailedCount.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task Update_BlockedRepStaysBlocked_TerminatesAccountSessionsAgain()
+    {
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("sessions-update@test.com")));
+        await ctx.Controller.Block(rep.Id);
+        var sessions = ctx.GetRequiredService<RecordingUserSessionsService>();
+        sessions.TerminatedUserIds.Clear();
+        var edit = SalesRepTestContext.Unwrap(await ctx.Controller.Get(rep.Id));
+
+        await ctx.Controller.Update(edit);
+
+        sessions.TerminatedUserIds.Should().Equal(rep.UserId);
+    }
+
+    [Fact]
     public async Task SetPassword_ReplacesPassword()
     {
         using var ctx = SalesRepTestContext.Create();
@@ -606,6 +697,33 @@ public class SalesRepComponentTests
         var updated = SalesRepTestContext.Unwrap(await ctx.Controller.Update(edit));
 
         updated.IsLocked.Should().BeFalse("an update with IsLocked=false must unblock the account");
+    }
+
+    [Fact]
+    public async Task Update_WithIsLockedTrue_KeepsTemporaryLockout()
+    {
+        // Arrange
+        using var ctx = SalesRepTestContext.Create();
+        var rep = SalesRepTestContext.Unwrap(await ctx.Controller.Create(SimpleRep("temporary-lock@test.com")));
+        var temporaryLockoutEnd = DateTimeOffset.UtcNow.AddMinutes(15);
+        await using (var sdb = ctx.NewSecurityDbContext())
+        {
+            var user = await sdb.Set<ApplicationUser>().SingleAsync(x => x.MemberId == rep.Id, TestContext.Current.CancellationToken);
+            user.LockoutEnd = temporaryLockoutEnd;
+            await sdb.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        var edit = SalesRepTestContext.Unwrap(await ctx.Controller.Get(rep.Id));
+        edit.IsLocked.Should().BeTrue("precondition: the account is locked temporarily");
+
+        // Act
+        SalesRepTestContext.Unwrap(await ctx.Controller.Update(edit));
+
+        // Assert
+        await using var db = ctx.NewSecurityDbContext();
+        var locked = await db.Set<ApplicationUser>().SingleAsync(x => x.MemberId == rep.Id, TestContext.Current.CancellationToken);
+        locked.LockoutEnd.Should().BeCloseTo(temporaryLockoutEnd, TimeSpan.FromSeconds(1));
+        ctx.GetRequiredService<RecordingUserSessionsService>().TerminatedUserIds.Should().NotContain(rep.UserId);
     }
 
     [Fact]
