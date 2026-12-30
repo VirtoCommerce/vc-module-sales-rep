@@ -5,13 +5,16 @@
     <SonarQubeTestProject>true</SonarQubeTestProject>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Remove when VirtoCommerce.LuceneSearchModule.Data references Lucene.Net.Analysis.Common 4.8.0-beta00018 or later. -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-m739-f9cm-66x2" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="VirtoCommerce.Platform.Security" Version="3.1113.0" />
     <PackageReference Include="coverlet.collector" Version="10.0.1">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="FluentAssertions" Version="7.2.0" />
-    <PackageReference Include="Lucene.Net.Analysis.Common" Version="4.8.0-beta00018" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.13" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.4.0" />
     <PackageReference Include="Microsoft.Playwright" Version="1.63.0" />
