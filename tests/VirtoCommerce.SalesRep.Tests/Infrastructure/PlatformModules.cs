@@ -229,7 +229,6 @@ internal static partial class PlatformModules
             ClaimsPrincipalExtensions.UserNameClaimTypes = [options.ClaimsIdentity.UserNameClaimType];
         });
         services.AddOptions<PasswordOptionsExtended>();
-        services.AddOptions<LockoutOptionsExtended>();
         services.AddOptions<UserOptionsExtended>();
         services.AddOptions<PasswordLoginOptions>();
 
